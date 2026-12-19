@@ -21,3 +21,65 @@ test('failed and empty sources are simply skipped', () => {
   const out = mixByRank([sec('a', 'welt', 0, { error: true }), sec('b', 'koeln', 1), sec('c', 'welt', 0)]);
   assert.deepEqual(out.map((x) => x.id), ['b1']);
 });
+
+import { mergeStories } from '../src/mix.js';
+const it = (key, group, title, extra = {}) => ({ id: title, title, link: `https://${key}.de/${encodeURIComponent(title)}`, paid: null,
+  source: { key, short: key.toUpperCase(), group, lang: 'de' }, ...extra });
+
+test('mergeStories: same story from two sources becomes one entry with both sources', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', 'Zum 1. März 2027: „Albtraum für die Kölner Gastronomie“ – Gaffel erhöht Kölschpreise'),
+    it('zeit', 'welt', 'Krankenkassenreform: Ärzteverband warnt'),
+    it('express', 'koeln', 'Gaffel macht das Kölsch teurer: Albtraum für Kölner Gastro – Wirt warnt', { paid: true }),
+  ]);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].source.key, 'ksta');
+  assert.deepEqual(out[0].also.map((a) => [a.source.key, a.paid]), [['express', true]]);
+  assert.match(out[0].also[0].link, /^https:\/\/express\.de\//);
+  assert.deepEqual(out[1].also, []);
+});
+
+test('mergeStories: groups of both sources, so the story shows under Köln and Welt', () => {
+  const out = mergeStories([
+    it('spiegel', 'welt', '»ZDF Magazin Royale«: Jan Böhmermann trollt Kritiker in letzter Ausgabe'),
+    it('express', 'koeln', 'Satireshow ist Geschichte: Böhmermann beendet „ZDF Magazin Royale“ mit Entschuldigung'),
+  ]);
+  assert.equal(out.length, 1);
+  assert.deepEqual(out[0].groups, ['welt', 'koeln']);
+});
+
+test('mergeStories: police report and newspaper about the same escape', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', 'Aus dem Maßregelvollzug: 53-Jähriger flüchtet bei Freigang in Kölner Innenstadt'),
+    it('polizei', 'koeln', '53-Jähriger bei Freigang aus Maßregelvollzug geflüchtet - Fahndung der Polizei läuft'),
+  ]);
+  assert.equal(out.length, 1);
+});
+
+test('mergeStories: common words like Köln, Polizei or "53-Jährige" alone are not enough', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', 'Kölner Polizei: 53-Jähriger in Kalk festgenommen'),
+    it('express', 'koeln', 'Polizei Köln sucht 53-Jährige aus Porz'),
+    it('zeit', 'welt', 'Kalk: Neue Brücke eröffnet'),
+  ]);
+  assert.equal(out.length, 3);
+});
+
+test('mergeStories: never merges two articles of the same source', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', 'Gaffel erhöht Kölschpreise deutlich'),
+    it('ksta', 'koeln', 'Kölschpreise: Was Gaffel jetzt plant'),
+  ]);
+  assert.equal(out.length, 2);
+});
+
+test('mergeStories: a third source of the same story joins the first entry', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', 'Gaffel erhöht Kölschpreise'),
+    it('express', 'koeln', 'Gaffel: Kölschpreise steigen'),
+    it('zeit', 'welt', 'Brauerei Gaffel hebt Kölschpreise an'),
+  ]);
+  assert.equal(out.length, 1);
+  assert.deepEqual(out[0].also.map((a) => a.source.key), ['express', 'zeit']);
+  assert.deepEqual(out[0].groups, ['koeln', 'welt']);
+});

@@ -1,6 +1,6 @@
 # Zeitungsschau
 
-Eine ruhige Handy-Seite mit den Top-Artikeln von Die Zeit, Kölner Stadt-Anzeiger, Der Spiegel, Express und New York Times sowie den neuesten Meldungen der Polizei Köln. Alles steht in einer Liste, gemischt nach Wichtigkeit (erst der Top-Artikel jeder Quelle, dann jeweils der zweite …), oben filterbar nach Alle, Köln und Welt.
+Eine ruhige Handy-Seite mit den Top-Artikeln von Die Zeit, Kölner Stadt-Anzeiger, Der Spiegel, Express und New York Times sowie den neuesten Meldungen der Polizei Köln. Alles steht in einer Liste, gemischt nach Wichtigkeit (erst der Top-Artikel jeder Quelle, dann jeweils der zweite …), oben filterbar nach Alle, Köln und Welt. Dieselbe Geschichte aus mehreren Quellen erscheint nur einmal, mit allen Quellen-Kürzeln und einer Zeile „Auch bei …“ zum zweiten Artikel (gleich heißt: mindestens zwei markante Wörter in Dachzeile und Überschrift gemeinsam). Am Desktop ab 1000 px Breite zweispaltig.
 Antippen öffnet den Originalartikel.
 
 - **Aktualisierung:** täglich automatisch um 06:02 Uhr (im Sommer 07:02 Uhr, weil GitHub in UTC rechnet).

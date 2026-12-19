@@ -141,3 +141,22 @@ test('review: filter has a clear name, big tap targets, page has a main heading'
   assert.ok(html.includes('min-height:44px'));
   assert.match(html, /<h1 class="weekday">Samstag<\/h1>/);
 });
+
+test('duplicate story: both source labels, "Auch bei" link outside the main link, filter for both groups', () => {
+  const html = page([
+    sec({ key: 'spiegel', short: 'Spiegel', group: 'welt', articles: [art({ title: 'ZDF Magazin Royale: Böhmermann trollt Kritiker', link: 'https://spiegel.de/b' })] }),
+    sec({ key: 'express', short: 'Express', group: 'koeln', articles: [art({ title: 'Satireshow: Böhmermann beendet ZDF Magazin Royale', link: 'https://express.de/b', paid: true })] }),
+  ]);
+  assert.equal((html.match(/<li /g) ?? []).length, 1);
+  assert.match(html, /<li data-g="welt koeln">/);
+  assert.match(html, /<span class="src src-spiegel">Spiegel<\/span><span class="src src-express">Express<\/span>/);
+  assert.match(html, /<\/a>\n<a class="also" href="https:\/\/express\.de\/b"><span class="lead">Auch bei <span class="src src-express">Express<\/span>:<\/span> <span class="t">Böhmermann beendet ZDF Magazin Royale<\/span><span class="plus"/);
+  assert.ok(html.includes('body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"])'));
+  assert.ok(html.includes('.feed:not(:has([data-g~="koeln"]))'));
+});
+
+test('desktop: wider page with two columns from 1000px', () => {
+  const html = page();
+  assert.match(html, /@media \(min-width:1000px\)\{\.wrap\{max-width:72rem\}/);
+  assert.match(html, /\.feed\{display:grid;grid-template-columns:1fr 1fr/);
+});

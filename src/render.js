@@ -1,4 +1,4 @@
-import { mixByRank } from './mix.js';
+import { mixByRank, mergeStories } from './mix.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -44,20 +44,30 @@ export function splitKicker(title) {
   return { kicker, title: rest };
 }
 
+const plusMark = (paid) => (paid === true ? `<span class="plus" aria-hidden="true">+</span><span class="sr">, Bezahlartikel</span>` : '');
+const badge = (s) => `<span class="src src-${esc(s.key)}">${esc(s.short)}</span>`;
+const langOf = (s) => (s.lang && s.lang !== 'de' ? ` lang="${esc(s.lang)}"` : '');
+
+function renderAlso(o) {
+  return `\n<a class="also" href="${esc(o.link)}"><span class="lead">Auch bei ${badge(o.source)}:</span> <span class="t"${langOf(o.source)}>${esc(splitKicker(o.title).title)}</span>${plusMark(o.paid)}</a>`;
+}
+
 function renderItem(a, now) {
   const { kicker, title } = splitKicker(a.title);
   const src = a.source;
   const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
   const when = formatWhen(a.date, now);
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
-  const plus = a.paid === true ? `<span class="plus" aria-hidden="true">+</span><span class="sr">, Bezahlartikel</span>` : '';
+  const plus = plusMark(a.paid);
   const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76">` : '';
-  const lang = src.lang && src.lang !== 'de' ? ` lang="${esc(src.lang)}"` : '';
+  const lang = langOf(src);
+  const also = a.also ?? [];
+  const groups = a.groups ?? [src.group];
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
-  return `<li data-g="${esc(src.group)}"><a class="item" href="${esc(a.link)}">
-<p class="meta"><span class="src src-${esc(src.key)}">${esc(src.short)}</span>${by}${time}</p>
+  return `<li data-g="${esc(groups.join(' '))}"><a class="item" href="${esc(a.link)}">
+<p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${time}</p>
 <div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}${plus}</h3></div>${img}</div>
-${teaser}</a></li>`;
+${teaser}</a>${also.map(renderAlso).join('')}</li>`;
 }
 
 const CSS = `
@@ -84,10 +94,10 @@ background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .filter label{display:grid;place-items:center;min-height:44px;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
 .filter input:checked+label{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
-body:has(#f-koeln:checked) .feed li[data-g="welt"],body:has(#f-welt:checked) .feed li[data-g="koeln"]{display:none}
+body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"]),body:has(#f-welt:checked) .feed li:not([data-g~="welt"]){display:none}
 .feed::after{display:block;padding:1rem;color:var(--muted)}
-body:has(#f-koeln:checked) .feed:not(:has([data-g="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
-body:has(#f-welt:checked) .feed:not(:has([data-g="welt"]))::after{content:"Heute keine Welt-Meldungen."}
+body:has(#f-koeln:checked) .feed:not(:has([data-g~="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
+body:has(#f-welt:checked) .feed:not(:has([data-g~="welt"]))::after{content:"Heute keine Welt-Meldungen."}
 main{margin-top:1rem}
 .feed{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .feed li{border-top:1px solid var(--line);margin-top:-1px}
@@ -109,10 +119,20 @@ h3{font:600 1.1rem/1.3 var(--serif);margin:0;overflow-wrap:break-word;hyphens:ma
 .teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .plus{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;
 background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);vertical-align:.12em}
+.also{display:flex;align-items:baseline;gap:.35rem;margin:-.5rem 0 0;padding:0 1rem .9rem;font-size:.85rem;line-height:1.35;color:var(--muted);text-decoration:none;min-width:0}
+.also .lead{flex:none;white-space:nowrap}
+.also .src{font-size:.78rem}
+.also .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.also:visited .t{color:var(--muted)}
+.also .plus{flex:none;margin-left:.1rem}
 .notice{color:var(--muted);font-size:.875rem;margin:0 .25rem .75rem}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
+@media (min-width:1000px){.wrap{max-width:72rem}
+.feed{display:grid;grid-template-columns:1fr 1fr}
+.feed::after{grid-column:1/-1}
+.feed li{border-top:0;margin-top:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}}
 `;
 
 /** Ganze Seite als HTML-String, ohne JavaScript. */
@@ -120,7 +140,7 @@ export function renderPage({ sections, updatedAt }) {
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
-  const items = mixByRank(sections).map((a) => renderItem(a, updatedAt)).join('\n');
+  const items = mergeStories(mixByRank(sections)).map((a) => renderItem(a, updatedAt)).join('\n');
   const radio = (id, label, checked = false) =>
     `<input type="radio" name="f" id="f-${id}"${checked ? ' checked' : ''}><label for="f-${id}">${label}</label>`;
   return `<!DOCTYPE html>
