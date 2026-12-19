@@ -9,7 +9,7 @@ Antippen öffnet den Originalartikel.
   GitHub startet geplante Läufe manchmal einige Minuten später.
 - **Sofort neu laden:** auf GitHub unter „Actions“ → „Zeitungsschau täglich“ → „Run workflow“.
 - **Lokal:** `npm install`, dann `npm test` und `npm run build` – die Seite liegt danach in `dist/index.html`.
-- **Hinweis:** Das Bezahlartikel-„+“ gibt es bei KStA, Express und Spiegel; Zeit und NYT verraten das nicht.
+- **Hinweis:** Bezahlartikel tragen in der Quellenzeile ein graues „Abo“ mit Schloss (bis 19.12.2026 ein „+“ hinter dem Titel). Erkannt bei KStA und Express (Feed), Spiegel (Artikelseite) und Zeit: Die Zeit sperrt Abrufe ihrer Artikelseiten, deshalb gelten nur Texte aus der gedruckten Ausgabe (Adresse zeit.de/JAHR/NUMMER/…) als Abo; Z+-Texte mit normaler Adresse rutschen durch. Die NYT verrät es nicht.
   Fällt eine Quelle aus, steht über der Liste „Gerade nicht erreichbar: …“, der Rest erscheint normal.
 
 ## Einmalige Einrichtung bei GitHub

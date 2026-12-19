@@ -46,7 +46,8 @@ export function splitKicker(title, lang = 'de') {
   return { kicker, title: rest };
 }
 
-const plusMark = (paid) => (paid === true ? `<span class="plus" aria-hidden="true">+</span><span class="sr">, Bezahlartikel</span>` : '');
+const LOCK = '<svg class="lock" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.6 5.6V4a2.4 2.4 0 0 1 4.8 0v1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="5.4" width="8" height="5.6" rx="1.3" fill="currentColor"/></svg>';
+const paidMark = (paid) => (paid === true ? `<span class="paid">${LOCK}Abo<span class="sr">, Bezahlartikel</span></span>` : '');
 const badge = (s) => `<span class="src src-${esc(s.key)}">${esc(s.short)}</span>`;
 const langOf = (s) => (s.lang && s.lang !== 'de' ? ` lang="${esc(s.lang)}"` : '');
 
@@ -57,15 +58,15 @@ function renderItem(a, now) {
   const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
   const when = formatWhen(a.date, now);
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
-  const plus = plusMark(a.paid);
+  const paid = paidMark(a.paid);
   const img = a.image ? `<span class="pic"><img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76"><span class="veil"></span></span>` : '';
   const lang = langOf(src);
   const also = a.also ?? [];
   const groups = a.groups ?? [src.group];
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
   return `<li data-g="${esc(groups.join(' '))}"><a class="item" href="${esc(a.link)}">
-<p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${time}</p>
-<div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}${plus}</h3></div>${img}</div>
+<p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
+<div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
 ${teaser}</a></li>`;
 }
 
@@ -126,7 +127,7 @@ main{margin-top:.5rem}
 .head{flex:1;min-width:0}
 .kicker{margin:0 0 .1rem;font:600 .85rem/1.3 var(--sans);color:var(--muted)}
 h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;hyphens:manual;text-wrap:pretty}
-.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
+.item:visited .paid,.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
 .pic{position:relative;flex:none;align-self:start;margin-top:.1rem;border-radius:8px;overflow:hidden;line-height:0}
 .item img{display:block;width:76px;height:76px;object-fit:cover;background:var(--line)}
 .veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}
@@ -134,8 +135,10 @@ h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;hyphens:m
 @media (prefers-color-scheme:dark){.veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 .item:visited .veil{background-color:rgb(20 24 30/.55)}}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
-.plus{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;
-background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);vertical-align:.12em}
+.paid{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}
+.lock{display:block;width:.7rem;height:.7rem}
+.meta .paid{margin-left:auto}
+.meta .paid+time{margin-left:0}
 .notice{color:var(--muted);font-size:.875rem;margin:0 .25rem .75rem}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

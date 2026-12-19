@@ -23,11 +23,13 @@ test('empty teaser renders no teaser element', () => {
   assert.ok(!one({ teaser: '' }).includes('class="teaser"'));
 });
 
-test('paid marker only for paid:true, the visible "+" is hidden from screen readers', () => {
-  assert.match(one({ paid: true }), /<span class="plus" aria-hidden="true">\+<\/span>/);
-  assert.ok(one({ paid: true }).includes('Bezahlartikel'));
-  assert.ok(!one({ paid: null }).includes('class="plus"'));
-  assert.ok(!one({ paid: false }).includes('class="plus"'));
+test('paid marker: lock with "Abo" in the source line (before the time), only for paid:true', () => {
+  const html = one({ paid: true, date: '2026-12-19T07:00:00+01:00' });
+  assert.match(html, /<p class="meta">.*<span class="paid"><svg class="lock" viewBox="0 0 12 12" aria-hidden="true">.*<\/svg>Abo<span class="sr">, Bezahlartikel<\/span><\/span><time/);
+  assert.ok(!/<h3[^>]*>[^<]*<span class="plus"/.test(html));
+  assert.ok(!html.includes('class="plus"'));
+  assert.ok(!one({ paid: null }).includes('class="paid"'));
+  assert.ok(!one({ paid: false }).includes('class="paid"'));
 });
 
 test('no script tags at all', () => {
@@ -304,4 +306,12 @@ test('read articles: picture fades (veil turns light; dark mode: turns dark), us
   assert.ok(html.includes('.veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}'));
   assert.ok(html.includes('.item:visited .veil{background-color:rgb(255 255 255/.55)}'));
   assert.match(html, /prefers-color-scheme:dark\)\{[^@]*\.veil\{background-color:rgb\(255 255 255\/\.55\);mix-blend-mode:multiply\}\s*\.item:visited \.veil\{background-color:rgb\(20 24 30\/\.55\)\}/);
+});
+
+test('paid label: small grey pill, lock centred next to the text, fades when read', () => {
+  const html = page();
+  assert.ok(html.includes('.paid{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}'));
+  assert.ok(html.includes('.lock{display:block;width:.7rem;height:.7rem}'));
+  assert.ok(html.includes('.item:visited .paid'));
+  assert.ok(!html.includes('.plus{'));
 });

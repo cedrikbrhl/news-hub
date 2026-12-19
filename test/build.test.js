@@ -169,3 +169,13 @@ test('each source also hands over up to as many further articles ("more"), none 
   assert.ok(get(sections, 'wdr').more.every((a) => a.author === null));
   for (const s of sections) assert.ok(Array.isArray(s.more), s.key);
 });
+
+test('zeit: articles from the printed edition (zeit.de/YYYY/NN/…) count as paid (Z+), others stay unknown', async () => {
+  const printLink = 'https://www.zeit.de/2026/55/ueberforderung-eltern-erziehung';
+  const feed = fx('zeit.xml').replace('https://www.zeit.de/arbeit/2026-12/teilkrankschreibung-gemeinsamer-bundesausschuss-gesetz-arbeit-gxe', printLink);
+  const f = async (url) => (url === 'https://newsfeed.zeit.de/index' ? feed : fakeFetch(url));
+  const z = get(await build(f), 'zeit');
+  const all = [...z.articles, ...z.more];
+  assert.equal(all.find((a) => a.link === printLink).paid, true);
+  assert.ok(all.filter((a) => a.link !== printLink).every((a) => a.paid === null));
+});

@@ -12,7 +12,9 @@ const MAX_AGE = 3 * DAY;
 /** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Themen. */
 export const SOURCES = [
   { key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
-    agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link) },
+    agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link),
+    // Die Zeit sperrt Abrufe der Artikelseiten; Texte aus der gedruckten Ausgabe (zeit.de/2026/55/…) sind Z+.
+    paid: (a) => (/^https:\/\/www\.zeit\.de\/\d{4}\/\d{2}\//.test(a.link) ? true : a.paid) },
   { key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', feed: 'https://feed.ksta.de/feed/rss/index.rss',
     home: 'https://www.ksta.de/' },
   { key: 'spiegel', name: 'Der Spiegel', short: 'Spiegel', group: 'welt', feed: 'https://www.spiegel.de/index.rss',
@@ -70,6 +72,7 @@ async function loadSource(src, fetchText, now) {
   const limit = src.limit ?? PER_SOURCE;
   let picked = items.slice(0, 2 * limit);
   if (src.paidFromArticle) picked = await withPaidFromArticles(picked, fetchText);
+  if (src.paid) picked = picked.map((a) => ({ ...a, paid: src.paid(a) }));
   if (src.noAuthor) picked = picked.map((a) => ({ ...a, author: null }));
   if (src.noImage) picked = picked.map((a) => ({ ...a, image: null }));
   return { articles: picked.slice(0, limit), more: picked.slice(limit) };
