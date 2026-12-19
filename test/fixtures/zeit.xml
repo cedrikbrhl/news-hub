@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>DIE ZEIT | Nachrichten, News, Hintergründe und Debatten</title>
+    <link>https://www.zeit.de/index</link>
+    <description>Aktuelle Nachrichten, Kommentare, Analysen und Hintergrundberichte aus Politik, Wirtschaft, Gesellschaft, Wissen, Feuilleton und Sport lesen Sie bei der ZEIT.</description>
+    <language>de-de</language>
+    <copyright>Copyright © 2026, Zeitverlag Gerd Bucerius GmbH &amp; Co. KG</copyright>
+    <atom:link href="https://newsfeed.zeit.de/index" rel="self" type="application/rss+xml"/>
+    <docs>https://www.zeit.de/hilfe/rss</docs>
+    <generator>zeit.web 4.648</generator>
+    <managingEditor>online-cr@zeit.de (Chefredaktion DIE ZEIT)</managingEditor>
+    <webMaster>webmaster@zeit.de (Technik DIE ZEIT)</webMaster>
+    <image>
+      <url>https://static.zeit.de/p/zeit.web/icons/rss-feed-icon-96x96.png</url>
+      <title>DIE ZEIT | Nachrichten, News, Hintergründe und Debatten</title>
+      <link>https://www.zeit.de/index</link>
+    </image>
+    <item>
+      <title>Krankenkassenreform: Ärzteverband warnt wegen Teilkrankschreibung vor Überforderung</title>
+      <link>https://www.zeit.de/arbeit/2026-12/teilkrankschreibung-gemeinsamer-bundesausschuss-gesetz-arbeit-gxe</link>
+      <description>Bei längeren Erkrankungen sollen Beschäftigte ab 2028 mit reduzierten Stunden weiterarbeiten dürfen. Der Hausärzteverband hält die Regelung weiterhin für »realitätsfern«.</description>
+      <enclosure url="https://img.zeit.de/arbeit/2026-12/teilkrankschreibung-gemeinsamer-bundesausschuss-gesetz-arbeit-gxe-bild/original__640x360" length="20480" type="image/jpeg"/>
+      <category>Arbeit</category>
+      <dc:creator>DIE ZEIT: Arbeit - Lino Wimmer</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:20:29 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:42814bdb-69fb-48ff-b3ac-25e28a1053a0}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/arbeit/2026-12/teilkrankschreibung-gemeinsamer-bundesausschuss-gesetz-arbeit-gxe"><img style="float:left; margin-right:5px" src="https://img.zeit.de/arbeit/2026-12/teilkrankschreibung-gemeinsamer-bundesausschuss-gesetz-arbeit-gxe-bild/wide__148x84"></a> Bei längeren Erkrankungen sollen Beschäftigte ab 2028 mit reduzierten Stunden weiterarbeiten dürfen. Der Hausärzteverband hält die Regelung weiterhin für »realitätsfern«.]]></content:encoded>
+    </item>
+<item>
+      <title>Wetterbericht: Wo es am Wochenende stürmisch wird</title>
+      <link>https://www.zeit.de/news/2026-12/19/wo-es-am-wochenende-stuermisch-wird</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/wo-es-am-wochenende-stuermisch-wird-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:09:31 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:c3e4f246-8058-4e7d-96b5-d0bd819f1912}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/wo-es-am-wochenende-stuermisch-wird"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/wo-es-am-wochenende-stuermisch-wird-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Tödlicher Unfall bei Potsdam: ICE rammt Auto an Bahnübergang - Ost-West-Achse betroffen</title>
+      <link>https://www.zeit.de/news/2026-12/19/ende-offen-wichtige-zugstrecke-nach-ice-unfall-gesperrt</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/ende-offen-wichtige-zugstrecke-nach-ice-unfall-gesperrt-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:09:11 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:60138a19-c00b-4829-9b12-2d7512bc2d8b}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/ende-offen-wichtige-zugstrecke-nach-ice-unfall-gesperrt"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/ende-offen-wichtige-zugstrecke-nach-ice-unfall-gesperrt-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Wetter in Bayern: Ein trüber Start ins vierte Adventswochenende</title>
+      <link>https://www.zeit.de/news/2026-12/19/ein-trueber-start-ins-vierte-adventswochenende</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/ein-trueber-start-ins-vierte-adventswochenende-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:07:13 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:ebbb67b4-977c-4e00-a703-b293a82caaaa}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/ein-trueber-start-ins-vierte-adventswochenende"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/ein-trueber-start-ins-vierte-adventswochenende-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Abschiebung aus den USA: US-Regierung ermöglicht Abschiebung tausender Somalier</title>
+      <link>https://www.zeit.de/politik/ausland/2026-12/abschiebung-usa-somalia-marco-rubio-fluechtlinge</link>
+      <description>Die US-Regierung will mehr als 4.000 somalische Einwanderer ohne dauerhaften Aufenthaltsstatus abschieben. Somalier sind seit Langem im Visier von Präsident Trump.</description>
+      <enclosure url="https://img.zeit.de/politik/ausland/2026-12/file-photo-us-secretary-of-state-marco-rubio-in-washington-bild/original__640x360" length="20480" type="image/jpeg"/>
+      <category>Ausland</category>
+      <dc:creator>DIE ZEIT: Ausland - Bastian Hartig, Julica Jungehülsing</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:02:15 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:f9daf1c9-454c-456f-8396-324b7e9efc40}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/politik/ausland/2026-12/abschiebung-usa-somalia-marco-rubio-fluechtlinge"><img style="float:left; margin-right:5px" src="https://img.zeit.de/politik/ausland/2026-12/file-photo-us-secretary-of-state-marco-rubio-in-washington-bild/wide__148x84"></a> Die US-Regierung will mehr als 4.000 somalische Einwanderer ohne dauerhaften Aufenthaltsstatus abschieben. Somalier sind seit Langem im Visier von Präsident Trump.]]></content:encoded>
+    </item>
+<item>
+      <title>Behörde: In Berlin geht die Zahl der Einbürgerungen deutlich zurück</title>
+      <link>https://www.zeit.de/news/2026-12/19/in-berlin-geht-die-zahl-der-einbuergerungen-deutlich-zurueck</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/in-berlin-geht-die-zahl-der-einbuergerungen-deutlich-zurueck-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:01:04 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:d40f5078-bc2e-447b-b891-e01c5d983451}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/in-berlin-geht-die-zahl-der-einbuergerungen-deutlich-zurueck"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/in-berlin-geht-die-zahl-der-einbuergerungen-deutlich-zurueck-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Traditionen: Ofenkastanien statt Fleisch: So feiert Zarrella Weihnachten</title>
+      <link>https://www.zeit.de/news/2026-12/19/ofenkastanien-statt-fleisch-so-feiert-zarrella-weihnachten</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/ofenkastanien-statt-fleisch-so-feiert-zarrella-weihnachten-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 06:00:05 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:44161902-d85f-48de-9304-b2fbb8f07f36}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/ofenkastanien-statt-fleisch-so-feiert-zarrella-weihnachten"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/ofenkastanien-statt-fleisch-so-feiert-zarrella-weihnachten-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Verkehr: Lange Einschränkungen bei S1 - Verband fordert Verbesserung</title>
+      <link>https://www.zeit.de/news/2026-12/19/lange-einschraenkungen-bei-s1-verband-fordert-verbesserung</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/lange-einschraenkungen-bei-s1-verband-fordert-verbesserung-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 05:30:05 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:0542201c-0cf6-45a1-96f0-2ae5ec5a7083}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/lange-einschraenkungen-bei-s1-verband-fordert-verbesserung"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/lange-einschraenkungen-bei-s1-verband-fordert-verbesserung-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Strafmaßnahmen gegen Russland: EU-Sanktionen: DOSB warnt vor Schaden für europäischen Sport</title>
+      <link>https://www.zeit.de/news/2026-12/19/eu-sanktionen-dosb-warnt-vor-schaden-fuer-europaeischen-sport</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/eu-sanktionen-dosb-warnt-vor-schaden-fuer-europaeischen-sport-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 05:29:04 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:3d5dbdea-7478-44a0-b0b9-8a8b7ee3f1fd}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/19/eu-sanktionen-dosb-warnt-vor-schaden-fuer-europaeischen-sport"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/eu-sanktionen-dosb-warnt-vor-schaden-fuer-europaeischen-sport-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+<item>
+      <title>Tödlicher Angriff in New York: US-Versicherungschef erschossen: 35 Jahre Haft für Mangione</title>
+      <link>https://www.zeit.de/news/2026-12/18/nach-toedlichen-schuessen-strafe-fuer-mangione-wird-verkuendet</link>
+      <description></description>
+      <enclosure url="https://img.zeit.de/news/2026-12/19/nach-toedlichen-schuessen-strafe-fuer-mangione-wird-verkuendet-image-group/original__640x360" length="20480" type="image/jpeg"/>
+      <category>News</category>
+      <dc:creator>DIE ZEIT: News - </dc:creator>
+      <pubDate>Sat, 19 Dec 2026 05:19:16 -0000</pubDate>
+      <guid isPermaLink="false">{urn:uuid:d3341a2e-a6d8-4632-b989-44665aef5e86}</guid>
+      <content:encoded><![CDATA[<a href="https://www.zeit.de/news/2026-12/18/nach-toedlichen-schuessen-strafe-fuer-mangione-wird-verkuendet"><img style="float:left; margin-right:5px" src="https://img.zeit.de/news/2026-12/19/nach-toedlichen-schuessen-strafe-fuer-mangione-wird-verkuendet-image-group/wide__148x84"></a> None]]></content:encoded>
+    </item>
+</channel>
+</rss>

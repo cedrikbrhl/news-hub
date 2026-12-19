@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:nyt="http://www.nytimes.com/namespaces/rss/2.0" version="2.0">
+  <channel>
+    <title>NYT &gt; Top Stories</title>
+    <link>https://www.nytimes.com</link>
+    <atom:link href="https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml" rel="self" type="application/rss+xml"></atom:link>
+    <description></description>
+    <language>en-us</language>
+    <copyright>Copyright 2026 The New York Times Company</copyright>
+    <lastBuildDate>Sat, 19 Dec 2026 06:30:01 +0000</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 06:13:44 +0000</pubDate>
+    <image>
+      <title>NYT &gt; Top Stories</title>
+      <url>https://static01.nyt.com/images/misc/NYT_logo_rss_250x40.png</url>
+      <link>https://www.nytimes.com</link>
+    </image>
+    <item>
+      <title>Trump Isn’t the Only President That Jensen Huang Pushed on China</title>
+      <link>https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html" rel="standout"></atom:link>
+      <description>New accounts of the Nvidia chief’s campaign against export controls during the Biden administration show how aggressive he has been in pushing back on national security concerns about chip sales abroad.</description>
+      <dc:creator>Jonathan Swan, Maggie Haberman and Julian E. Barnes</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 23:41:05 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States Politics and Government</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Nvidia Security Controversy</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Artificial Intelligence</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Computer Chips</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Embargoes and Sanctions</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">NVIDIA Corporation</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">National Security Council</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Huang, Jen-Hsun</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Huang, Alice (Technology Executive)</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Raimondo, Gina M</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Sullivan, Jacob J (1976- )</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Zients, Jeffrey D</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Trump, Donald J</category>
+      <media:content height="1698" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-biden-huang-top-cvfz/18dc-biden-huang-top-cvfz-mediumSquareAt3X.jpg" width="1698"></media:content>
+      <media:credit>Stella Kalinina for The New York Times</media:credit>
+      <media:description>Jensen Huang speaking in Las Vegas in January 2025.</media:description>
+    </item>
+<item>
+      <title>U.S. Adds Dozens of Companies to Trade Blacklist</title>
+      <link>https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html" rel="standout"></atom:link>
+      <description>The Trump administration, facing criticism for not policing A.I. exports, restricted 47 targets. They included companies related to Megaspeed, a firm involved in the Nvidia scandal.</description>
+      <dc:creator>Ana Swanson</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 23:48:00 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Blacklisting</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Artificial Intelligence</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Industrial Espionage</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Regulation and Deregulation of Industry</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Commerce Department</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Megaspeed International Pte Ltd</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">NVIDIA Corporation</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Lutnick, Howard W</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-entity-list-01-pzgk/18dc-entity-list-01-pzgk-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Gilles Sabrié for The New York Times</media:credit>
+      <media:description>Yangluo Port on the Yangtze River in China. Companies and organizations added to the so-called entity list on Friday are in several countries in addition to China.</media:description>
+    </item>
+<item>
+      <title>Nvidia’s Board Tells Congress It Had to Bring Jensen Huang Back</title>
+      <link>https://www.nytimes.com/2026/12/18/technology/nvidia-board-congress-letter-jensen-huang.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/technology/nvidia-board-congress-letter-jensen-huang.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/technology/nvidia-board-congress-letter-jensen-huang.html" rel="standout"></atom:link>
+      <description>In a letter to Senator Cory Booker, the company explained why the embattled executive quickly returned, while detailing some interactions with Trump administration officials.</description>
+      <dc:creator>Michael S. Schmidt and Tripp Mickle</dc:creator>
+      <pubDate>Fri, 18 Dec 2026 20:11:04 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Boards of Directors</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Appointments and Executive Changes</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">NVIDIA Corporation</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Senate Committee on Banking</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Bessent, Scott</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Booker, Cory A</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Huang, Jen-Hsun</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Clayton, Walter J</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18biz-nvidia-letter-ckhg/18biz-nvidia-letter-ckhg-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Alex Kent/The New York Times</media:credit>
+      <media:description>The letter offers the clearest insight so far into how Nvidia’s board was dealing with Jensen Huang’s resignation.</media:description>
+    </item>
+<item>
+      <title>Luigi Mangione Sentenced to 35 Years in Killing of UnitedHealthcare CEO</title>
+      <link>https://www.nytimes.com/2026/12/18/nyregion/luigi-mangione-sentence-prison.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/nyregion/luigi-mangione-sentence-prison.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/nyregion/luigi-mangione-sentence-prison.html" rel="standout"></atom:link>
+      <description>Prosecutors had sought a life sentence after Mr. Mangione pleaded guilty to a federal stalking charge. He still faces a murder trial in state court in February.</description>
+      <dc:creator>Hurubie Meko, Kate Christobek and Thomas Fuller</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 01:57:14 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Murders, Attempted Murders and Homicides</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">UnitedHealth Group Inc</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Mangione, Luigi</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Thompson, Brian (1974-2024)</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Manhattan (NYC)</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Decisions and Verdicts</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18mangione-leadall-mzwg/18mangione-leadall-mzwg-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Pool photo by Steven Hirsch</media:credit>
+      <media:description>Luigi Mangione in State Supreme Court in Manhattan earlier this month. On Friday, he was sentenced to 35 years in prison on federal stalking charges.</media:description>
+    </item>
+<item>
+      <title>F.A.A. Officials Privately Push for A.I. to Take Over Some Air Traffic Duties</title>
+      <link>https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html" rel="standout"></atom:link>
+      <description>In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by “exception” in the oversight of high-altitude aircraft.</description>
+      <dc:creator>Kate Kelly, Karoun Demirjian and Nicholas Nehamas</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 03:21:01 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Airlines and Airplanes</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Air Traffic Control</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Artificial Intelligence</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Bedford, Bryan</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Federal Aviation Administration</category>
+      <media:content height="1799" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-faa-ai-lgpq/18dc-faa-ai-lgpq-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Kent Nishimura for The New York Times</media:credit>
+      <media:description>The air traffic control tower at Ronald Reagan National Airport earlier this year.</media:description>
+    </item>
+<item>
+      <title>State Dept. Moves to Deport Thousands of Somali Refugees, Calling Them a Threat</title>
+      <link>https://www.nytimes.com/2026/12/18/us/politics/trump-somalis-deportations.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/us/politics/trump-somalis-deportations.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/us/politics/trump-somalis-deportations.html" rel="standout"></atom:link>
+      <description>More than 4,400 Somalis without green cards could be forced to leave the country.</description>
+      <dc:creator>Michael Crowley and Miriam Jordan</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 04:05:07 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States Politics and Government</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Refugees and Displaced Persons</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Somali-Americans</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Homeland Security Department</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">State Department</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Rubio, Marco</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Omar, Ilhan</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Trump, Donald J</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Somalia</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Minnesota</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-somalis-wkzp/18dc-somalis-wkzp-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Octavio Jones/Agence France-Presse — Getty Images</media:credit>
+      <media:description>U.S. Border Patrol agents detaining a man of Somali descent in Minneapolis in January.</media:description>
+    </item>
+<item>
+      <title>Trump Says He Plans to Meet North Korea’s Kim Jong-un ‘Sometime Next Year’</title>
+      <link>https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/us/politics/trump-north-south-korea-nuclear-troops.html" rel="standout"></atom:link>
+      <description>During a meeting with South Korea’s president, Mr. Trump threatened to remove U.S. troops if the South did not spend more on its defense.</description>
+      <dc:creator>David E. Sanger</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 01:48:46 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">International Relations</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States Politics and Government</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States International Relations</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Territorial Disputes</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Nuclear Weapons</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Nuclear Nonproliferation Treaty</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Nuclear Energy</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">International Atomic Energy Agency</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Biden, Joseph R Jr</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Kim Jong-un</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Lee Jae-myung</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Trump, Donald J</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Xi Jinping</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">North Korea</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">South Korea</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Taiwan</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-prexy-fvgz/18dc-prexy-fvgz-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Kenny Holston/The New York Times</media:credit>
+      <media:description>During a meeting with President Lee Jae Myung of South Korea, President Trump seemed to conflate China and Taiwan, the self-governing island.</media:description>
+    </item>
+<item>
+      <title>Trump Administration Bypasses Congress to Advance Nearly $7 Billion in Arms to Israel</title>
+      <link>https://www.nytimes.com/2026/12/18/us/politics/trump-israel-arms-sale.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/us/politics/trump-israel-arms-sale.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/us/politics/trump-israel-arms-sale.html" rel="standout"></atom:link>
+      <description>The State Department is pushing through the offensive weapons sales over Democrats’ objections, leaving Congress little time to intervene before the new session begins.</description>
+      <dc:creator>Robert Jimison and Edward Wong</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 00:58:50 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States Politics and Government</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Arms Trade</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Foreign Aid</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Defense and Military Forces</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Missiles and Missile Defense Systems</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Israel</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Meeks, Gregory W</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Shaheen, Jeanne</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">State Department</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_org">Boeing Company</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-cong-arms-gwcl/18dc-cong-arms-gwcl-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Ahmad Hasaballah/Getty Images</media:credit>
+      <media:description>An explosion from an Israeli attack on Gaza City in July. A growing number of Democratic and Republican lawmakers have said they will work to end U.S. military aid to Israel, in part because of the war in Gaza.</media:description>
+    </item>
+<item>
+      <title>Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him</title>
+      <link>https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html" rel="standout"></atom:link>
+      <description>Hundreds of mourners joined family and officials in southern Brooklyn to honor the life of the man known as Jacky who died this month after a brutal subway attack.</description>
+      <dc:creator>Liam Stack</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 03:10:24 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Funerals and Memorials</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Subways</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Chinese-Americans</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Asian-Americans</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Assaults</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Liang Jiecai (Jacky)</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Mamdani, Zohran</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Hochul, Kathleen C</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_geo">Brooklyn (NYC)</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18met-funeral-ledeall-01-zlkf/18met-funeral-ledeall-01-zlkf-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Lexi Parra/The New York Times</media:credit>
+      <media:description>Liang Jiecai, the man who died this month following a brutal subway attack, was laid to rest on Friday.</media:description>
+    </item>
+<item>
+      <title>Democrats’ First 100-Hour To-Do List: Medicaid, Iran and Tariffs</title>
+      <link>https://www.nytimes.com/2026/12/18/us/politics/democrats-congress-agenda.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/18/us/politics/democrats-congress-agenda.html</guid>
+      <atom:link href="https://www.nytimes.com/2026/12/18/us/politics/democrats-congress-agenda.html" rel="standout"></atom:link>
+      <description>Representative Hakeem Jeffries, the incoming speaker, said his party’s first three bills will roll back Medicaid cuts, repeal President Trump’s tariffs and direct him to end the war.</description>
+      <dc:creator>Michael Gold</dc:creator>
+      <pubDate>Sat, 19 Dec 2026 00:01:43 +0000</pubDate>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">United States Politics and Government</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Law and Legislation</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/des">Elections, House of Representatives</category>
+      <category domain="http://www.nytimes.com/namespaces/keywords/nyt_per">Jeffries, Hakeem</category>
+      <media:content height="1800" medium="image" url="https://static01.nyt.com/images/2026/12/18/multimedia/18dc-dems-ptwj/18dc-dems-ptwj-mediumSquareAt3X.jpg" width="1800"></media:content>
+      <media:credit>Kenny Holston/The New York Times</media:credit>
+      <media:description>Medicaid cuts “are an urgent matter because they are scheduled to take effect in the next six months,” Mr. Jeffries said in an interview Friday afternoon.</media:description>
+    </item>
+</channel>
+</rss>
