@@ -114,8 +114,7 @@ body:has(#f-themen:checked) .feed-main:not(:has([data-g~="themen"]))::after{cont
 .end{color:var(--muted);font-size:.9rem;text-align:center;margin:2.5rem 0 0}
 main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
-.feed li{border-top:1px solid var(--line)}
-.feed li:first-child{border-top:0}
+.feed li{border-bottom:1px solid var(--line)}
 .item{display:block;padding:.85rem 1rem 1rem;color:inherit;text-decoration:none}
 .item:active,.item:hover{background:var(--hover)}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .35rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}

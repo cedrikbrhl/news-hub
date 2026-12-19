@@ -235,3 +235,10 @@ test('browser bar colour matches the page background (light and dark)', () => {
   assert.ok(html.includes('<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">'));
   assert.ok(html.includes('<meta name="theme-color" content="#14181E" media="(prefers-color-scheme: dark)">'));
 });
+
+test('no double line under the filter bar when a filter hides the first entry: lines go below each entry', () => {
+  const html = page();
+  assert.ok(html.includes('.feed li{border-bottom:1px solid var(--line)}'));
+  assert.ok(!html.includes('li:first-child{border-top:0}'));
+  assert.ok(!/\.feed li\{[^}]*border-top/.test(html));
+});

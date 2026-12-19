@@ -24,4 +24,4 @@ Sind alle Quellen nicht erreichbar, bleibt die Seite vom Vortag stehen.
 
 Design und Plan: `docs/design.md`, `docs/plan.md`.
 
-Home-Bildschirm-Symbol: `static/apple-touch-icon.png`, erzeugt mit `python3 scripts/make-icon.py` (braucht Pillow und die Mac-Schrift Iowan Old Style). Großes „Z“ wie die Überschrift, darunter drei Feed-Zeilen in den Farben von Köln, Welt und Themen.
+Home-Bildschirm-Symbol: `static/apple-touch-icon.png` (helles „Z“ mit sechs Quellenpunkten; ein dunkler Gegenentwurf vom 19.12.2026 wurde verworfen, Cedrik: „Das alte, danke!“).
