@@ -31,6 +31,12 @@ export function cleanText(s) {
 
 const textOf = (v) => (v == null ? '' : typeof v === 'object' ? String(v['#text'] ?? '') : String(v));
 
+/** Bildserver mit Größenparameter (KStA/DuMont) klein anfordern. */
+function smallImage(url) {
+  if (!url) return null;
+  return /image\.ds\.dumont\.de/.test(url) ? url.replace(/([?&])w=\d+/, '$1w=240') : url;
+}
+
 function imageOf(item) {
   const enc = item.enclosure;
   if (enc && enc['@_url'] && /^image\//.test(enc['@_type'] ?? 'image/')) return enc['@_url'];
@@ -64,7 +70,7 @@ export function parseFeed(xml) {
         title: cleanText(item.title),
         link,
         teaser: cleanText(item.description),
-        image: imageOf(item),
+        image: smallImage(imageOf(item)),
         paid: paidOf(item),
       };
     })

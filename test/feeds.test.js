@@ -55,3 +55,9 @@ test('dedupe drops same link with #ref suffix', () => {
   const b = { ...a, id: '2', link: 'https://x.de/a#ref=rss' };
   assert.equal(dedupe([a, b]).length, 1);
 });
+
+test('ksta: image is requested small, not 1600px wide', () => {
+  const a = parseFeed(fx('ksta')).find((x) => x.id === '1444153');
+  assert.match(a.image, /[?&]w=240(&|$)/);
+  assert.doesNotMatch(a.image, /w=1600/);
+});
