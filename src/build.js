@@ -1,41 +1,72 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { parseFeed, dedupe } from './feeds.js';
-import { homeOrder, pickByOrder } from './order.js';
+import { parseFeed, dedupe, skipAds, paidFromPage } from './feeds.js';
+import { homeOrder, pickByOrder, ownFirst } from './order.js';
 import { renderPage } from './render.js';
 
 const PER_SOURCE = 8;
-const KSTA_HOME = 'https://www.ksta.de/';
+const DAY = 24 * 3600e3;
 
+/** Reihenfolge = Reihenfolge beim Mischen (Welt und Köln im Wechsel). */
 export const SOURCES = [
-  { key: 'zeit', name: 'Die Zeit', short: 'Zeit', feed: 'https://newsfeed.zeit.de/index' },
-  { key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', feed: 'https://feed.ksta.de/feed/rss/index.rss' },
-  { key: 'spiegel', name: 'Der Spiegel', short: 'Spiegel', feed: 'https://www.spiegel.de/index.rss' },
-  { key: 'nyt', name: 'New York Times', short: 'NYT', feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
+  { key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
+    agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link) },
+  { key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', feed: 'https://feed.ksta.de/feed/rss/index.rss',
+    home: 'https://www.ksta.de/' },
+  { key: 'spiegel', name: 'Der Spiegel', short: 'Spiegel', group: 'welt', feed: 'https://www.spiegel.de/index.rss',
+    paidFromArticle: true },
+  { key: 'express', name: 'Express', short: 'Express', group: 'koeln', feed: 'https://feed.express.de/feed/rss/index.rss',
+    home: 'https://www.express.de/' },
+  { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
+    feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
+  { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
+    feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY },
 ];
 
-async function loadSource(src, fetchText) {
-  const items = dedupe(parseFeed(await fetchText(src.feed)));
-  if (items.length === 0) throw new Error('keine Artikel im Feed');
-  if (src.key !== 'ksta') return items.slice(0, PER_SOURCE);
+async function orderFromHome(src, items, fetchText) {
   let ids = [];
   try {
-    ids = homeOrder(await fetchText(KSTA_HOME), "www.ksta.de");
+    ids = homeOrder(await fetchText(src.home), new URL(src.home).host);
   } catch (err) {
-    console.warn(`ksta Startseite: ${err.message} – nutze Feed-Reihenfolge`);
+    console.warn(`${src.key} Startseite: ${err.message} – nutze Feed-Reihenfolge`);
   }
-  return pickByOrder(items, ids, PER_SOURCE);
+  return pickByOrder(items, ids, items.length);
 }
 
+/** Bezahlhinweis aus den Artikelseiten; nicht erreichbare Seiten bleiben unbekannt. */
+const withPaidFromArticles = (articles, fetchText) =>
+  Promise.all(
+    articles.map(async (a) => {
+      try {
+        return { ...a, paid: paidFromPage(await fetchText(a.link)) };
+      } catch {
+        return { ...a, paid: null };
+      }
+    }),
+  );
+
+async function loadSource(src, fetchText, now) {
+  let items = skipAds(dedupe(parseFeed(await fetchText(src.feed))));
+  if (items.length === 0) throw new Error('keine Artikel im Feed');
+  if (src.maxAge) items = items.filter((a) => a.date && now - new Date(a.date) <= src.maxAge);
+  if (src.home) items = await orderFromHome(src, items, fetchText);
+  if (src.agency) items = ownFirst(items, src.agency);
+  let articles = items.slice(0, src.limit ?? PER_SOURCE);
+  if (src.paidFromArticle) articles = await withPaidFromArticles(articles, fetchText);
+  return articles;
+}
+
+const meta = ({ key, name, short, group, lang }) => ({ key, name, short, group, lang: lang ?? 'de' });
+
 /** Lädt alle Quellen; eine kaputte Quelle wird zum Hinweis statt zum Abbruch. */
-export async function buildSections(fetchText) {
+export async function buildSections(fetchText, now = new Date()) {
   return Promise.all(
     SOURCES.map(async (src) => {
       try {
-        return { key: src.key, name: src.name, short: src.short, articles: await loadSource(src, fetchText), error: false };
+        return { ...meta(src), articles: await loadSource(src, fetchText, now), error: false };
       } catch (err) {
         console.warn(`${src.key}: ${err.message}`);
-        return { key: src.key, name: src.name, short: src.short, articles: [], error: true };
+        return { ...meta(src), articles: [], error: true };
       }
     }),
   );
