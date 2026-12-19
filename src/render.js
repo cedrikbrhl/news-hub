@@ -70,24 +70,45 @@ function renderItem(a, now) {
 ${teaser}</a></li>`;
 }
 
+const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
+const darkRules = (sel) => `${sel}{${DARK_VARS}}
+${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
+${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
+${sel} .i-moon{display:none}${sel} .i-sun{display:block}`;
+/** Dunkel, wenn das System dunkel ist und nicht „hell“ gewählt wurde, oder wenn „dunkel“ gewählt wurde. */
+const DARK = `@media (prefers-color-scheme:dark){${darkRules(':root:not([data-theme=light])')}}
+${darkRules(':root[data-theme=dark]')}`;
+
 const CSS = `
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
 --wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
---sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;
---zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;
---wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--hover:rgb(227 231 237/.05);--read:#6A7482}}
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+${DARK}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
-header{padding:2.5rem .25rem 1.25rem}
+header{padding:.9rem .25rem 1.4rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}
+.brand{display:flex;align-items:center;gap:.6rem;margin:0;font:600 1.05rem/1 var(--serif);letter-spacing:.01em}
+.mark{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.5rem;background:color-mix(in srgb,var(--ink) 7%,transparent);font:600 1.2rem/1 var(--serif)}
+.tools{display:flex;gap:.4rem}
+.tool{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}
+.tool:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tool[hidden]{display:none}
+.tool svg{width:1.2rem;height:1.2rem}
+.i-sun{display:none}
+.reload svg{transition:transform .45s ease}
+.reload:active svg{transform:rotate(160deg)}
+@media (prefers-reduced-motion:reduce){.reload svg{transition:none}}
 .weekday{font:600 clamp(2.6rem,12vw,3.6rem)/1 var(--serif);letter-spacing:-0.02em;margin:0}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
-.updated{color:var(--muted);font-size:.875rem;margin:.75rem 0 0}
-.reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
+.updated{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;color:var(--muted);font-size:.875rem;margin:1rem 0 0}
+.dots{display:flex;gap:.3rem}
+.dot{width:.55rem;height:.55rem;border-radius:2px;background:var(--c)}
 nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);
 border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .filter{display:flex;gap:.25rem;margin:0 -.4rem;padding:0;border:0;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -132,8 +153,6 @@ h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;hyphens:m
 .item img{display:block;width:76px;height:76px;object-fit:cover;background:var(--line)}
 .veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}
 .item:visited .veil{background-color:rgb(255 255 255/.55)}
-@media (prefers-color-scheme:dark){.veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
-.item:visited .veil{background-color:rgb(20 24 30/.55)}}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
 .paid{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}
 .lock{display:block;width:.7rem;height:.7rem}
@@ -176,12 +195,42 @@ function splitEntries(sections) {
   return { main: all.filter((e) => !e.isMore), more: all.filter((e) => e.isMore) };
 }
 
-/** Ganze Seite als HTML-String, ohne JavaScript. */
+const icon = (cls, body) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const TOOLS = `<a class="tool reload" href="./" aria-label="Neu laden" title="Neu laden">${icon('', '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>')}</a>`
+  + `<button class="tool theme" type="button" hidden aria-label="Hell oder dunkel" title="Hell oder dunkel">`
+  + icon('i-moon', '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')
+  + icon('i-sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>')
+  + '</button>';
+
+/** Hell/Dunkel-Schalter: merkt sich die Wahl; zurück auf die Systemeinstellung, wenn die Wahl ihr entspricht. */
+const THEME_SCRIPT = `(function () {
+  var r = document.documentElement, b = document.querySelector('.theme'), q = matchMedia('(prefers-color-scheme: dark)');
+  var now = function () { return r.dataset.theme || (q.matches ? 'dark' : 'light'); };
+  var bar = function () {
+    document.querySelectorAll('meta[name=theme-color]').forEach(function (m) {
+      var dark = r.dataset.theme ? r.dataset.theme === 'dark' : /dark/.test(m.media);
+      m.content = dark ? '#14181E' : '#FFFFFF';
+    });
+  };
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    var next = now() === 'dark' ? 'light' : 'dark', sys = q.matches ? 'dark' : 'light';
+    if (next === sys) delete r.dataset.theme; else r.dataset.theme = next;
+    try { if (next === sys) localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+    bar();
+  });
+  bar();
+})();`;
+
+/** Ganze Seite als HTML-String; ein kleines Skript nur für den Hell/Dunkel-Schalter. */
 export function renderPage({ sections, updatedAt }) {
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
   const { main, more } = splitEntries(sections);
+  const count = main.length + more.length;
+  const live = sections.filter((s) => !s.error && (s.articles.length || s.more?.length));
+  const dots = live.map((s) => `<span class="dot src-${esc(s.key)}" title="${esc(s.name)}"></span>`).join('');
   const items = main.map((a) => renderItem(a, updatedAt)).join('\n');
   const moreHtml = more.length
     ? `\n<section class="more">
@@ -207,14 +256,16 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Zeitungsschau – ${esc(weekday)}, ${esc(day)}</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>${CSS}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
+<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">Z</span>Zeitungsschau</p><div class="tools">${TOOLS}</div></div>
 <h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
-<p class="updated">Aktualisiert um ${esc(time)} Uhr. <a class="reload" href="./">Neu laden</a></p>
+<p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
 </header>
 <nav><fieldset class="filter"><legend class="sr">Quellen filtern</legend>
 ${radio('alle', 'Alle', true)}
@@ -230,6 +281,7 @@ ${items}
 </main>
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
+<script>${THEME_SCRIPT}</script>
 </body>
 </html>
 `;

@@ -32,9 +32,6 @@ test('paid marker: lock with "Abo" in the source line (before the time), only fo
   assert.ok(!one({ paid: false }).includes('class="paid"'));
 });
 
-test('no script tags at all', () => {
-  assert.ok(!page().includes('<script'));
-});
 
 test('articles open in the same window', () => {
   const html = page();
@@ -95,10 +92,43 @@ test('failed sources are named once above the list', () => {
   assert.ok(!page().includes('Gerade nicht erreichbar'));
 });
 
-test('home screen icon and reload link', () => {
+test('home screen icon; header bar with name, round reload button and theme switch', () => {
   const html = page();
   assert.ok(html.includes('<link rel="apple-touch-icon" href="apple-touch-icon.png">'));
-  assert.match(html, /<a [^>]*href="\.\/"[^>]*>Neu laden<\/a>/);
+  assert.match(html, /<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">Z<\/span>Zeitungsschau<\/p><div class="tools">/);
+  assert.match(html, /<a class="tool reload" href="\.\/" aria-label="Neu laden" title="Neu laden"><svg[^>]*aria-hidden="true">/);
+  // Ohne Skript bleibt der Schalter versteckt, die Seite folgt dann der Systemeinstellung.
+  assert.match(html, /<button class="tool theme" type="button" hidden aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg class="i-moon"[^>]*>.*<\/svg><svg class="i-sun"[^>]*>.*<\/svg><\/button>/);
+  assert.ok(!html.includes('>Neu laden</a>'));
+});
+
+test('header summary: one coloured dot per source (like the icon), article and source count, time', () => {
+  const html = page([sec(), sec({ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', articles: [art({ id: '2', link: 'https://x.de/b' }), art({ id: '3', link: 'https://x.de/c' })] }),
+    sec({ key: 'nyt', name: 'New York Times', short: 'NYT', error: true, articles: [] })]);
+  assert.match(html, /<p class="updated"><span class="dots" aria-hidden="true"><span class="dot src-zeit" title="Die Zeit"><\/span><span class="dot src-ksta" title="Kölner Stadt-Anzeiger"><\/span><\/span>3 Artikel aus 2 Quellen, Stand 06:02 Uhr<\/p>/);
+  assert.ok(html.includes('.dot{width:.55rem;height:.55rem;border-radius:2px;background:var(--c)}'));
+  assert.match(page(), /1 Artikel aus 1 Quelle,/);
+});
+
+test('theme switch: small inline script, remembers the choice, back to automatic when it matches the system', () => {
+  const html = page();
+  const scripts = html.match(/<script>[\s\S]*?<\/script>/g);
+  assert.equal(scripts.length, 2);
+  assert.ok(!html.includes('<script src'));
+  // Früh im Kopf, damit nichts aufblitzt.
+  assert.ok(html.indexOf(scripts[0]) < html.indexOf('<style>'));
+  assert.ok(scripts[0].includes("localStorage.getItem('theme')"));
+  assert.ok(scripts[1].includes("localStorage.removeItem('theme')"));
+  assert.ok(scripts[1].includes('theme-color'));
+  assert.ok(scripts[1].includes('.hidden = false') || scripts[1].includes('.hidden=false'));
+});
+
+test('dark colours apply with the system setting unless light was chosen, or when dark was chosen', () => {
+  const html = page();
+  assert.match(html, /:root\{[^}]*color-scheme:light\}/);
+  assert.match(html, /@media \(prefers-color-scheme:dark\)\{:root:not\(\[data-theme=light\]\)\{[^}]*--bg:#14181E[^}]*color-scheme:dark\}/);
+  assert.match(html, /\n:root\[data-theme=dark\]\{[^}]*--bg:#14181E[^}]*color-scheme:dark\}/);
+  assert.ok(html.includes(':root[data-theme=dark] .i-moon{display:none}'));
 });
 
 test('splitKicker splits short lead-ins only', () => {
@@ -277,7 +307,7 @@ test('hover highlights the whole entry between the dividers', () => {
 test('read articles fade clearly: title, kicker, teaser, source, author and time in a light "read" colour', () => {
   const html = page();
   assert.match(html, /:root\{[^}]*--read:#8D97A4/);
-  assert.match(html, /prefers-color-scheme:dark\)\{:root\{[^}]*--read:#6A7482/);
+  assert.match(html, /prefers-color-scheme:dark\)\{:root:not\(\[data-theme=light\]\)\{[^}]*--read:#6A7482/);
   assert.ok(html.includes('.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}'));
   assert.ok(!html.includes('.also'));
 });
@@ -305,7 +335,10 @@ test('read articles: picture fades (veil turns light; dark mode: turns dark), us
   const html = page();
   assert.ok(html.includes('.veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}'));
   assert.ok(html.includes('.item:visited .veil{background-color:rgb(255 255 255/.55)}'));
-  assert.match(html, /prefers-color-scheme:dark\)\{[^@]*\.veil\{background-color:rgb\(255 255 255\/\.55\);mix-blend-mode:multiply\}\s*\.item:visited \.veil\{background-color:rgb\(20 24 30\/\.55\)\}/);
+  for (const sel of [':root:not([data-theme=light])', ':root[data-theme=dark]']) {
+    assert.ok(html.includes(`${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}`), sel);
+    assert.ok(html.includes(`${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}`), sel);
+  }
 });
 
 test('paid label: small grey pill, lock centred next to the text, fades when read', () => {

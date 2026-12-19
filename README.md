@@ -17,7 +17,7 @@ Antippen öffnet den Originalartikel.
 1. Repository öffentlich anlegen (GitHub Pages ist im kostenlosen Konto nur für öffentliche Repositories möglich) und hochladen.
 2. Settings → Pages → Source: „GitHub Actions“ wählen. Ohne diesen Schritt schlägt der erste Lauf fehl.
 3. Actions → „Zeitungsschau täglich“ → „Run workflow“. Danach ist die Seite unter `https://<konto>.github.io/zeitungsschau/` erreichbar.
-4. Am iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Oben auf der Seite gibt es „Neu laden“, weil die Homescreen-Ansicht keine Adressleiste hat.
+4. Am iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Oben rechts gibt es einen runden Neu-laden-Knopf, weil die Homescreen-Ansicht keine Adressleiste hat, und daneben den Hell/Dunkel-Schalter. Der Schalter ist das einzige JavaScript der Seite: Er merkt sich die Wahl im Browser und folgt wieder der Systemeinstellung, wenn man auf deren Farbe zurückschaltet. Ohne JavaScript bleibt er versteckt.
 
 Der Lauf hält sich selbst aktiv (GitHub würde geplante Läufe sonst nach 60 Tagen ohne Aktivität stilllegen).
 Sind alle Quellen nicht erreichbar, bleibt die Seite vom Vortag stehen.
