@@ -2,7 +2,7 @@ name: Zeitungsschau täglich
 
 on:
   schedule:
-    - cron: '2 5 * * *'   # 06:02 Winterzeit, 07:02 Sommerzeit (GitHub rechnet in UTC)
+    - cron: '7 * * * *'   # jede Stunde, 7 Minuten nach (volle Stunden sind bei GitHub oft verspätet)
   workflow_dispatch:
   push:
     branches: [main]
@@ -42,7 +42,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
   keepalive:
-    # GitHub legt geplante Läufe nach 60 Tagen ohne Aktivität still; das schaltet sie täglich wieder aktiv.
+    # GitHub legt geplante Läufe nach 60 Tagen ohne Aktivität still; das schaltet sie bei jedem Lauf wieder aktiv.
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     permissions:

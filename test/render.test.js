@@ -348,3 +348,23 @@ test('paid label: small grey pill, lock centred next to the text, fades when rea
   assert.ok(html.includes('.item:visited .paid'));
   assert.ok(!html.includes('.plus{'));
 });
+
+test('tab icon (favicon) in two sizes next to the home screen icon', () => {
+  const html = page();
+  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">'));
+  assert.ok(html.includes('<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">'));
+});
+
+test('end of list says the page refreshes every hour', () => {
+  const html = page();
+  assert.ok(html.includes('<p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>'));
+  assert.ok(!html.includes('Morgen früh'));
+});
+
+test('desktop header: date on the left, source dots and count on the right, bottom-aligned (two lines high)', () => {
+  const html = page();
+  const desk = html.slice(html.indexOf('@media (min-width:760px)'));
+  assert.ok(desk.includes('header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}'));
+  assert.ok(desk.includes('.bar{grid-column:1/-1}'));
+  assert.ok(desk.includes('.updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}'));
+});

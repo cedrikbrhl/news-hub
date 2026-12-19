@@ -163,6 +163,10 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 @media (min-width:760px){.wrap{max-width:52rem}
+header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}
+.bar{grid-column:1/-1}
+.weekday,.day{grid-column:1}
+.updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}
 .feed{margin:0}
 .item{padding:1.35rem .9rem 1.4rem}
 .meta{margin-bottom:.55rem}
@@ -255,6 +259,8 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <title>Zeitungsschau – ${esc(weekday)}, ${esc(day)}</title>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>${CSS}</style>
@@ -277,7 +283,7 @@ ${radio('themen', 'Themen')}
 ${notice}<ol class="feed feed-main">
 ${items}
 </ol>${moreHtml}
-<p class="end">Das war alles. Morgen früh gibt es neue Artikel.</p>
+<p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
 </main>
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>

@@ -5,7 +5,7 @@ Eine ruhige Handy-Seite mit den Top-Artikeln von Die Zeit, Kölner Stadt-Anzeige
 Quellen-Besonderheiten: WDR ist ein Atom-Feed, die Aufmacher der Redaktion stehen vorn, Autor „WDR“ wird weggelassen. Stadt Köln: Sammelmeldungen („Ämter und Stadtbezirke“, „Baustellen in den Stadtteilen“) fallen weg, Anreißer aus nur einem Datum auch. 9to5Mac: Podcast-Rückblicke und Deals fallen weg, Bilder klein (?w=240). The Decoder: ohne Bild, weil es nur 2,4-MB-Originale gibt. Fuji Rumors: die Werbezeile „Join Now …“ wird entfernt. Englische Titel bekommen nur bei kurzen Etiketten (1–2 Wörter vor dem Doppelpunkt) eine Dachzeile.
 Antippen öffnet den Originalartikel.
 
-- **Aktualisierung:** täglich automatisch um 06:02 Uhr (im Sommer 07:02 Uhr, weil GitHub in UTC rechnet).
+- **Aktualisierung:** jede Stunde automatisch, 7 Minuten nach der vollen Stunde (bis 19.12.2026 einmal täglich; Cedrik wollte es „lieber nur stündlich“ statt alle 30 Minuten).
   GitHub startet geplante Läufe manchmal einige Minuten später.
 - **Sofort neu laden:** auf GitHub unter „Actions“ → „Zeitungsschau täglich“ → „Run workflow“.
 - **Lokal:** `npm install`, dann `npm test` und `npm run build` – die Seite liegt danach in `dist/index.html`.
@@ -24,4 +24,4 @@ Sind alle Quellen nicht erreichbar, bleibt die Seite vom Vortag stehen.
 
 Design und Plan: `docs/design.md`, `docs/plan.md`.
 
-Home-Bildschirm-Symbol: `static/apple-touch-icon.png` (helles „Z“ mit sechs Quellenpunkten; ein dunkler Gegenentwurf vom 19.12.2026 wurde verworfen, Cedrik: „Das alte, danke!“).
+Tab-Symbol (Favicon): `static/favicon-32.png` und `favicon-48.png`, verkleinert aus dem Home-Bildschirm-Symbol. Home-Bildschirm-Symbol: `static/apple-touch-icon.png` (helles „Z“ mit sechs Quellenpunkten; ein dunkler Gegenentwurf vom 19.12.2026 wurde verworfen, Cedrik: „Das alte, danke!“).
