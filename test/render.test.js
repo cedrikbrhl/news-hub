@@ -242,3 +242,23 @@ test('no double line under the filter bar when a filter hides the first entry: l
   assert.ok(!html.includes('li:first-child{border-top:0}'));
   assert.ok(!/\.feed li\{[^}]*border-top/.test(html));
 });
+
+test('desktop: more air – larger teaser with more line spacing, more space between entries; phone unchanged', () => {
+  const html = page();
+  const desk = html.slice(html.indexOf('@media (min-width:760px)'));
+  assert.ok(desk.includes('.teaser{font-size:1rem;line-height:1.6;margin-top:.6rem}'));
+  assert.ok(desk.includes('.item{padding:1.35rem .9rem 1.4rem}'));
+  assert.ok(desk.includes('.meta{margin-bottom:.55rem}'));
+  assert.ok(desk.includes('h3{font-size:1.25rem;line-height:1.32}'));
+  assert.ok(html.includes('.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}'));
+});
+
+test('desktop: teaser sits next to the picture, directly under the headline (no gap below the title)', () => {
+  const html = page();
+  const desk = html.slice(html.indexOf('@media (min-width:760px)'));
+  assert.ok(desk.includes('.item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.1rem}'));
+  assert.ok(desk.includes('.item .meta{grid-column:1/-1}'));
+  assert.ok(desk.includes('.item .row{display:contents}'));
+  assert.ok(desk.includes('.item img{grid-column:2;grid-row:2/span 2}'));
+  assert.ok(desk.includes('.item .teaser{grid-column:1}'));
+});
