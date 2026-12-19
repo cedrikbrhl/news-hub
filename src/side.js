@@ -66,13 +66,13 @@ function weatherBox(w) {
 function airRow(a) {
   const step = AQI.findIndex(([, label]) => label === a.label) + 1;
   const detail = `Index ${a.index}, Feinstaub ${de(a.pm25, 1)} µg/m³, Stickstoffdioxid ${de(a.no2, 0)} µg/m³`;
-  return `<div title="${esc(detail)}"><dt>Luftqualität</dt><dd><span class="aqi aqi-${step}">${esc(a.label)}</span></dd></div>`;
+  return `<div><dt>Luftqualität</dt><dd><span class="aqi aqi-${step}">${esc(a.label)}</span></dd><dd class="fine">${esc(detail)}</dd></div>`;
 }
 function rhineRow(p) {
   const change = p.diff == null ? '' : p.diff === 0 ? 'wie gestern' : `${Math.abs(p.diff)} cm ${p.diff > 0 ? 'mehr' : 'weniger'} als gestern`;
   // „normal“ ist keine Nachricht; nur ungewöhnliche Stände werden genannt.
   const line = [p.state && p.state !== 'normal' ? `Wasserstand ${p.state}` : '', change].filter(Boolean).join(', ');
-  return `<div><dt>Rhein</dt><dd><b>${de(p.cm / 100, 2)} m</b>${line ? `<small>${esc(line)}</small>` : ''}</dd></div>`;
+  return `<div><dt>Rhein</dt><dd><b>${de(p.cm / 100, 2)} m</b></dd>${line ? `<dd class="fine">${esc(line)}</dd>` : ''}</div>`;
 }
 
 export function renderSide(side) {

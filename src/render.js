@@ -197,11 +197,11 @@ h3{font-size:1.25rem;line-height:1.32}
 .lo{color:var(--muted)}
 .wx > .sub{margin-top:.6rem}
 .facts{margin:0}
-.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:.85rem;font-weight:600}
 .facts dd{margin:0;text-align:right}
 .facts b{font:600 1.05rem/1.2 var(--serif)}
-.facts small{display:block;margin-top:.15rem;color:var(--muted);font-size:.75rem}
+.facts .fine{grid-column:1/-1;margin-top:.3rem;text-align:left;color:var(--muted);font-size:.75rem;line-height:1.4}
 .aqi{display:inline-block;padding:.15rem .6rem;border-radius:999px;font:600 .85rem/1.2 var(--sans);color:var(--q);background:color-mix(in srgb,var(--q) 14%,transparent)}
 .aqi-1,.aqi-2{--q:var(--polizei)}.aqi-3{--q:var(--utopia)}.aqi-4,.aqi-5,.aqi-6{--q:var(--stadt)}
 .credit{margin:1rem 0 0;color:var(--muted);font-size:.72rem;line-height:1.4}

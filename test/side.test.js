@@ -37,13 +37,10 @@ test('renderSide: one calm block, weather with a three-day table, then air and R
   assert.equal((html.match(/<tr>/g) || []).length, 3);
   assert.ok(html.includes('<tr><th>Heute</th><td>Starker Nieselregen</td><td class="t"><span class="lo">8°</span> 9°</td></tr>'));
   assert.ok(html.includes('Sonne 08:31 bis 16:27'));
-  // Luft und Rhein als zwei gleich gebaute Zeilen; Einzelwerte nur beim Darüberfahren
-  assert.ok(html.includes('<dt>Luftqualität</dt>'));
-  assert.ok(html.includes('class="aqi aqi-2"'));
-  assert.ok(html.includes('title="Index 21, Feinstaub 3,3 µg/m³, Stickstoffdioxid 11 µg/m³"'));
-  assert.ok(html.includes('<dt>Rhein</dt>'));
-  assert.ok(html.includes('<b>2,64 m</b>'));
-  assert.ok(html.includes('15 cm weniger als gestern'));
+  // Luft und Rhein als zwei gleich gebaute Zeilen, Details sichtbar darunter (Cedrik mochte sie)
+  assert.ok(html.includes('<dt>Luftqualität</dt><dd><span class="aqi aqi-2">gut</span></dd><dd class="fine">Index 21, Feinstaub 3,3 µg/m³, Stickstoffdioxid 11 µg/m³</dd>'));
+  assert.ok(html.includes('<dt>Rhein</dt><dd><b>2,64 m</b></dd><dd class="fine">15 cm weniger als gestern</dd>'));
+  assert.ok(!html.includes('title='));
   assert.ok(!html.includes('Wasserstand normal'), 'normal ist keine Nachricht');
   assert.ok(html.includes('Open-Meteo'));
   assert.ok(html.includes('PEGELONLINE'));
