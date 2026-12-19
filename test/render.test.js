@@ -159,7 +159,7 @@ test('flat list like a social feed: no card frame, full width on the phone, one 
   const html = page();
   assert.ok(html.includes('.feed{list-style:none;margin:0 -1rem;padding:0}'));
   assert.ok(!/\.feed\{[^}]*border-radius/.test(html));
-  assert.match(html, /@media \(min-width:760px\)\{\.wrap\{max-width:46rem\}/);
+  assert.match(html, /@media \(min-width:760px\)\{\.wrap\{max-width:52rem\}/);
   assert.ok(!html.includes('grid-template-columns:1fr 1fr'));
 });
 
@@ -268,4 +268,17 @@ test('hover highlights the whole entry between the dividers, including the "Auch
   assert.ok(html.includes('.feed li:has(.item:hover,.item:active,.also:hover,.also:active){background:var(--hover)}'));
   assert.ok(!html.includes('.item:active,.item:hover{background'));
   assert.ok(!html.includes('.item,.also{border-radius:10px}'));
+});
+
+test('read articles fade clearly: title, kicker, teaser, source, author and time in a light "read" colour', () => {
+  const html = page();
+  assert.match(html, /:root\{[^}]*--read:#A0A9B5/);
+  assert.match(html, /prefers-color-scheme:dark\)\{:root\{[^}]*--read:#5C6673/);
+  assert.ok(html.includes('.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}'));
+  assert.ok(html.includes('.also:visited .t,.also:visited .src{color:var(--read)}'));
+});
+
+test('desktop: slightly bigger pictures for the wider column', () => {
+  const desk = page().slice(page().indexOf('@media (min-width:760px)'));
+  assert.ok(desk.includes('.item img{width:120px;height:90px}'));
 });
