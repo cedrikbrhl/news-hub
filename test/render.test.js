@@ -83,10 +83,6 @@ test('kicker is shown above the shortened headline', () => {
   assert.match(html, /<p class="kicker">Krankenkassenreform<\/p><h3>Ärzteverband warnt vor Überforderung/);
 });
 
-test('English sources are marked lang="en"', () => {
-  assert.match(page([sec({ key: 'nyt', short: 'NYT', lang: 'en' })]), /<li data-g="welt" lang="en">/);
-});
-
 test('headlines are never hyphenated', () => {
   assert.ok(!page().includes('hyphens:auto'));
 });
@@ -119,4 +115,29 @@ test('formatWhen: today, yesterday, older, invalid', () => {
   assert.equal(formatWhen('2026-12-17T10:00:00Z', NOW), '17. Dez.');
   assert.equal(formatWhen(null, NOW), '');
   assert.equal(formatWhen('quatsch', NOW), '');
+});
+
+test('review: "gestern" is the previous calendar day across the DST switch', () => {
+  // 29.03.2027 00:30 Sommerzeit; Artikel vom Sonntag 28.03. 12:00
+  assert.equal(formatWhen('2027-03-28T10:00:00Z', new Date('2027-03-28T22:30:00Z')), 'gestern 12:00');
+});
+
+test('review: English lang only on the English texts, not on the German meta line', () => {
+  const html = page([sec({ key: 'nyt', short: 'NYT', lang: 'en', articles: [art({ title: 'Opinion: Hello', author: 'A B' })] })]);
+  assert.ok(!/<li [^>]*lang=/.test(html));
+  assert.match(html, /<p class="kicker" lang="en">Opinion<\/p><h3 lang="en">Hello/);
+  assert.match(html, /<p class="teaser" lang="en">/);
+});
+
+test('review: an empty filter view says so', () => {
+  const html = page();
+  assert.ok(html.includes('Heute keine Köln-Meldungen'));
+  assert.ok(html.includes('Heute keine Welt-Meldungen'));
+});
+
+test('review: filter has a clear name, big tap targets, page has a main heading', () => {
+  const html = page();
+  assert.ok(html.includes('<legend class="sr">Quellen filtern</legend>'));
+  assert.ok(html.includes('min-height:44px'));
+  assert.match(html, /<h1 class="weekday">Samstag<\/h1>/);
 });

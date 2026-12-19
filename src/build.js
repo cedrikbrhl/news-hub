@@ -6,6 +6,8 @@ import { renderPage } from './render.js';
 
 const PER_SOURCE = 8;
 const DAY = 24 * 3600e3;
+/** Ältere Artikel (z. B. Dauer-Werbung für alte Spiegel+-Texte) fliegen raus. */
+const MAX_AGE = 3 * DAY;
 
 /** Reihenfolge = Reihenfolge beim Mischen (Welt und Köln im Wechsel). */
 export const SOURCES = [
@@ -20,7 +22,7 @@ export const SOURCES = [
   { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
-    feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY },
+    feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY, needsDate: true },
 ];
 
 async function orderFromHome(src, items, fetchText) {
@@ -48,7 +50,8 @@ const withPaidFromArticles = (articles, fetchText) =>
 async function loadSource(src, fetchText, now) {
   let items = skipAds(dedupe(parseFeed(await fetchText(src.feed))));
   if (items.length === 0) throw new Error('keine Artikel im Feed');
-  if (src.maxAge) items = items.filter((a) => a.date && now - new Date(a.date) <= src.maxAge);
+  const maxAge = src.maxAge ?? MAX_AGE;
+  items = items.filter((a) => (a.date ? now - new Date(a.date) <= maxAge : !src.needsDate));
   if (src.home) items = await orderFromHome(src, items, fetchText);
   if (src.agency) items = ownFirst(items, src.agency);
   let articles = items.slice(0, src.limit ?? PER_SOURCE);
@@ -73,7 +76,7 @@ export async function buildSections(fetchText, now = new Date()) {
 }
 
 /** Alle Zeitungen ausgefallen? Dann lieber die alte Seite stehen lassen. */
-export const allFailed = (sections) => sections.every((s) => s.error);
+export const allFailed = (sections) => sections.every((s) => s.error) || sections.every((s) => s.articles.length === 0);
 
 export async function fetchText(url) {
   const res = await fetch(url, {

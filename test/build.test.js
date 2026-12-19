@@ -34,7 +34,9 @@ test('six sources in mixing order, alternating Welt and Köln', async () => {
 
 test('newspapers bring 8 articles each', async () => {
   const sections = await build();
-  for (const k of ['zeit', 'ksta', 'spiegel', 'express', 'nyt']) assert.equal(get(sections, k).articles.length, 8, k);
+  for (const k of ['zeit', 'ksta', 'express', 'nyt']) assert.equal(get(sections, k).articles.length, 8, k);
+  // Spiegel-Fixture enthält drei alte Werbe-Einträge (Mai, 3. und 10. Dez.), die wegfallen
+  assert.equal(get(sections, 'spiegel').articles.length, 7);
 });
 
 test('SOURCES have names and short labels', () => {
@@ -109,4 +111,17 @@ test('writeSite writes index.html and copies the home screen icon', async () => 
   assert.equal(await readFile(`${dir}/index.html`, 'utf8'), '<!DOCTYPE html>x');
   assert.ok((await readFile(`${dir}/apple-touch-icon.png`)).length > 100);
   await rm(dir, { recursive: true });
+});
+
+test('review: articles older than 3 days are dropped from newspapers, undated ones stay', async () => {
+  const item = (t, d) => `<item><title>${t}</title><link>https://www.spiegel.de/${t}</link>${d ? `<pubDate>${d}</pubDate>` : ''}</item>`;
+  const feed = `<rss><channel>${item('alt', 'Thu, 07 May 2026 10:00:00 +0200')}${item('neu', 'Sat, 19 Dec 2026 07:00:00 +0100')}${item('ohne', '')}</channel></rss>`;
+  const f = async (url) => (url === 'https://www.spiegel.de/index.rss' ? feed : fakeFetch(url));
+  const titles = get(await build(f), 'spiegel').articles.map((a) => a.title);
+  assert.deepEqual(titles, ['neu', 'ohne']);
+});
+
+test('review: allFailed also when no source has a single article', () => {
+  assert.equal(allFailed([{ error: true, articles: [] }, { error: false, articles: [] }]), true);
+  assert.equal(allFailed([{ error: true, articles: [] }, { error: false, articles: [{}] }]), false);
 });

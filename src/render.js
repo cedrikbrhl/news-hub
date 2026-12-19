@@ -22,7 +22,8 @@ export function formatWhen(iso, now) {
   if (!Number.isFinite(t)) return '';
   const d = new Date(t);
   if (ymd(d) === ymd(now)) return clock(d);
-  if (ymd(d) === ymd(new Date(now - 864e5))) return `gestern ${clock(d)}`;
+  const [y, m, day] = ymd(now).split('-').map(Number);
+  if (ymd(d) === ymd(new Date(Date.UTC(y, m - 1, day - 1, 12)))) return `gestern ${clock(d)}`;
   return fmt({ day: 'numeric', month: 'short' }).format(d);
 }
 
@@ -51,11 +52,11 @@ function renderItem(a, now) {
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
   const plus = a.paid === true ? `<span class="plus" aria-hidden="true">+</span><span class="sr">, Bezahlartikel</span>` : '';
   const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76">` : '';
-  const teaser = a.teaser ? `<p class="teaser">${esc(a.teaser)}</p>` : '';
   const lang = src.lang && src.lang !== 'de' ? ` lang="${esc(src.lang)}"` : '';
-  return `<li data-g="${esc(src.group)}"${lang}><a class="item" href="${esc(a.link)}">
+  const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
+  return `<li data-g="${esc(src.group)}"><a class="item" href="${esc(a.link)}">
 <p class="meta"><span class="src src-${esc(src.key)}">${esc(src.short)}</span>${by}${time}</p>
-<div class="row"><div class="head">${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}<h3>${esc(title)}${plus}</h3></div>${img}</div>
+<div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}${plus}</h3></div>${img}</div>
 ${teaser}</a></li>`;
 }
 
@@ -80,10 +81,13 @@ nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.6rem 1rem;background
 .filter{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:3px;border:0;border-radius:12px;
 background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .filter input{position:absolute;opacity:0;pointer-events:none}
-.filter label{text-align:center;padding:.42rem 0;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
+.filter label{display:grid;place-items:center;min-height:44px;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
 .filter input:checked+label{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
 body:has(#f-koeln:checked) .feed li[data-g="welt"],body:has(#f-welt:checked) .feed li[data-g="koeln"]{display:none}
+.feed::after{display:block;padding:1rem;color:var(--muted)}
+body:has(#f-koeln:checked) .feed:not(:has([data-g="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
+body:has(#f-welt:checked) .feed:not(:has([data-g="welt"]))::after{content:"Heute keine Welt-Meldungen."}
 main{margin-top:1rem}
 .feed{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .feed li{border-top:1px solid var(--line);margin-top:-1px}
@@ -137,11 +141,11 @@ export function renderPage({ sections, updatedAt }) {
 <body>
 <div class="wrap">
 <header>
-<p class="weekday">${esc(weekday)}</p>
+<h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated">Aktualisiert um ${esc(time)} Uhr. <a class="reload" href="./">Neu laden</a></p>
 </header>
-<nav><fieldset class="filter"><legend class="sr">Auswahl</legend>
+<nav><fieldset class="filter"><legend class="sr">Quellen filtern</legend>
 ${radio('alle', 'Alle', true)}
 ${radio('koeln', 'Köln')}
 ${radio('welt', 'Welt')}
