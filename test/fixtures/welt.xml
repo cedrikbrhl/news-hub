@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:welt="https://www.welt.de/spec" version="2.0">
+  <channel>
+    <title>TOPNEWS - WELT</title>
+    <link>https://www.welt.de/feeds/topnews.rss</link>
+    <description>TOPNEWS - Aktuelle Nachrichten der WELT</description>
+    <language>de</language>
+    <pubDate>Sat, 19 Dec 2026 09:07:04 GMT</pubDate>
+    <image>
+      <title>TOPNEWS - WELT</title>
+      <url>https://www.welt.de/rss-logo.png</url>
+      <link>https://www.welt.de/feeds/topnews.rss</link>
+      <width>90</width>
+      <height>36</height>
+      <description>TOPNEWS - Aktuelle Nachrichten der WELT</description>
+    </image>
+    <item>
+      <title>Das große Riester-Rätsel – was Sie jetzt mit Ihrem Vertrag tun sollten</title>
+      <link>https://www.welt.de/finanzen/plus6ae9d5139cc00acef76d5913/altersvorsorgedepot-das-grosse-riester-raetsel-wie-sie-jetzt-mit-ihrem-vertrag-tun-sollten.html</link>
+      <description>Das Altersvorsorgedepot kommt: Fünf Optionen haben Riester-Sparer beim Übergang in das neue System. Es geht dabei um viel Geld – auch für jene, die kurz vor der Auszahlungsphase sind.</description>
+      <category>Geld</category>
+      <pubDate>Sat, 19 Dec 2026 09:07:04 GMT</pubDate>
+      <guid isPermaLink="false">6ae9d5139cc00acef76d5913</guid>
+      <dc:creator>Frank Stocker</dc:creator>
+      <dc:source />
+      <welt:premium>true</welt:premium>
+      <welt:topic>Neue Förderung ab 2027</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6ae9d5139cc00acef76d5913/278133d3093adbd611b3f17fafe8726e/ci23x11-w1200/dwosb-riester-2-mku-jpg">
+        <media:credit scheme="urn:ebu">Yevgen Romanenko/Moment RF/Getty Images; Montage: Infografik WELT/mku</media:credit>
+        <media:thumbnail url="https://images.welt.de/6ae9d5139cc00acef76d5913/278133d3093adbd611b3f17fafe8726e/ci23x11-w1200/dwosb-riester-2-mku-jpg" />
+      </media:content>
+      <media:keywords>cntnt-prsntng-altersvorsorgedepot, KC_Finanzen, Altersvorsorge (ks), Riester-Rente (ks), Private Altersvorsorge (ks), Altersvorsorge (ks), Rente</media:keywords>
+      <dcterms:lastModified>2026-12-19T09:07:04.476Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Tun alles, damit Weihnachtsmärkte sicher bleiben“ – Merz gedenkt der Opfer des Terroranschlags</title>
+      <link>https://www.welt.de/politik/deutschland/article6b2640b51c41dd9e022a9cc5/breitscheidplatz-tun-alles-damit-weihnachtsmaerkte-sicher-bleiben-merz-gedenkt-der-opfer-des-terroranschlags.html</link>
+      <description>13 Menschen starben durch den islamistischen Anschlag auf den Breitscheidplatz 2016. Zum zehnten Jahrestag sind in Berlin mehrere Gedenkveranstaltungen geplant. Auch Bundespräsident Steinmeier wird erwartet.</description>
+      <category>Deutschland</category>
+      <pubDate>Sat, 19 Dec 2026 08:56:12 GMT</pubDate>
+      <guid isPermaLink="false">6b2640b51c41dd9e022a9cc5</guid>
+      <dc:creator />
+      <dc:source>dpa/krö</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Breitscheidplatz</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="35" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/6yraundktdo3/rendition/37d5aa45-d744-46cf-9814-dd2b68f6c15e/file-v720p.mp4" />
+        <media:content duration="35" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/6yraundktdo3/rendition/2e25f0ff-8655-4ff9-b60c-4361798a6b25/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2640b51c41dd9e022a9cc5/9a056851252da2e202561fef8c39b8c3/ci23x11-w1200/dpa-com-261218-936-179222-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b2640b51c41dd9e022a9cc5/9a056851252da2e202561fef8c39b8c3/ci23x11-w1200/dpa-com-261218-936-179222-jpg" />
+      </media:content>
+      <media:keywords>Amri, Anis, Berlin, Terrorismus, Terroranschlag in Berlin (19.12.2016), Newsteam, newsos-import-welt</media:keywords>
+      <dcterms:lastModified>2026-12-19T08:56:12.352Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Beide Initiativen halte ich für völlig abwegig und überhaupt nicht zielführend“</title>
+      <link>https://www.welt.de/politik/video6b255d288046f03a1d38ca14/afd-verbotsverfahren-beide-initiativen-halte-ich-fuer-voellig-abwegig-und-ueberhaupt-nicht-zielfuehrend.html</link>
+      <description>„Was Siegmund dazu im Bundesrat gesagt hat, das sollte sich ruhig noch mal jeder anhören – denn demokratischer kann man es echt nicht machen“, meint Redakteurin Fatina Keilani zur Debatte um ein AfD-Verbotsverfahren und findet den Alternativvorschlag von Bundesinnenminister Dobrindt für ein Prüfgremium nicht sinnvoll.</description>
+      <category>Politik</category>
+      <pubDate>Sat, 19 Dec 2026 08:21:09 GMT</pubDate>
+      <guid isPermaLink="false">6b255d288046f03a1d38ca14</guid>
+      <dc:creator>Fatina Keilani</dc:creator>
+      <dc:source>WELT TV</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>AfD-Verbotsverfahren</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>video</welt:subType>
+      <media:group>
+        <media:content duration="293" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/z2atnw1jyisj/rendition/e0b38038-f2ae-4fdf-aca1-0c21ee6aa46a/file-v720p.mp4" />
+        <media:content duration="293" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/z2atnw1jyisj/rendition/835dcb14-e291-483a-8e65-5a9610be88da/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b255d288046f03a1d38ca14/64a3e7bc69c79d6631322379f9d7a5af/ci16x9-w1200/news-4-png">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:rating scheme="urn:fsk">0</media:rating>
+        <media:thumbnail url="https://images.welt.de/6b255d288046f03a1d38ca14/64a3e7bc69c79d6631322379f9d7a5af/ci16x9-w1200/news-4-png" />
+      </media:content>
+      <dcterms:lastModified>2026-12-19T08:21:09.961Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Streit um AfD-Verbotsprüfung – Tschentscher erhöht Druck auf Dobrindt</title>
+      <link>https://www.welt.de/politik/deutschland/article6b263456046c305eb76be0ae/nach-bundesrats-entschluss-streit-um-afd-verbotspruefung-tschentscher-erhoeht-druck-auf-dobrindt.html</link>
+      <description>Hamburgs Bürgermeister Peter Tschentscher (SPD) kritisiert die Haltung von Innenminister Dobrindt zur Prüfung eines AfD-Verbots. Er verweist auf die breite Zustimmung im Bundesrat und wendet sich an den Bundeskanzler.</description>
+      <category>Deutschland</category>
+      <pubDate>Sat, 19 Dec 2026 08:02:54 GMT</pubDate>
+      <guid isPermaLink="false">6b263456046c305eb76be0ae</guid>
+      <dc:creator />
+      <dc:source>krö</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Nach Bundesrats-Entschluss</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="195" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/204du7i72khm/rendition/2c0360f8-e5da-447a-b024-96252fc22484/file-v720p.mp4" />
+        <media:content duration="195" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/204du7i72khm/rendition/58d68d44-63b0-4365-99e6-3dc4e5144d4f/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b263456046c305eb76be0ae/125e9e297db34ada91577338da4ccbd3/ci23x11-w1200/dpa-com-261218-936-178662-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b263456046c305eb76be0ae/125e9e297db34ada91577338da4ccbd3/ci23x11-w1200/dpa-com-261218-936-178662-jpg" />
+      </media:content>
+      <media:keywords>Parteiverbote (ks), CDU, Tschentscher, Peter, Newsteam, Dobrindt, Alexander, Rechtsextremismus, AfD</media:keywords>
+      <dcterms:lastModified>2026-12-19T09:27:25.527Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Diese unterschätzte Gesundheitsgefahr geht von Kaminfeuern aus</title>
+      <link>https://www.welt.de/gesundheit/article6b24e7b56c464769a4e836c7/lungenkrebs-diese-unterschaetzte-gesundheitsgefahr-geht-von-kaminfeuern-aus.html</link>
+      <description>Ein Kamin gilt als Inbegriff der Gemütlichkeit. Doch eine neue Langzeitstudie zeigt, dass das Heizen mit Holz besonders im Alter gesundheitliche Folgen haben könnte. Was Forscher herausgefunden haben und worauf Besitzer unbedingt achten sollten.</description>
+      <category>Gesundheit</category>
+      <pubDate>Sat, 19 Dec 2026 07:06:53 GMT</pubDate>
+      <guid isPermaLink="false">6b24e7b56c464769a4e836c7</guid>
+      <dc:creator>Lynn Pinders</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Lungenkrebs</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b24e7b56c464769a4e836c7/6762b3ef59433ff72e734503ac8eb6a3/ci23x11-w1200/gettyimages-2253958811-jpg">
+        <media:credit scheme="urn:ebu">Getty Images/Johner RF/Johner Images</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b24e7b56c464769a4e836c7/6762b3ef59433ff72e734503ac8eb6a3/ci23x11-w1200/gettyimages-2253958811-jpg" />
+      </media:content>
+      <media:keywords>Feinstaubrichtlinie (ks), Krebs, Kamine (ks), Holz, Luftverschmutzung (ks), Lunge, Feinstaub (ks)</media:keywords>
+      <dcterms:lastModified>2026-12-19T07:12:28.167Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Die entkernte CDU hat der Herde nichts mehr zu bieten</title>
+      <link>https://www.welt.de/kultur/stuetzen-der-gesellschaft/plus6b254e9327544939c2f0e843/hirten-ohne-schafe-die-entkernte-cdu-hat-der-herde-nichts-mehr-zu-bieten.html</link>
+      <description>Niemand mag Überläufer, aber die Identitätskrise der schwindenden Union schafft lukrative Posten: Ein Plädoyer für Gelassenheit gegenüber Verrätern in Zeiten, da die Mitteparteien zwischen den Fronten zerrieben werden.</description>
+      <category>Stützen der Gesellschaft</category>
+      <pubDate>Sat, 19 Dec 2026 06:52:01 GMT</pubDate>
+      <guid isPermaLink="false">6b254e9327544939c2f0e843</guid>
+      <dc:creator>Don Alphonso</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Hirten ohne Schafe</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b254e9327544939c2f0e843/29b319bc5aa90793934997889fb87cdf/ci23x11-w1200/dwosb-don-alphonso-cw-kopie-jpg">
+        <media:credit scheme="urn:ebu">Don Alphonso</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b254e9327544939c2f0e843/29b319bc5aa90793934997889fb87cdf/ci23x11-w1200/dwosb-don-alphonso-cw-kopie-jpg" />
+      </media:content>
+      <media:keywords>Kurth, Peter, CDU, Siegmund, Ulrich (AfD), Merz, Friedrich (CDU), Mohring, Mike, Meloni, Giorgia, AfD</media:keywords>
+      <dcterms:lastModified>2026-12-19T08:00:55.504Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>So schlägt die Hypermoral gegen ihre eigenen Verursacher zurück</title>
+      <link>https://www.welt.de/politik/deutschland/article6b24f71dc696b5361dcb3810/kolumne-aufgeblaettert-so-schlaegt-die-hypermoral-gegen-ihre-eigenen-verursacher-zurueck.html</link>
+      <description>Der Neoliberalismus als Sinnbild der Kapitalismuskritik setzt Staub an. Soziale Ungleichheit wird beklagt – dabei könnte die Staatsverschuldung kaum höher sein. Ein neuer Gegner wird ausgemacht.</description>
+      <category>Deutschland</category>
+      <pubDate>Sat, 19 Dec 2026 06:43:24 GMT</pubDate>
+      <guid isPermaLink="false">6b24f71dc696b5361dcb3810</guid>
+      <dc:creator>Hannah Bethke</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Kolumne „aufgeblättert“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>opinion</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b24f71dc696b5361dcb3810/9b9e98341d24bfd83efb3a60a9767c65-master/ci23x11-w1200/dwosb-hannah-bethke-violett-jpg">
+        <media:credit scheme="urn:ebu">Martin U. K. Lengemann/WELT</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b24f71dc696b5361dcb3810/9b9e98341d24bfd83efb3a60a9767c65-master/ci23x11-w1200/dwosb-hannah-bethke-violett-jpg" />
+      </media:content>
+      <media:keywords>Kapitalismus, Neoliberalismus (ks), Staatsverschuldung (ks), Sozialsystem, WAMS-Kolumne</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:43:24.871Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Manuela Schwesig ist Anhängerin des Monotheismus – keine Götter neben mir</title>
+      <link>https://www.welt.de/debatte/plus6b25281934f03482bf1dab01/neue-spd-spitze-manuela-schwesig-ist-anhaengerin-des-monotheismus-keine-goetter-neben-mir.html</link>
+      <description>Schwesig hin, Heil her – das eigentliche Problem der SPD sind nicht die ständig wechselnden Vorsitzenden. Es ist die innere Zerrissenheit der Partei. Wie will sie so geflohene Stammwähler zurückholen?</description>
+      <category>Debatte</category>
+      <pubDate>Sat, 19 Dec 2026 06:29:05 GMT</pubDate>
+      <guid isPermaLink="false">6b25281934f03482bf1dab01</guid>
+      <dc:creator>Jacques Schuster</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Neue SPD-Spitze</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>opinion</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b25281934f03482bf1dab01/ba80f46edf48866d88574a487d103919/ci23x11-w1200/dpa-com-261217-935-1814986-jpg">
+        <media:credit scheme="urn:ebu">Jens Büttner/dpa POOL/dpa</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b25281934f03482bf1dab01/ba80f46edf48866d88574a487d103919/ci23x11-w1200/dpa-com-261217-935-1814986-jpg" />
+      </media:content>
+      <media:keywords>SPD, Brandt, Willy (SPD), Parkraum-Inbox, Schwesig, Manuela, Heil, Hubertus</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:29:05.386Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Sie fühlte sich wie in der Falle – eingesperrt in ein Leben, das sie sich immer gewünscht hatte</title>
+      <link>https://www.welt.de/vermischtes/plus6b2515886ec86d15206c56ec/liebe-und-lebenskrisen-sie-fuehlte-sich-wie-in-der-falle-eingesperrt-in-ein-leben-das-sie-sich-immer-gewuenscht-hatte.html</link>
+      <description>Manchmal fühlt sich eine einst glückliche Beziehung plötzlich wie Stillstand an. Unsere Autorin erklärt, warum eine neue Liebe dann verlockend wirkt – und welche Fragen man sich stellen sollte.</description>
+      <category>Panorama</category>
+      <pubDate>Sat, 19 Dec 2026 06:21:52 GMT</pubDate>
+      <guid isPermaLink="false">6b2515886ec86d15206c56ec</guid>
+      <dc:creator>Elke Naters</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Liebe und Lebenskrisen</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2515886ec86d15206c56ec/58205fa7bf75a2144e576e67141d8468-master/ci23x11-w1200/gettyimages-2305409640-jpg">
+        <media:credit scheme="urn:ebu">Getty Images/Westend61</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b2515886ec86d15206c56ec/58205fa7bf75a2144e576e67141d8468-master/ci23x11-w1200/gettyimages-2305409640-jpg" />
+      </media:content>
+      <media:keywords>Newsteam, Parkraum-Inbox, Liebe, Naters-Elke, Partnerschaften (ks), Paarpsychologie</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:21:53.402Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Die unsichtbare Gefahr, die in Millionen deutschen Häusern lauert</title>
+      <link>https://www.welt.de/wirtschaft/plus6aef32f180d3a1c6aa66c3fb/einfamilienhaeuser-die-unsichtbare-gefahr-die-in-millionen-deutschen-haeusern-lauert.html</link>
+      <description>Es ist unsichtbar, geruchlos und gelangt durch Risse in Wohnhäuser: 2800 Lungenkrebstodesfälle gehen rechnerisch auf das radioaktive Gas Radon zurück. Was Besitzer auch von modernen Immobilien tun können.</description>
+      <category>Wirtschaft</category>
+      <pubDate>Sat, 19 Dec 2026 06:17:05 GMT</pubDate>
+      <guid isPermaLink="false">6aef32f180d3a1c6aa66c3fb</guid>
+      <dc:creator>Michael Höfling</dc:creator>
+      <dc:source />
+      <welt:premium>true</welt:premium>
+      <welt:topic>Einfamilienhäuser</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6aef32f180d3a1c6aa66c3fb/d59453f3c67e85746bd22821b6bf6099/ci23x11-w1200/97d420af-edd5-4a06-9ffe-1586fe837eb6-srgb-kopie-jpg">
+        <media:credit scheme="urn:ebu">Getty Images/Moment RF/kentaroo tryman</media:credit>
+        <media:thumbnail url="https://images.welt.de/6aef32f180d3a1c6aa66c3fb/d59453f3c67e85746bd22821b6bf6099/ci23x11-w1200/97d420af-edd5-4a06-9ffe-1586fe837eb6-srgb-kopie-jpg" />
+      </media:content>
+      <media:keywords>Edelgase (ks), Gesundheitsgefährdung (ks), KC_Finanzen, Immobilien, Einfamilienhäuser (ks), Parkraum-Inbox</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:17:05.875Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Nun steht Eisenkot der echte Härtetest bevor</title>
+      <link>https://www.welt.de/politik/ausland/article6b21166c21942aee3d534cee/israels-neue-regierung-nun-steht-eisenkot-der-echte-haertetest-bevor.html</link>
+      <description>Der israelische Premierminister Gadi Eisenkot bricht radikal mit der Ära Netanjahu und löst erste Wahlversprechen ein. Doch ihm schlägt sofort heftiger Gegenwind entgegen.</description>
+      <category>Ausland</category>
+      <pubDate>Sat, 19 Dec 2026 06:12:53 GMT</pubDate>
+      <guid isPermaLink="false">6b21166c21942aee3d534cee</guid>
+      <dc:creator>Jan Philipp Burgard</dc:creator>
+      <dc:source />
+      <welt:premium>false</welt:premium>
+      <welt:topic>Israels neue Regierung</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b21166c21942aee3d534cee/bdbee397f80161dd76f5ed0372fc8baa-master/ci23x11-w1200/1796977111302-afp-e26z2av-jpg">
+        <media:credit scheme="urn:ebu">ABIR SULTAN/AFP</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b21166c21942aee3d534cee/bdbee397f80161dd76f5ed0372fc8baa-master/ci23x11-w1200/1796977111302-afp-e26z2av-jpg" />
+      </media:content>
+      <media:keywords>Eisenkot, Gadi, Israel (Hamas-Angriff auf Israel, 7. Oktober 2023), Israel-Politik, Netanjahu, Benjamin, Parkraum-Inbox, WAMS-Auswahl, WamS Online</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:12:54.096Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Die EU vernichtet den Mittelstand“ – Die dramatische Warnung eines deutschen Unternehmers</title>
+      <link>https://www.welt.de/wirtschaft/plus6b254ebd4a81c74d09009e09/die-eu-vernichtet-den-mittelstand-die-dramatische-warnung-eines-deutschen-unternehmers.html</link>
+      <description>Dem Thüringer Familienunternehmen Fliegl Trailer drohen durch neue EU-Klimavorgaben Millionenstrafen. Firmenchef Helmut Fliegl erwägt deshalb, die Produktion ins Ausland zu verlagern. Und warnt vor einer Abwanderungswelle in seiner Branche.</description>
+      <category>Wirtschaft</category>
+      <pubDate>Sat, 19 Dec 2026 06:10:39 GMT</pubDate>
+      <guid isPermaLink="false">6b254ebd4a81c74d09009e09</guid>
+      <dc:creator>Romanus Otte</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Fliegl</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b254ebd4a81c74d09009e09/8661f4f9c1e67538ae212dc4064b9c81-master/ci23x11-w1200/sds-380-gooseneck-kipp-fur-40ft-hq-1-jpeg">
+        <media:credit scheme="urn:ebu">Fliegl</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b254ebd4a81c74d09009e09/8661f4f9c1e67538ae212dc4064b9c81-master/ci23x11-w1200/sds-380-gooseneck-kipp-fur-40ft-hq-1-jpeg" />
+      </media:content>
+      <media:keywords>CO2 (Kohlendioxid) (ks), LKW (Lastkraftwagen) (ks), Mittelstand, Mittelstandspolitik (ks), Parkraum-Inbox, Europäische Union (EU), Klimaschutz</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:10:39.233Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Werte, die in Deutschland den Bach runtergangen sind“</title>
+      <link>https://www.welt.de/sport/fussball/plus6b152d615dd56e60f2c8f519/fredi-bobic-in-polen-werte-die-in-deutschland-den-bach-runtergangen-sind.html</link>
+      <description>Fredi Bobic arbeitet in Warschau. Er erlebt Polen als moderne Nation mit kurzen Wegen und großem Selbstvertrauen. Die Unterschiede zu Deutschland seien groß. Auch im Fußball befänden sich andere Länder auf der Überholspur.</description>
+      <category>Fußball</category>
+      <pubDate>Sat, 19 Dec 2026 06:09:12 GMT</pubDate>
+      <guid isPermaLink="false">6b152d615dd56e60f2c8f519</guid>
+      <dc:creator>Lars Gartenschläger</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Fredi Bobic in Polen</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b152d615dd56e60f2c8f519/3a9d5967fb23069ff933ae025a3bec65-master/ci23x11-w1200/634657291-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/Maximilian Koch</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b152d615dd56e60f2c8f519/3a9d5967fb23069ff933ae025a3bec65-master/ci23x11-w1200/634657291-jpg" />
+      </media:content>
+      <media:keywords>Warschau, Legia Warschau, Bobic, Fredi, Parkraum-Inbox, WAMS-Auswahl, Polen</media:keywords>
+      <dcterms:lastModified>2026-12-19T06:09:12.920Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>36. Titel seiner Karriere – Thomas Müller gewinnt mit Vancouver den MLS Cup</title>
+      <link>https://www.welt.de/sport/article6b260dd78046f03a1d38d0c1/bayern-legende-36-titel-seiner-karriere-thomas-mueller-gewinnt-mit-vancouver-den-mls-cup.html</link>
+      <description>Vancouver gewinnt erstmals die Major Soccer League (MLS). Für den Verein ist es ein historischer Sieg – und für Thomas Müller der 36. Titel seiner Karriere.</description>
+      <category>Sport</category>
+      <pubDate>Sat, 19 Dec 2026 05:12:38 GMT</pubDate>
+      <guid isPermaLink="false">6b260dd78046f03a1d38d0c1</guid>
+      <dc:creator />
+      <dc:source>AP/dpa/sb</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Bayern-Legende</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="25" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/ps20xc90vgvv/rendition/6b3ced7f-4d5d-4477-9ffd-aba78cd95812/master.m3u8" />
+        <media:content duration="25" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/ps20xc90vgvv/rendition/f1b966bc-ed91-4ff3-87fc-f4fb2129ec17/file-v720p.mp4" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b260dd78046f03a1d38d0c1/9c863e7c0719ac50477fba34a41cee36/ci23x11-w1200/apdpa-5d2a6e8c1dc34817b18d9cd8b845387f-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b260dd78046f03a1d38d0c1/9c863e7c0719ac50477fba34a41cee36/ci23x11-w1200/apdpa-5d2a6e8c1dc34817b18d9cd8b845387f-jpg" />
+      </media:content>
+      <media:keywords>Kanada, FC Bayern München, Müller, Thomas, Müller, Thomas (Sportler, Fußball), Vancouver</media:keywords>
+      <dcterms:lastModified>2026-12-19T08:53:48.928Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Es ist nicht allein Aufgabe der CDU, die AfD kleinzuhalten“</title>
+      <link>https://www.welt.de/politik/deutschland/plus6b23e5c013d9c2a4b2c3fc12/daniel-guenther-es-ist-nicht-allein-aufgabe-der-cdu-die-afd-kleinzuhalten.html</link>
+      <description>Im Kampf um seine Wiederwahl setzt Schleswig-Holsteins Regierungschef Günther (CDU) auf harte Abgrenzung zur erstarkenden AfD. In der schwarz-roten Krise im Bund setzt er Hoffnungen auf die nächste SPD-Chefin Schwesig.</description>
+      <category>Deutschland</category>
+      <pubDate>Sat, 19 Dec 2026 03:59:18 GMT</pubDate>
+      <guid isPermaLink="false">6b23e5c013d9c2a4b2c3fc12</guid>
+      <dc:creator>Ulrich Exner</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Daniel Günther</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b23e5c013d9c2a4b2c3fc12/159d5fad199c50991c5c1a92e3b3ccf1-master/ci23x11-w1200/daniel-guenther-ministerpraesident-des-landes-schleswig-holstein">
+        <media:credit scheme="urn:ebu">Bertold Fabricius/WELT</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b23e5c013d9c2a4b2c3fc12/159d5fad199c50991c5c1a92e3b3ccf1-master/ci23x11-w1200/daniel-guenther-ministerpraesident-des-landes-schleswig-holstein" />
+      </media:content>
+      <media:keywords>Günther, Daniel (CDU Schleswig-Holstein), Ministerpräsident (ks), CDU, Siegmund, Ulrich (AfD), Landtagswahl Schleswig-Holstein, Bundesregierung (ks), Schleswig-Holstein, AfD</media:keywords>
+      <dcterms:lastModified>2026-12-19T03:59:18.539Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Neue „Rote Gruppen“ im Linksextremismus – was den Verfassungsschutz alarmiert</title>
+      <link>https://www.welt.de/politik/plus6b2521f74a81c74d090096cc/neue-rote-gruppen-im-linksextremismus-was-den-verfassungsschutz-alarmiert.html</link>
+      <description>Der Verfassungsschutz beobachtet das lokale Anwachsen neuer kommunistischer Kadergruppen. Sie ziehen junge Menschen an und weisen eine zunehmende Gewaltorientierung auf.</description>
+      <category>Politik</category>
+      <pubDate>Sat, 19 Dec 2026 03:59:15 GMT</pubDate>
+      <guid isPermaLink="false">6b2521f74a81c74d090096cc</guid>
+      <dc:creator>Dirk Banse,Uwe Müller</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Radikalisierung junger Menschen</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2521f74a81c74d090096cc/e294df4e9ac241e76462721b735f48fe-master/ci23x11-w1200/639167530-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/Volodymyr Sindieiev</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b2521f74a81c74d090096cc/e294df4e9ac241e76462721b735f48fe-master/ci23x11-w1200/639167530-jpg" />
+      </media:content>
+      <media:keywords>Autonome (ks), Investigation, WAMS-Auswahl, Kommunismus, Linksextremismus, Bundesamt für Verfassungsschutz</media:keywords>
+      <dcterms:lastModified>2026-12-19T03:59:15.532Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Zahl der islamistischen Gefährder in Deutschland weiter mit Abstand am höchsten</title>
+      <link>https://www.welt.de/politik/deutschland/article6b25e63a27544939c2f0f084/bundeskriminalamt-zahl-der-islamistischen-gefaehrder-in-deutschland-weiter-mit-abstand-am-hoechsten.html</link>
+      <description>Zehn Jahre nach dem Anschlag am Breitscheidplatz sind die meisten vom BKA registrierten Gefährder weiterhin Islamisten. Die Zahlen der Rechts- und Linksextremisten liegen im Vergleich weit zurück.</description>
+      <category>Deutschland</category>
+      <pubDate>Sat, 19 Dec 2026 02:47:55 GMT</pubDate>
+      <guid isPermaLink="false">6b25e63a27544939c2f0f084</guid>
+      <dc:creator />
+      <dc:source>AFP/sb</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Bundeskriminalamt</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b25e63a27544939c2f0f084/2c3775df355270777c4a01a398a1ad01-master/ci23x11-w1200/529835690-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dpa/Matthias Balk</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b25e63a27544939c2f0f084/2c3775df355270777c4a01a398a1ad01-master/ci23x11-w1200/529835690-jpg" />
+      </media:content>
+      <media:keywords>Islamismus (ks), Terrorismus, BKA, Newsteam</media:keywords>
+      <dcterms:lastModified>2026-12-19T02:48:17.133Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Zwei Tote bei ICE-Unglück – Streckensperrung trifft Weihnachtsreiseverkehr</title>
+      <link>https://www.welt.de/vermischtes/article6b25dd0627544939c2f0f062/deutsche-bahn-zwei-tote-bei-ice-unfall-nahe-potsdam-wichtige-zugstrecke-gesperrt.html</link>
+      <description>Nach dem Zusammenstoß mit einem Auto entgleist das Triebfahrzeug eines ICE. Zwei Menschen sterben, die rund 120 Reisenden bleiben unverletzt. Die Zugstrecke wurde bis auf Weiteres gesperrt.</description>
+      <category>Panorama</category>
+      <pubDate>Sat, 19 Dec 2026 01:29:55 GMT</pubDate>
+      <guid isPermaLink="false">6b25dd0627544939c2f0f062</guid>
+      <dc:creator />
+      <dc:source>dpa/sb/krö</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Deutsche Bahn</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="116" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/q59ckp9fdca1/rendition/93aba27e-3559-4e58-9969-458925151110/file-v720p.mp4" />
+        <media:content duration="116" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/q59ckp9fdca1/rendition/346f183e-af0c-429c-bb08-22e438a448f7/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b25dd0627544939c2f0f062/921405bfd152b25cc3241f0c2745e546/ci23x11-w1200/dpa-com-261219-936-179574-jpg">
+        <media:credit scheme="urn:ebu">WELT TV</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b25dd0627544939c2f0f062/921405bfd152b25cc3241f0c2745e546/ci23x11-w1200/dpa-com-261219-936-179574-jpg" />
+      </media:content>
+      <media:keywords>Bundespolizei, Brandenburg, Zugunglücke (ks), Newsteam, Potsdam</media:keywords>
+      <dcterms:lastModified>2026-12-19T07:56:42.197Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>13-Jährigem wird Geldregen verwehrt – Unternehmen lenkt nach großem Ärger ein</title>
+      <link>https://www.welt.de/sport/darts/article6b2580fa81f85c8f5647118f/darts-wm-13-jaehrigem-wird-geldregen-verwehrt-unternehmen-lenkt-nach-grossem-aerger-ein.html</link>
+      <description>Einem 13-jährigen Darts-Fan gelingt bei der WM im Ally Pally ein seltenes Kunststück. Er gewinnt dadurch vermeintlich eine hohe Geldsumme. Doch ausgezahlt bekommt er zunächst nichts. Es gibt aber ein Happy End.</description>
+      <category>Darts</category>
+      <pubDate>Sat, 19 Dec 2026 00:47:33 GMT</pubDate>
+      <guid isPermaLink="false">6b2580fa81f85c8f5647118f</guid>
+      <dc:creator>Luca Wiecek</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Aufruhr im Ally Pally</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:group>
+        <media:content duration="1565" type="video/mp4" url="https://welt.cdn.content-discovery.video/videos/zrcegqlkydlj/rendition/6488a450-9156-4840-99f8-88ba7da73486/file-v720p.mp4" />
+        <media:content duration="1565" type="application/vnd.apple.mpegurl" url="https://welt.cdn.content-discovery.video/videos/zrcegqlkydlj/rendition/86aa7fac-9251-44f0-ab55-3b7618c9ecc3/master.m3u8" />
+      </media:group>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2580fa81f85c8f5647118f/48052f7b97e6b9a29d27cb320370e954/ci23x11-w1200/bildschirmfoto-2026-12-18-um-20-29-20-jpg">
+        <media:credit scheme="urn:ebu">DAZN</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b2580fa81f85c8f5647118f/48052f7b97e6b9a29d27cb320370e954/ci23x11-w1200/bildschirmfoto-2026-12-18-um-20-29-20-jpg" />
+      </media:content>
+      <media:keywords>Darts-WM, Professional Darts Corporation (PDC), Darts (ks)</media:keywords>
+      <dcterms:lastModified>2026-12-19T04:23:44.904Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Ich, Jan Böhmermann, bin das größte Arschloch der Welt!“</title>
+      <link>https://www.welt.de/iconist/trends/article6b2584426d3321d2411f9ec8/finale-von-zdf-magazin-royale-ich-jan-boehmermann-bin-das-groesste-arschloch-der-welt.html</link>
+      <description>Jan Böhmermann kündigt in der letzten Sendung seines „ZDF Magazin Royale“ an, er wolle sich einmal bei allen „persönlich entschuldigen“, die ihn und die Sendung nicht so toll fanden. Macht er natürlich nicht. Im Gegenteil.</description>
+      <category>Trends</category>
+      <pubDate>Sat, 19 Dec 2026 00:20:10 GMT</pubDate>
+      <guid isPermaLink="false">6b2584426d3321d2411f9ec8</guid>
+      <dc:creator>Volker Corsten</dc:creator>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Letztes „ZDF Magazin Royale“</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2584426d3321d2411f9ec8/663d2ffe132687d9f30d21b820b56708-master/ci23x11-w1200/93088-6-3-jpg">
+        <media:credit scheme="urn:ebu">ZDF/Lennart Speer</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b2584426d3321d2411f9ec8/663d2ffe132687d9f30d21b820b56708-master/ci23x11-w1200/93088-6-3-jpg" />
+      </media:content>
+      <media:keywords>Satire im Fernsehen (ks), Böhmermann, Jan, Fernsehen, ZDF</media:keywords>
+      <dcterms:lastModified>2026-12-19T00:20:10.269Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Wir sind nicht dumm“ – Trump will Treffen mit Kim Jong-un und droht Südkorea</title>
+      <link>https://www.welt.de/politik/ausland/article6b25c09827544939c2f0efc3/us-praesident-wir-sind-nicht-dumm-trump-will-treffen-mit-kim-jong-un-und-droht-suedkorea.html</link>
+      <description>Donald Trump nimmt einen neuen Anlauf für ein Treffen mit Nordkoreas Machthaber Kim Jong-un. Zugleich droht der US-Präsident mit dem Abzug amerikanischer Soldaten aus Südkorea.</description>
+      <category>Ausland</category>
+      <pubDate>Fri, 18 Dec 2026 23:54:20 GMT</pubDate>
+      <guid isPermaLink="false">6b25c09827544939c2f0efc3</guid>
+      <dc:creator />
+      <dc:source>dpa/AP/blo/sb</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>US-Präsident</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b25c09827544939c2f0efc3/cbc4cad733161709853db3952f8789cd-master/ci23x11-w1200/1797630960665-afp-e2yv936-jpg">
+        <media:credit scheme="urn:ebu">SAUL LOEB/AFP</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b25c09827544939c2f0efc3/cbc4cad733161709853db3952f8789cd-master/ci23x11-w1200/1797630960665-afp-e2yv936-jpg" />
+      </media:content>
+      <media:keywords>Trump, Donald (geb.1946), Nordkorea, Südkorea, Newsteam, Kim Jong Un, (Sohn/geb.ca. 1983)</media:keywords>
+      <dcterms:lastModified>2026-12-18T23:54:20.671Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>„Hat in der Union nichts zu suchen“ – CDU attackiert JU-Vorsitzenden nach Feier mit AfD-Politiker</title>
+      <link>https://www.welt.de/politik/deutschland/article6b257d2b27544939c2f0ec51/koeln-hat-in-der-union-nichts-zu-suchen-cdu-attackiert-ju-vorsitzenden-nach-feier-mit-afd-politiker.html</link>
+      <description>Nach einer Weihnachtsfeier mit FDP- und AfD-Politikern setzt die CDU Köln ihren JU-Vorsitzenden von Köln-Lindenthal unter Druck. Vorsitzende Serap Güler teilt gegen Kritiker aus und stellt den Parteikollegen vor eine Entscheidung.</description>
+      <category>Deutschland</category>
+      <pubDate>Fri, 18 Dec 2026 20:18:55 GMT</pubDate>
+      <guid isPermaLink="false">6b257d2b27544939c2f0ec51</guid>
+      <dc:creator />
+      <dc:source>saha</dc:source>
+      <welt:premium>false</welt:premium>
+      <welt:topic>Köln</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b257d2b27544939c2f0ec51/52e210aa6e2599ee37ea7e92d3a69d6b-master/ci23x11-w1200/579573326-jpg">
+        <media:credit scheme="urn:ebu">picture alliance/dts-Agentur</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b257d2b27544939c2f0ec51/52e210aa6e2599ee37ea7e92d3a69d6b-master/ci23x11-w1200/579573326-jpg" />
+      </media:content>
+      <media:keywords>Brandmauer, Köln, Newsteam, Weihnachten, newsos-import-welt, AfD</media:keywords>
+      <dcterms:lastModified>2026-12-18T20:26:31.802Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Bösartige Zwangsgedanken – was unerwünschte Impulse über Menschen verraten</title>
+      <link>https://www.welt.de/gesundheit/plus6b102085406e8c051a3bd2ac/psychologie-boesartige-zwangsgedanken-bin-ich-ein-schlechter-mensch-weil-ich-so-etwas-denke.html</link>
+      <description>Plötzlich von der Brücke springen oder einen geliebten Menschen mit dem Küchenmesser verletzen: Manche Gedanken erschrecken uns zutiefst. Warum unser Gehirn solche Bilder erzeugt, wann sie wirklich problematisch werden – und wie man mit ihnen lebt.</description>
+      <category>Gesundheit</category>
+      <pubDate>Thu, 17 Dec 2026 13:42:45 GMT</pubDate>
+      <guid isPermaLink="false">6b102085406e8c051a3bd2ac</guid>
+      <dc:creator>Stefanie Unbehauen</dc:creator>
+      <welt:premium>true</welt:premium>
+      <welt:topic>Psychologie</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>news</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b102085406e8c051a3bd2ac/bd95ea0e7c7ab99525cd667b2e3567d9-master/ci23x11-w1200/gettyimages-2182116463-jpg">
+        <media:credit scheme="urn:ebu">Maria Korneeva/Getty Images</media:credit>
+        <media:thumbnail url="https://images.welt.de/6b102085406e8c051a3bd2ac/bd95ea0e7c7ab99525cd667b2e3567d9-master/ci23x11-w1200/gettyimages-2182116463-jpg" />
+      </media:content>
+      <media:keywords>Zwänge (ks), Gedanken (ks), Gehirn, Zwangsstörungen (ks), Verhaltenstherapie (ks), Neurosen, Psychologie</media:keywords>
+      <dcterms:lastModified>2026-12-18T09:46:31.436Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>Crémant-Excellence zum Fest – Drei französische Schaumweine im Test</title>
+      <link>https://www.welt.dehttps://www.welt.de/kaufberater/dieser-cremant-laesst-im-test-die-korken-knallen/</link>
+      <description>Champagner kennt jeder. Doch auch Crémant aus Frankreich prickelt: Er wird nach der traditionellen Flaschengärung hergestellt, stammt aus verschiedenen Weinregionen und ist meist deutlich günstiger.</description>
+      <category>Verbraucher</category>
+      <pubDate>Thu, 17 Dec 2026 07:39:31 GMT</pubDate>
+      <guid isPermaLink="false">6b2390a42f70ce7336a30ece</guid>
+      <dc:creator />
+      <welt:premium>false</welt:premium>
+      <welt:topic>Frankreich</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>external</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b2390a42f70ce7336a30ece/47ff78ace3b7d01dc4bae81dcb42e60e/ci23x11-w1200/dsc1161-jpg">
+        <media:thumbnail url="https://images.welt.de/6b2390a42f70ce7336a30ece/47ff78ace3b7d01dc4bae81dcb42e60e/ci23x11-w1200/dsc1161-jpg" />
+      </media:content>
+      <dcterms:lastModified>2026-12-17T11:37:00.305Z</dcterms:lastModified>
+    </item>
+    <item>
+      <title>So schlägt sich das WMF-Steakbesteck im Test</title>
+      <link>https://www.welt.dehttps://www.welt.de/kaufberater/fuer-dieses-besteck-wuerde-jedes-steak-weich-werden/</link>
+      <description>Ob saftiges Ribeye, zartes Filet oder ordentliches Rumpsteak: Wer gutes Fleisch liebt, weiß, dass beim perfekten Steak jedes Detail zählt. Umso ärgerlicher, wenn das Messer beim Anschneiden zur Genussbremse wird.</description>
+      <category>Verbraucher</category>
+      <pubDate>Sat, 28 Nov 2026 09:03:23 GMT</pubDate>
+      <guid isPermaLink="false">6b0a97897df78695bac96889</guid>
+      <dc:creator />
+      <welt:premium>false</welt:premium>
+      <welt:topic>12-teiliges Set</welt:topic>
+      <welt:commercialOptions>all</welt:commercialOptions>
+      <welt:subType>external</welt:subType>
+      <media:content type="image/jpeg" url="https://images.welt.de/6b0a97897df78695bac96889/a1d7014820b69ddce82b4e0adc20cbb0/ci23x11-w1200">
+        <media:thumbnail url="https://images.welt.de/6b0a97897df78695bac96889/a1d7014820b69ddce82b4e0adc20cbb0/ci23x11-w1200" />
+      </media:content>
+      <media:keywords>Balken-Inbox</media:keywords>
+      <dcterms:lastModified>2026-12-19T09:12:04.330Z</dcterms:lastModified>
+    </item>
+  </channel>
+</rss>

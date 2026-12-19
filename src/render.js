@@ -71,7 +71,7 @@ function renderItem(a, now) {
 ${teaser}</a></li>`;
 }
 
-const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--faz:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
+const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
 const darkRules = (sel) => `${sel}{${DARK_VARS}}
 ${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 ${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
@@ -92,7 +92,7 @@ const FILTER_CSS = [
 const CSS = `
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
---wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--klima:#0E7490;--faz:#1E3A5F;--sz:#0F766E;--veg:#4D7C0F;--eatthis:#C2410C;--hover:rgb(28 36 48/.04);--read:#8D97A4;
+--wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--klima:#0E7490;--diewelt:#1E3A5F;--sz:#0F766E;--veg:#4D7C0F;--eatthis:#C2410C;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
 ${DARK}
@@ -144,7 +144,7 @@ main{margin-top:.5rem}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
 .src-zeit{--c:var(--zeit)}.src-ksta{--c:var(--ksta)}.src-spiegel{--c:var(--spiegel)}
 .src-express{--c:var(--express)}.src-nyt{--c:var(--nyt)}.src-polizei{--c:var(--polizei)}
-.src-wdr{--c:var(--wdr)}.src-stadt{--c:var(--stadt)}.src-decoder{--c:var(--decoder)}.src-mac{--c:var(--mac)}.src-fuji{--c:var(--fuji)}.src-taz{--c:var(--taz)}.src-utopia{--c:var(--utopia)}.src-klima{--c:var(--klima)}.src-faz{--c:var(--faz)}.src-sz{--c:var(--sz)}.src-veg{--c:var(--veg)}.src-eatthis{--c:var(--eatthis)}
+.src-wdr{--c:var(--wdr)}.src-stadt{--c:var(--stadt)}.src-decoder{--c:var(--decoder)}.src-mac{--c:var(--mac)}.src-fuji{--c:var(--fuji)}.src-taz{--c:var(--taz)}.src-utopia{--c:var(--utopia)}.src-klima{--c:var(--klima)}.src-diewelt{--c:var(--diewelt)}.src-sz{--c:var(--sz)}.src-veg{--c:var(--veg)}.src-eatthis{--c:var(--eatthis)}
 .by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta time{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:.9rem;align-items:flex-start}

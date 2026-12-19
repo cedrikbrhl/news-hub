@@ -24,6 +24,9 @@ export const SOURCES = [
     home: 'https://www.express.de/' },
   { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
+  // Die Welt seit 19.12.2026 als Ersatz für die FAZ (Cedrik: „Nimm noch eine weitere Zeitung statt der FAZ dazu“)
+  { key: 'diewelt', name: 'Die Welt', short: 'Welt', group: 'welt', feed: 'https://www.welt.de/feeds/topnews.rss',
+    paidFromArticle: true },
   // FAZ (https://www.faz.net/rss/aktuell/) wäre gewünscht, antwortet GitHubs Servern aber mit HTTP 302 ohne Ziel
   // (geprüft 19.12.2026, zwei Läufe); vom Mac aus klappt es. Deshalb vorerst nicht dabei.
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',

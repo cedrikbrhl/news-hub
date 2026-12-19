@@ -25,12 +25,14 @@ const FILES = {
   'https://vegconomist.de/feed/': 'vegconomist.xml',
   'https://www.eat-this.org/feed/': 'eatthis.xml',
   'https://rss.sueddeutsche.de/rss/Topthemen': 'sz.xml',
+  'https://www.welt.de/feeds/topnews.rss': 'welt.xml',
 };
 const SPIEGEL_FIRST = parseFeed(fx('spiegel.xml'))[0].link;
-// SZ: 4. Artikel ist SZ Plus (so auf der echten Seite am 19.12.2026)
+// SZ: 4. Artikel ist SZ Plus; Welt: 1. Artikel ist WELTplus (so auf den echten Seiten am 19.12.2026)
+const WELT_PAID = parseFeed(fx('welt.xml'))[0].link;
 const SZ_PAID = parseFeed(fx('sz.xml'))[3].link;
 const fakeFetch = async (url) => {
-  if (url === SPIEGEL_FIRST) return '<script>{"isAccessibleForFree":false}</script>';
+  if (url === SPIEGEL_FIRST || url === WELT_PAID) return '<script>{"isAccessibleForFree":false}</script>';
   if (url === SZ_PAID) return '<script>{"isAccessibleForFree":"False"}</script>';
   if (!FILES[url]) throw new Error(`unexpected url ${url}`);
   return fx(FILES[url]);
@@ -39,23 +41,23 @@ const NOW = new Date('2026-12-19T09:00:00+01:00');
 const build = (f = fakeFetch, now = NOW) => buildSections(f, now);
 const get = (sections, key) => sections.find((s) => s.key === key);
 
-test('seventeen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
+test('eighteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
   const sections = await build();
-  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei', 'sz', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'veg', 'eatthis']);
-  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'umwelt', 'umwelt']);
+  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'diewelt', 'polizei', 'sz', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'veg', 'eatthis']);
+  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'umwelt', 'umwelt']);
   assert.ok(sections.every((s) => !s.error));
 });
 
 test('newspapers bring 8 articles each', async () => {
   const sections = await build();
-  for (const k of ['zeit', 'ksta', 'express', 'nyt', 'sz']) assert.equal(get(sections, k).articles.length, 8, k);
+  for (const k of ['zeit', 'ksta', 'express', 'nyt', 'sz', 'diewelt']) assert.equal(get(sections, k).articles.length, 8, k);
   // Spiegel-Fixture enthält drei alte Werbe-Einträge (Mai, 3. und 10. Dez.), die wegfallen
   assert.equal(get(sections, 'spiegel').articles.length, 7);
 });
 
 test('SOURCES have names and short labels', () => {
-  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei', 'SZ', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'vegconomist', 'Eat this!']);
-  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln', 'Süddeutsche Zeitung', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'vegconomist', 'Eat this! (vegane Rezepte)']);
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Welt', 'Polizei', 'SZ', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'vegconomist', 'Eat this!']);
+  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Die Welt', 'Polizei Köln', 'Süddeutsche Zeitung', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'vegconomist', 'Eat this! (vegane Rezepte)']);
 });
 
 test('polizei: at most 5, only from the last 24 hours, newest first', async () => {
@@ -225,4 +227,11 @@ test('SZ: SZ Plus comes from the article page, all 15 top stories used', async (
   assert.equal(sz.articles[0].paid, null);
   assert.equal(sz.articles[3].paid, true);
   assert.equal(sz.articles.length + sz.more.length, 15);
+});
+
+test('Welt: WELTplus comes from the article page', async () => {
+  const w = get(await build(), 'diewelt').articles;
+  assert.equal(w[0].paid, true);
+  assert.equal(w[1].paid, null);
+  assert.equal(w[0].author, 'Frank Stocker');
 });

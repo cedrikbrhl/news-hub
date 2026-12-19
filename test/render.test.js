@@ -249,7 +249,7 @@ test('side column only when there is something to show', () => {
 
 test('colours for the new sources', () => {
   const html = page();
-  for (const k of ['wdr', 'stadt', 'decoder', 'mac', 'fuji', 'faz', 'sz']) assert.ok(html.includes(`.src-${k}{--c:var(--${k})}`), k);
+  for (const k of ['wdr', 'stadt', 'decoder', 'mac', 'fuji', 'diewelt', 'sz']) assert.ok(html.includes(`.src-${k}{--c:var(--${k})}`), k);
 });
 
 test('English titles: only a short label (1–2 words) becomes the kicker', () => {
