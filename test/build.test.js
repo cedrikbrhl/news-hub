@@ -24,10 +24,16 @@ const FILES = {
   'https://www.klimareporter.de/?format=feed&type=rss': 'klimareporter.xml',
   'https://vegconomist.de/feed/': 'vegconomist.xml',
   'https://www.eat-this.org/feed/': 'eatthis.xml',
+  'https://www.faz.net/rss/aktuell/': 'faz.xml',
+  'https://rss.sueddeutsche.de/rss/Topthemen': 'sz.xml',
 };
 const SPIEGEL_FIRST = parseFeed(fx('spiegel.xml'))[0].link;
+// FAZ: 2. Artikel ist F+; SZ: 4. Artikel ist SZ Plus (so auf den echten Seiten am 19.12.2026)
+const FAZ_PAID = parseFeed(fx('faz.xml'))[1].link;
+const SZ_PAID = parseFeed(fx('sz.xml'))[3].link;
 const fakeFetch = async (url) => {
-  if (url === SPIEGEL_FIRST) return '<script>{"isAccessibleForFree":false}</script>';
+  if (url === SPIEGEL_FIRST || url === FAZ_PAID) return '<script>{"isAccessibleForFree":false}</script>';
+  if (url === SZ_PAID) return '<script>{"isAccessibleForFree":"False"}</script>';
   if (!FILES[url]) throw new Error(`unexpected url ${url}`);
   return fx(FILES[url]);
 };
@@ -35,23 +41,23 @@ const NOW = new Date('2026-12-19T09:00:00+01:00');
 const build = (f = fakeFetch, now = NOW) => buildSections(f, now);
 const get = (sections, key) => sections.find((s) => s.key === key);
 
-test('sixteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
+test('eighteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
   const sections = await build();
-  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'veg', 'eatthis']);
-  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'umwelt', 'umwelt']);
+  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'faz', 'polizei', 'sz', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'veg', 'eatthis']);
+  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'umwelt', 'umwelt']);
   assert.ok(sections.every((s) => !s.error));
 });
 
 test('newspapers bring 8 articles each', async () => {
   const sections = await build();
-  for (const k of ['zeit', 'ksta', 'express', 'nyt']) assert.equal(get(sections, k).articles.length, 8, k);
+  for (const k of ['zeit', 'ksta', 'express', 'nyt', 'faz']) assert.equal(get(sections, k).articles.length, 8, k);
   // Spiegel-Fixture enthält drei alte Werbe-Einträge (Mai, 3. und 10. Dez.), die wegfallen
   assert.equal(get(sections, 'spiegel').articles.length, 7);
 });
 
 test('SOURCES have names and short labels', () => {
-  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'vegconomist', 'Eat this!']);
-  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'vegconomist', 'Eat this! (vegane Rezepte)']);
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'FAZ', 'Polizei', 'SZ', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'vegconomist', 'Eat this!']);
+  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Frankfurter Allgemeine', 'Polizei Köln', 'Süddeutsche Zeitung', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'vegconomist', 'Eat this! (vegane Rezepte)']);
 });
 
 test('polizei: at most 5, only from the last 24 hours, newest first', async () => {
@@ -214,4 +220,15 @@ test('Klimareporter: climate articles with teaser', async () => {
   const k = get(await build(), 'klima').articles;
   assert.ok(k.length > 0 && k.length <= 5);
   assert.ok(k[0].teaser.length > 20);
+});
+
+test('FAZ and SZ: F+ and SZ Plus come from the article page, in the feed order of the editors', async () => {
+  const sections = await build();
+  const faz = get(sections, 'faz').articles;
+  assert.equal(faz[0].title, 'Matthias Brandt: „Mein Vater musste über Monate glaubhaft ein anderer Mensch sein“');
+  assert.equal(faz[1].paid, true);
+  assert.equal(faz[0].paid, null);
+  const sz = get(sections, 'sz');
+  assert.equal(sz.articles[3].paid, true);
+  assert.equal(sz.articles.length + sz.more.length, 15);
 });

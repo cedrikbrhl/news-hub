@@ -207,3 +207,10 @@ test('WordPress image captions are not part of the teaser', () => {
   assert.equal(a.teaser, 'Der Text beginnt hier.');
   assert.equal(a.image, 'https://v.de/x.jpg');
 });
+
+test('author: SZ "Von …" loses the "Von", liveblog notes are no author', () => {
+  const sz = parseFeed(fx('sz'));
+  assert.equal(sz[3].author, 'Aurelie von Blazekovic');
+  assert.equal(sz[7].author, 'Markus Balser und Robert Roßmann, Berlin');
+  assert.equal(sz[1].author, null);
+});

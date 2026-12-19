@@ -24,8 +24,13 @@ export const SOURCES = [
     home: 'https://www.express.de/' },
   { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
+  // FAZ und SZ seit 19.12.2026: andere Blickwinkel auf dieselben Geschichten (Cedriks Wunsch statt Ground News)
+  { key: 'faz', name: 'Frankfurter Allgemeine', short: 'FAZ', group: 'welt', feed: 'https://www.faz.net/rss/aktuell/',
+    paidFromArticle: true },
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
     feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY, needsDate: true },
+  { key: 'sz', name: 'Süddeutsche Zeitung', short: 'SZ', group: 'welt', feed: 'https://rss.sueddeutsche.de/rss/Topthemen',
+    paidFromArticle: true },
   { key: 'wdr', name: 'WDR Rheinland', short: 'WDR', group: 'koeln',
     feed: 'https://www1.wdr.de/nachrichten/rheinland/uebersicht-rheinland-100.feed', topFirst: true, noAuthor: true },
   { key: 'stadt', name: 'Stadt Köln', short: 'Stadt Köln', group: 'koeln',
