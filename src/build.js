@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseFeed, dedupe } from './feeds.js';
-import { kstaOrder, pickByOrder } from './ksta.js';
+import { homeOrder, pickByOrder } from './order.js';
 import { renderPage } from './render.js';
 
 const PER_SOURCE = 8;
@@ -20,7 +20,7 @@ async function loadSource(src, fetchText) {
   if (src.key !== 'ksta') return items.slice(0, PER_SOURCE);
   let ids = [];
   try {
-    ids = kstaOrder(await fetchText(KSTA_HOME));
+    ids = homeOrder(await fetchText(KSTA_HOME), "www.ksta.de");
   } catch (err) {
     console.warn(`ksta Startseite: ${err.message} – nutze Feed-Reihenfolge`);
   }
