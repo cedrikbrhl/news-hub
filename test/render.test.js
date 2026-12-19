@@ -261,7 +261,7 @@ test('desktop: teaser sits next to the picture, directly under the headline (no 
   assert.ok(desk.includes('.item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.1rem}'));
   assert.ok(desk.includes('.item .meta{grid-column:1/-1}'));
   assert.ok(desk.includes('.item .row{display:contents}'));
-  assert.ok(desk.includes('.item img{grid-column:2;grid-row:2/span 2}'));
+  assert.ok(desk.includes('.item .pic{grid-column:2;grid-row:2/span 2}'));
   assert.ok(desk.includes('.item .teaser{grid-column:1}'));
 });
 
@@ -274,8 +274,8 @@ test('hover highlights the whole entry between the dividers', () => {
 
 test('read articles fade clearly: title, kicker, teaser, source, author and time in a light "read" colour', () => {
   const html = page();
-  assert.match(html, /:root\{[^}]*--read:#A0A9B5/);
-  assert.match(html, /prefers-color-scheme:dark\)\{:root\{[^}]*--read:#5C6673/);
+  assert.match(html, /:root\{[^}]*--read:#8D97A4/);
+  assert.match(html, /prefers-color-scheme:dark\)\{:root\{[^}]*--read:#6A7482/);
   assert.ok(html.includes('.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}'));
   assert.ok(!html.includes('.also'));
 });
@@ -292,4 +292,16 @@ test('phone: more air – more space between entries, under the source line and 
   assert.ok(phone.includes('.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;'));
   assert.ok(phone.includes('h3{font:600 1.1rem/1.32 var(--serif);'));
   assert.ok(phone.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));
+});
+
+test('pictures sit in a frame with a veil that is invisible until the article was read', () => {
+  const html = one({ image: 'https://i.de/x.jpg' });
+  assert.match(html, /<span class="pic"><img src="https:\/\/i\.de\/x\.jpg"[^>]*><span class="veil"><\/span><\/span>/);
+});
+
+test('read articles: picture fades (veil turns light; dark mode: turns dark), using only colour changes browsers allow', () => {
+  const html = page();
+  assert.ok(html.includes('.veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}'));
+  assert.ok(html.includes('.item:visited .veil{background-color:rgb(255 255 255/.55)}'));
+  assert.match(html, /prefers-color-scheme:dark\)\{[^@]*\.veil\{background-color:rgb\(255 255 255\/\.55\);mix-blend-mode:multiply\}\s*\.item:visited \.veil\{background-color:rgb\(20 24 30\/\.55\)\}/);
 });
