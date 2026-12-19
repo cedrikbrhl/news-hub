@@ -131,3 +131,7 @@ test('paidFromPage reads isAccessibleForFree', () => {
   assert.equal(paidFromPage('{"isAccessibleForFree": "True"}'), false);
   assert.equal(paidFromPage('<html>nichts</html>'), null);
 });
+
+test('author: e-mail addresses (Presseportal <author>) are not shown as author', () => {
+  assert.ok(parseFeed(fx('polizei')).every((x) => x.author === null));
+});

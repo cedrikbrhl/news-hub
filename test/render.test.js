@@ -1,72 +1,122 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderPage } from '../src/render.js';
+import { renderPage, splitKicker, formatWhen } from '../src/render.js';
 
-const art = (o = {}) => ({ id: '1', title: 'Titel', link: 'https://x.de/a', teaser: 'Anreißer', image: null, paid: null, ...o });
-const page = (articles, extra = {}) =>
-  renderPage({
-    sections: [{ key: 'zeit', name: 'Die Zeit', articles, error: false, ...extra }],
-    updatedAt: new Date('2026-12-19T05:02:00Z'),
-  });
+const NOW = new Date('2026-12-19T05:02:00Z'); // 06:02 in Köln
+const art = (o = {}) => ({ id: '1', title: 'Titel', link: 'https://x.de/a', teaser: 'Anreißer', image: null, paid: null, author: null, date: null, ...o });
+const sec = (o = {}) => ({ key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', lang: 'de', articles: [art()], error: false, ...o });
+const page = (sections = [sec()]) => renderPage({ sections, updatedAt: NOW });
+const one = (a) => page([sec({ articles: [art(a)] })]);
 
 test('escapes HTML in titles', () => {
-  const html = page([art({ title: '<b>&' })]);
+  const html = one({ title: '<b>&' });
   assert.ok(html.includes('&lt;b&gt;&amp;'));
   assert.ok(!html.includes('<b>&'));
 });
 
-test('article without image has no img tag', () => {
-  assert.ok(!page([art()]).includes('<img'));
-});
-
-test('article with image has lazy img', () => {
-  assert.match(page([art({ image: 'https://i.de/x.jpg' })]), /<img[^>]+loading="lazy"/);
+test('image only when present, lazy loaded', () => {
+  assert.ok(!one({}).includes('<img'));
+  assert.match(one({ image: 'https://i.de/x.jpg' }), /<img[^>]+loading="lazy"/);
 });
 
 test('empty teaser renders no teaser element', () => {
-  assert.ok(!page([art({ teaser: '' })]).includes('class="teaser"'));
+  assert.ok(!one({ teaser: '' }).includes('class="teaser"'));
 });
 
-test('paid marker only for paid:true', () => {
-  assert.ok(page([art({ paid: true })]).includes('class="plus"'));
-  assert.ok(!page([art({ paid: null })]).includes('class="plus"'));
-  assert.ok(!page([art({ paid: false })]).includes('class="plus"'));
+test('paid marker only for paid:true, the visible "+" is hidden from screen readers', () => {
+  assert.match(one({ paid: true }), /<span class="plus" aria-hidden="true">\+<\/span>/);
+  assert.ok(one({ paid: true }).includes('Bezahlartikel'));
+  assert.ok(!one({ paid: null }).includes('class="plus"'));
+  assert.ok(!one({ paid: false }).includes('class="plus"'));
 });
 
-test('error section shows notice', () => {
-  assert.ok(page([], { error: true }).includes('Gerade nicht erreichbar.'));
+test('no script tags at all', () => {
+  assert.ok(!page().includes('<script'));
 });
 
-test('no script tags', () => {
-  assert.ok(!page([art()]).includes('<script'));
+test('articles open in the same window', () => {
+  const html = page();
+  assert.match(html, /href="https:\/\/x\.de\/a"/);
+  assert.ok(!html.includes('target="_blank"'));
 });
 
-test('links open in new tab safely', () => {
-  assert.match(page([art()]), /href="https:\/\/x\.de\/a" target="_blank" rel="noopener"/);
-});
-
-test('date and time in German, Berlin time', () => {
-  const html = page([art()]);
+test('header date and time in German, Berlin time', () => {
+  const html = page();
   assert.ok(html.includes('Samstag'));
   assert.ok(html.includes('19. Dezember'));
   assert.ok(html.includes('06:02'));
 });
 
-test('section has anchor id and nav link', () => {
-  const html = page([art()]);
-  assert.ok(html.includes('id="zeit"'));
-  assert.ok(html.includes('href="#zeit"'));
+test('filter Alle / Köln / Welt, Alle preselected', () => {
+  const html = page();
+  assert.match(html, /<input type="radio" name="f" id="f-alle" checked>\s*<label for="f-alle">Alle<\/label>/);
+  assert.match(html, /<label for="f-koeln">Köln<\/label>/);
+  assert.match(html, /<label for="f-welt">Welt<\/label>/);
+  assert.ok(html.includes('#f-koeln:checked'));
 });
 
-test('nav uses short labels so all four fit on a phone', () => {
-  const html = renderPage({
-    sections: [{ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', articles: [art()], error: false }],
-    updatedAt: new Date('2026-12-19T05:02:00Z'),
-  });
-  assert.ok(html.includes('<a href="#ksta">KStA</a>'));
-  assert.ok(html.includes('Kölner Stadt-Anzeiger</h2>'));
+test('items are mixed by rank and carry their group', () => {
+  const html = page([
+    sec({ articles: [art({ title: 'Z1', link: 'https://x.de/z1' }), art({ title: 'Z2', link: 'https://x.de/z2' })] }),
+    sec({ key: 'ksta', short: 'KStA', group: 'koeln', articles: [art({ title: 'K1', link: 'https://x.de/k1' })] }),
+  ]);
+  const order = [...html.matchAll(/<h3>([^<]+)/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['Z1', 'K1', 'Z2']);
+  assert.match(html, /<li data-g="koeln"[^>]*>[\s\S]*K1/);
 });
 
-test('page offers a plain reload link (home-screen use has no browser bar)', () => {
-  assert.match(page([art()]), /<a [^>]*href="\.\/"[^>]*>Neu laden<\/a>/);
+test('meta line shows source, author and time', () => {
+  const html = one({ author: 'Lino Wimmer', date: '2026-12-19T04:15:00Z' });
+  assert.match(html, /class="src src-zeit">Zeit</);
+  assert.ok(html.includes('Lino Wimmer'));
+  assert.match(html, /<time datetime="2026-12-19T04:15:00Z">05:15<\/time>/);
+});
+
+test('no author and no date render nothing extra', () => {
+  const html = one({});
+  assert.ok(!html.includes('class="by"'));
+  assert.ok(!html.includes('<time'));
+});
+
+test('kicker is shown above the shortened headline', () => {
+  const html = one({ title: 'Krankenkassenreform: Ärzteverband warnt vor Überforderung' });
+  assert.match(html, /<p class="kicker">Krankenkassenreform<\/p><h3>Ärzteverband warnt vor Überforderung/);
+});
+
+test('English sources are marked lang="en"', () => {
+  assert.match(page([sec({ key: 'nyt', short: 'NYT', lang: 'en' })]), /<li data-g="welt" lang="en">/);
+});
+
+test('headlines are never hyphenated', () => {
+  assert.ok(!page().includes('hyphens:auto'));
+});
+
+test('failed sources are named once above the list', () => {
+  const html = page([sec(), sec({ key: 'nyt', short: 'NYT', articles: [], error: true }), sec({ key: 'polizei', short: 'Polizei', group: 'koeln', articles: [], error: true })]);
+  assert.ok(html.includes('Gerade nicht erreichbar: NYT, Polizei.'));
+  assert.ok(!page().includes('Gerade nicht erreichbar'));
+});
+
+test('home screen icon and reload link', () => {
+  const html = page();
+  assert.ok(html.includes('<link rel="apple-touch-icon" href="apple-touch-icon.png">'));
+  assert.match(html, /<a [^>]*href="\.\/"[^>]*>Neu laden<\/a>/);
+});
+
+test('splitKicker splits short lead-ins only', () => {
+  assert.deepEqual(splitKicker('»ZDF Magazin Royale«: Böhmermann trollt Kritiker'), { kicker: '»ZDF Magazin Royale«', title: 'Böhmermann trollt Kritiker' });
+  assert.deepEqual(splitKicker('Ohne Doppelpunkt'), { kicker: null, title: 'Ohne Doppelpunkt' });
+  const long = 'Ein sehr langer Vorspann der viel zu lang für eine Dachzeile ist: Rest';
+  assert.deepEqual(splitKicker(long), { kicker: null, title: long });
+  const quoted = '„Er sagte: Wir bleiben“ – Bürgermeister im Interview';
+  assert.deepEqual(splitKicker(quoted), { kicker: null, title: quoted });
+  assert.deepEqual(splitKicker('Nur Vorspann:'), { kicker: null, title: 'Nur Vorspann:' });
+});
+
+test('formatWhen: today, yesterday, older, invalid', () => {
+  assert.equal(formatWhen('2026-12-19T04:15:00Z', NOW), '05:15');
+  assert.equal(formatWhen('2026-12-18T20:40:00Z', NOW), 'gestern 21:40');
+  assert.equal(formatWhen('2026-12-17T10:00:00Z', NOW), '17. Dez.');
+  assert.equal(formatWhen(null, NOW), '');
+  assert.equal(formatWhen('quatsch', NOW), '');
 });

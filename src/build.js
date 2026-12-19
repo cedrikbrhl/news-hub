@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseFeed, dedupe, skipAds, paidFromPage } from './feeds.js';
 import { homeOrder, pickByOrder, ownFirst } from './order.js';
@@ -84,6 +84,15 @@ export async function fetchText(url) {
   return res.text();
 }
 
+const STATIC = new URL('../static/', import.meta.url);
+
+/** Seite plus feste Dateien (Homescreen-Symbol) in den Zielordner schreiben. */
+export async function writeSite(dir, html) {
+  await mkdir(dir, { recursive: true });
+  await cp(STATIC, dir, { recursive: true });
+  await writeFile(`${dir}/index.html`, html);
+}
+
 async function main() {
   const sections = await buildSections(fetchText);
   if (allFailed(sections)) {
@@ -91,8 +100,7 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  await mkdir('dist', { recursive: true });
-  await writeFile('dist/index.html', renderPage({ sections, updatedAt: new Date() }));
+  await writeSite('dist', renderPage({ sections, updatedAt: new Date() }));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel`}`);
 }
 

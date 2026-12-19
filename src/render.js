@@ -1,3 +1,5 @@
+import { mixByRank } from './mix.js';
+
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -6,66 +8,105 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const TZ = 'Europe/Berlin';
+const fmt = (opts) => new Intl.DateTimeFormat('de-DE', { timeZone: TZ, ...opts });
+const ymd = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
+const clock = (d) => fmt({ hour: '2-digit', minute: '2-digit' }).format(d);
 
 function dateParts(d) {
-  const weekday = new Intl.DateTimeFormat('de-DE', { weekday: 'long', timeZone: TZ }).format(d);
-  const day = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', timeZone: TZ }).format(d);
-  const time = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(d);
-  return { weekday, day, time };
+  return { weekday: fmt({ weekday: 'long' }).format(d), day: fmt({ day: 'numeric', month: 'long' }).format(d), time: clock(d) };
 }
 
-function renderArticle(a) {
-  const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="88" height="88">` : '';
-  const plus = a.paid === true ? `<span class="plus" title="Bezahlartikel"><span class="sr">Bezahlartikel</span>+</span>` : '';
+/** Zeitangabe zum Artikel, bezogen auf den Bauzeitpunkt: „06:15“, „gestern 21:40“, „17. Dez.“. */
+export function formatWhen(iso, now) {
+  const t = iso ? Date.parse(iso) : NaN;
+  if (!Number.isFinite(t)) return '';
+  const d = new Date(t);
+  if (ymd(d) === ymd(now)) return clock(d);
+  if (ymd(d) === ymd(new Date(now - 864e5))) return `gestern ${clock(d)}`;
+  return fmt({ day: 'numeric', month: 'short' }).format(d);
+}
+
+const count = (s, re) => (s.match(re) ?? []).length;
+const quotesBalanced = (s) =>
+  count(s, /»/g) === count(s, /«/g) &&
+  count(s, /"/g) % 2 === 0 &&
+  (count(s, /„/g) === count(s, /“/g) || (count(s, /„/g) === 0 && count(s, /“/g) === count(s, /”/g)));
+
+/** Dachzeile wie in der Zeitung: kurzer Vorspann vor dem ersten „: “ wandert über die Überschrift. */
+export function splitKicker(title) {
+  const i = title.indexOf(': ');
+  const none = { kicker: null, title };
+  if (i <= 0 || i > 40) return none;
+  const kicker = title.slice(0, i).trim();
+  const rest = title.slice(i + 2).trim();
+  if (!rest || !quotesBalanced(kicker)) return none;
+  return { kicker, title: rest };
+}
+
+function renderItem(a, now) {
+  const { kicker, title } = splitKicker(a.title);
+  const src = a.source;
+  const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
+  const when = formatWhen(a.date, now);
+  const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
+  const plus = a.paid === true ? `<span class="plus" aria-hidden="true">+</span><span class="sr">, Bezahlartikel</span>` : '';
+  const img = a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76">` : '';
   const teaser = a.teaser ? `<p class="teaser">${esc(a.teaser)}</p>` : '';
-  return `<li><a class="item" href="${esc(a.link)}" target="_blank" rel="noopener">
-<div class="text"><h3>${esc(a.title)}${plus}</h3>${teaser}</div>${img}</a></li>`;
-}
-
-function renderSection(s) {
-  const body = s.error
-    ? `<p class="notice">Gerade nicht erreichbar.</p>`
-    : `<ol class="list">${s.articles.map(renderArticle).join('\n')}</ol>`;
-  return `<section id="${esc(s.key)}" aria-labelledby="h-${esc(s.key)}">
-<h2 id="h-${esc(s.key)}">${esc(s.name)}</h2>
-${body}
-</section>`;
+  const lang = src.lang && src.lang !== 'de' ? ` lang="${esc(src.lang)}"` : '';
+  return `<li data-g="${esc(src.group)}"${lang}><a class="item" href="${esc(a.link)}">
+<p class="meta"><span class="src src-${esc(src.key)}">${esc(src.short)}</span>${by}${time}</p>
+<div class="row"><div class="head">${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}<h3>${esc(title)}${plus}</h3></div>${img}</div>
+${teaser}</a></li>`;
 }
 
 const CSS = `
 :root{--bg:#EEF1F4;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
+--zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#13171D;--surface:#1B2028;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE}}
+@media (prefers-color-scheme:dark){:root{--bg:#13171D;--surface:#1B2028;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;
+--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F}}
 *{box-sizing:border-box}
-html{scroll-padding-top:4.25rem;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
-header{padding:2.5rem 0.25rem 1.25rem}
+header{padding:2.5rem .25rem 1.25rem}
 .weekday{font:600 clamp(2.6rem,12vw,3.6rem)/1 var(--serif);letter-spacing:-0.02em;margin:0}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
 .updated{color:var(--muted);font-size:.875rem;margin:.75rem 0 0}
+.reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
 nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 86%,transparent);
 -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-nav ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
-nav a{display:block;padding:.4rem .9rem;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;
-font:500 1rem/1.2 var(--serif);white-space:nowrap;border:1px solid var(--line)}
-section{margin-top:2rem}
-h2{font:600 1.6rem/1.2 var(--serif);margin:0 .25rem .75rem}
-.list{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.list li+li{border-top:1px solid var(--line)}
-.item{display:flex;gap:.9rem;align-items:flex-start;padding:.95rem 1rem;color:inherit;text-decoration:none}
+.filter{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:3px;border:0;border-radius:12px;
+background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.filter input{position:absolute;opacity:0;pointer-events:none}
+.filter label{text-align:center;padding:.42rem 0;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
+.filter input:checked+label{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
+body:has(#f-koeln:checked) .feed li[data-g="welt"],body:has(#f-welt:checked) .feed li[data-g="koeln"]{display:none}
+main{margin-top:1rem}
+.feed{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.feed li{border-top:1px solid var(--line);margin-top:-1px}
+.item{display:block;padding:.85rem 1rem 1rem;color:inherit;text-decoration:none}
 .item:active{background:var(--bg)}
-.text{flex:1;min-width:0}
-h3{font:600 1.08rem/1.32 var(--serif);margin:0;overflow-wrap:anywhere;hyphens:auto}
-.teaser{margin:.3rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item img{flex:none;width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--line)}
+.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .35rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
+.src{flex:none;font-weight:650;color:var(--c,var(--accent))}
+.src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
+.src-zeit{--c:var(--zeit)}.src-ksta{--c:var(--ksta)}.src-spiegel{--c:var(--spiegel)}
+.src-express{--c:var(--express)}.src-nyt{--c:var(--nyt)}.src-polizei{--c:var(--polizei)}
+.by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta time{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:.9rem;align-items:flex-start}
+.head{flex:1;min-width:0}
+.kicker{margin:0 0 .1rem;font:600 .85rem/1.3 var(--sans);color:var(--muted)}
+h3{font:600 1.1rem/1.3 var(--serif);margin:0;overflow-wrap:break-word;hyphens:manual;text-wrap:pretty}
+.item:visited h3,.item:visited .kicker,.item:visited .teaser{color:var(--muted)}
+.item img{flex:none;width:76px;height:76px;object-fit:cover;border-radius:8px;background:var(--line);margin-top:.1rem}
+.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .plus{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;
 background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);vertical-align:.12em}
-.reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
-.notice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;color:var(--muted);margin:0}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.notice{color:var(--muted);font-size:.875rem;margin:0 .25rem .75rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 `;
@@ -73,7 +114,11 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 /** Ganze Seite als HTML-String, ohne JavaScript. */
 export function renderPage({ sections, updatedAt }) {
   const { weekday, day, time } = dateParts(updatedAt);
-  const nav = sections.map((s) => `<li><a href="#${esc(s.key)}">${esc(s.short ?? s.name)}</a></li>`).join('');
+  const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
+  const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
+  const items = mixByRank(sections).map((a) => renderItem(a, updatedAt)).join('\n');
+  const radio = (id, label, checked = false) =>
+    `<input type="radio" name="f" id="f-${id}"${checked ? ' checked' : ''}><label for="f-${id}">${label}</label>`;
   return `<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -85,6 +130,7 @@ export function renderPage({ sections, updatedAt }) {
 <meta name="apple-mobile-web-app-title" content="Zeitungsschau">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Zeitungsschau – ${esc(weekday)}, ${esc(day)}</title>
 <style>${CSS}</style>
 </head>
@@ -95,11 +141,17 @@ export function renderPage({ sections, updatedAt }) {
 <p class="day">${esc(day)}</p>
 <p class="updated">Aktualisiert um ${esc(time)} Uhr. <a class="reload" href="./">Neu laden</a></p>
 </header>
-<nav aria-label="Zeitungen"><ul>${nav}</ul></nav>
+<nav><fieldset class="filter"><legend class="sr">Auswahl</legend>
+${radio('alle', 'Alle', true)}
+${radio('koeln', 'Köln')}
+${radio('welt', 'Welt')}
+</fieldset></nav>
 <main>
-${sections.map(renderSection).join('\n')}
+${notice}<ol class="feed">
+${items}
+</ol>
 </main>
-<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen.</footer>
+<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen und der Polizei Köln.</footer>
 </div>
 </body>
 </html>

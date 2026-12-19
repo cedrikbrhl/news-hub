@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="540" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#EEF1F4"/>
+  <text x="90" y="112" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-weight="600" font-size="104" fill="#1C2430">Z</text>
+  <g transform="translate(41 134)">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#4B5563"/>
+    <rect x="17.6" y="0" width="12" height="12" rx="3" fill="#1F6FB2"/>
+    <rect x="35.2" y="0" width="12" height="12" rx="3" fill="#C9480F"/>
+    <rect x="52.8" y="0" width="12" height="12" rx="3" fill="#C2185B"/>
+    <rect x="70.4" y="0" width="12" height="12" rx="3" fill="#8A6420"/>
+    <rect x="88" y="0" width="12" height="12" rx="3" fill="#2E7D5B"/>
+  </g>
+</svg>

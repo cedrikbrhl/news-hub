@@ -62,6 +62,7 @@ function authorOf(item) {
   let a = cleanText(item['dc:creator'] ?? item.author);
   if (/^DIE ZEIT:/i.test(a)) a = a.includes(' - ') ? a.slice(a.indexOf(' - ') + 3) : '';
   a = a.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (a.includes('@')) return null;
   return a || null;
 }
 

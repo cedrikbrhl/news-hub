@@ -99,3 +99,14 @@ test('allFailed is true only when every section failed', async () => {
   assert.equal(allFailed(await build(async () => { throw new Error('offline'); })), true);
   assert.equal(allFailed(await build()), false);
 });
+
+test('writeSite writes index.html and copies the home screen icon', async () => {
+  const { writeSite } = await import('../src/build.js');
+  const { mkdtemp, readFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const dir = await mkdtemp(`${tmpdir()}/zs-`);
+  await writeSite(dir, '<!DOCTYPE html>x');
+  assert.equal(await readFile(`${dir}/index.html`, 'utf8'), '<!DOCTYPE html>x');
+  assert.ok((await readFile(`${dir}/apple-touch-icon.png`)).length > 100);
+  await rm(dir, { recursive: true });
+});
