@@ -262,3 +262,10 @@ test('desktop: teaser sits next to the picture, directly under the headline (no 
   assert.ok(desk.includes('.item img{grid-column:2;grid-row:2/span 2}'));
   assert.ok(desk.includes('.item .teaser{grid-column:1}'));
 });
+
+test('hover highlights the whole entry between the dividers, including the "Auch bei" line', () => {
+  const html = page();
+  assert.ok(html.includes('.feed li:has(.item:hover,.item:active,.also:hover,.also:active){background:var(--hover)}'));
+  assert.ok(!html.includes('.item:active,.item:hover{background'));
+  assert.ok(!html.includes('.item,.also{border-radius:10px}'));
+});

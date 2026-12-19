@@ -116,7 +116,7 @@ main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
 .item{display:block;padding:.85rem 1rem 1rem;color:inherit;text-decoration:none}
-.item:active,.item:hover{background:var(--hover)}
+.feed li:has(.item:hover,.item:active,.also:hover,.also:active){background:var(--hover)}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .35rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
@@ -146,7 +146,6 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 @media (min-width:760px){.wrap{max-width:46rem}
 .feed{margin:0}
-.item,.also{border-radius:10px}
 .item{padding:1.35rem .9rem 1.4rem}
 .also{padding:0 .9rem 1.2rem}
 .meta{margin-bottom:.55rem}
