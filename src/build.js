@@ -98,18 +98,36 @@ async function loadSource(src, fetchText, now) {
 const meta = ({ key, name, short, group, lang, paper }) => ({ key, name, short, group, lang: lang ?? 'de', paper: !!paper });
 
 /** Lädt alle Quellen; eine kaputte Quelle wird zum Hinweis statt zum Abbruch. */
-export async function buildSections(fetchText, now = new Date()) {
+export async function buildSections(fetchText, now = new Date(), { previous = {}, retryDelay = 5000 } = {}) {
   return Promise.all(
     SOURCES.map(async (src) => {
       try {
         return { ...meta(src), ...(await loadSource(src, fetchText, now)), error: false };
-      } catch (err) {
-        console.warn(`${src.key}: ${err.message}`);
-        return { ...meta(src), articles: [], more: [], error: true };
+      } catch (first) {
+        console.warn(`${src.key}: ${first.message} – zweiter Versuch`);
+        await new Promise((r) => setTimeout(r, retryDelay));
+        try {
+          return { ...meta(src), ...(await loadSource(src, fetchText, now)), error: false };
+        } catch (err) {
+          console.warn(`${src.key}: ${err.message}`);
+          // Artikel vom letzten Lauf übernehmen, solange sie nicht zu alt sind
+          const maxAge = src.maxAge ?? MAX_AGE;
+          const fresh = (list) => (list ?? []).filter((a) => a.date && now - new Date(a.date) <= maxAge);
+          const old = previous[src.key];
+          const articles = fresh(old?.articles);
+          if (articles.length) return { ...meta(src), articles, more: fresh(old.more), error: false, stale: true };
+          return { ...meta(src), articles: [], more: [], error: true };
+        }
       }
     }),
   );
 }
+
+/** Was der nächste Lauf übernehmen kann, wenn eine Quelle ausfällt (wird als data.json mitveröffentlicht). */
+export const snapshot = (sections) =>
+  Object.fromEntries(sections.filter((s) => !s.error && s.articles.length).map((s) => [s.key, { articles: s.articles, more: s.more ?? [] }]));
+
+const LIVE_DATA = 'https://cedrikbrhl.github.io/news-hub/data.json';
 
 /** Alle Zeitungen ausgefallen? Dann lieber die alte Seite stehen lassen. */
 export const allFailed = (sections) => sections.every((s) => s.error) || sections.every((s) => s.articles.length === 0);
@@ -133,14 +151,21 @@ export async function writeSite(dir, html) {
 }
 
 async function main() {
-  const [sections, side] = await Promise.all([buildSections(fetchText), loadSide(fetchText)]);
+  let previous = {};
+  try {
+    previous = JSON.parse(await fetchText(LIVE_DATA));
+  } catch (err) {
+    console.warn(`Letzter Stand nicht lesbar: ${err.message}`);
+  }
+  const [sections, side] = await Promise.all([buildSections(fetchText, new Date(), { previous }), loadSide(fetchText)]);
   if (allFailed(sections)) {
     console.error('Keine Zeitung erreichbar – Seite wird nicht ersetzt.');
     process.exitCode = 1;
     return;
   }
   await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
-  for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel`}`);
+  await writeFile('dist/data.json', JSON.stringify(snapshot(sections)));
+  for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel${s.stale ? ' (vom letzten Lauf)' : ''}`}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

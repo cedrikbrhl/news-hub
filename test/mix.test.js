@@ -116,3 +116,32 @@ test('mergeStories: an entry is only tab-only if every merged article is', () =>
   assert.ok(!e.tabOnly);
   assert.deepEqual(e.groups, ['technik', 'welt']);
 });
+
+test('mergeStories: news roundups with several topics never merge', () => {
+  const out = mergeStories([
+    it('spiegel', 'welt', 'News: Zehn Jahre Terroranschlag Breitscheidplatz, Aiwanger-Nachfolge bei Freien Wählern, Alkoholkonsum, Manuela Schwesig'),
+    it('diewelt', 'welt', 'Zehn Jahre nach dem Terroranschlag am Breitscheidplatz: Merz gedenkt der Opfer'),
+    it('klima', 'umwelt', 'Neue Klimaklage aus Peru gegen RWE, Energiewende-Jobs, EU-Parlament kippt Verbrenner-Aus'),
+    it('taz', 'umwelt', 'Klimaklage aus Peru: Bauer zieht erneut gegen RWE vor Gericht'),
+  ]);
+  assert.equal(out.length, 4);
+  assert.ok(out.every((e) => e.also.length === 0));
+});
+
+test('mergeStories: a roundup does not swallow a later single article either', () => {
+  const out = mergeStories([
+    it('diewelt', 'welt', 'Zehn Jahre nach dem Terroranschlag am Breitscheidplatz: Merz gedenkt der Opfer'),
+    it('spiegel', 'welt', 'Die Lage am Morgen: Zehn Jahre Terroranschlag Breitscheidplatz'),
+    it('zeit', 'welt', 'Breitscheidplatz: Zehn Jahre nach dem Terroranschlag'),
+  ]);
+  assert.equal(out.length, 2);
+  assert.deepEqual(out[0].also.map((a) => a.source.key), ['zeit']);
+});
+
+test('mergeStories: one comma or a decimal comma is still a normal article', () => {
+  const out = mergeStories([
+    it('ksta', 'koeln', '3,5 Prozent Zinsen: Tagesgeld-Angebot der Volkswagen Bank'),
+    it('express', 'koeln', 'Volkswagen Bank lockt mit Tagesgeld, 3,5 Prozent Zinsen'),
+  ]);
+  assert.equal(out.length, 1);
+});

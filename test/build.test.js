@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildSections, allFailed, SOURCES } from '../src/build.js';
+import { buildSections, allFailed, SOURCES, snapshot } from '../src/build.js';
 import { parseFeed } from '../src/feeds.js';
 
 const fx = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
@@ -38,7 +38,7 @@ const fakeFetch = async (url) => {
   return fx(FILES[url]);
 };
 const NOW = new Date('2026-12-19T09:00:00+01:00');
-const build = (f = fakeFetch, now = NOW) => buildSections(f, now);
+const build = (f = fakeFetch, now = NOW, opts = {}) => buildSections(f, now, { retryDelay: 0, ...opts });
 const get = (sections, key) => sections.find((s) => s.key === key);
 
 test('eighteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
@@ -240,4 +240,39 @@ test('the seven newspapers are marked as papers (shown first in the source list)
   const sections = await build();
   assert.deepEqual(sections.filter((s) => s.paper).map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'diewelt', 'sz']);
   assert.ok(sections.filter((s) => !s.paper).every((s) => s.paper === false));
+});
+
+test('a feed that fails once is asked a second time', async () => {
+  let calls = 0;
+  const onceDown = async (url) => (url.includes('nytimes') && calls++ === 0 ? Promise.reject(new Error('fetch failed')) : fakeFetch(url));
+  const nyt = get(await build(onceDown), 'nyt');
+  assert.equal(calls, 2);
+  assert.equal(nyt.error, false);
+  assert.equal(nyt.articles.length, 8);
+});
+
+const OLD = { title: 'Alte Meldung', link: 'https://www.nytimes.com/alt', date: '2026-12-19T06:00:00.000Z' };
+const downNyt = async (url) => (url.includes('nytimes') ? Promise.reject(new Error('timeout')) : fakeFetch(url));
+
+test('a source that stays down keeps the articles of the last run', async () => {
+  const nyt = get(await build(downNyt, NOW, { previous: { nyt: { articles: [OLD], more: [] } } }), 'nyt');
+  assert.equal(nyt.error, false);
+  assert.equal(nyt.stale, true);
+  assert.deepEqual(nyt.articles, [OLD]);
+  assert.deepEqual(nyt.more, []);
+});
+
+test('articles from the last run that are too old are dropped; nothing left means error', async () => {
+  const ancient = { ...OLD, date: '2026-12-10T06:00:00.000Z' };
+  const nyt = get(await build(downNyt, NOW, { previous: { nyt: { articles: [ancient], more: [] } } }), 'nyt');
+  assert.equal(nyt.error, true);
+  assert.deepEqual(nyt.articles, []);
+});
+
+test('snapshot keeps articles and more of every source that has some', async () => {
+  const snap = snapshot(await build(downNyt));
+  assert.equal(snap.nyt, undefined);
+  assert.equal(snap.zeit.articles.length, 8);
+  assert.ok(Array.isArray(snap.zeit.more));
+  assert.deepEqual(JSON.parse(JSON.stringify(snap)), snap);
 });

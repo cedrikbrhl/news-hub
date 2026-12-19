@@ -45,6 +45,8 @@ const STOP = new Set(
     .split(' '),
 );
 const words = (title) => new Set((title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length >= 4 && !STOP.has(w)));
+/** Überblick über mehrere Themen: „News: …“, „Die Lage …“ oder mindestens zwei Aufzählungs-Kommas („A, B, C“). */
+export const isRoundup = (title) => /^(News|Die Lage)\b/i.test(title) || (title.match(/, /g) ?? []).length >= 2;
 const sharedCount = (a, b) => [...a].filter((w) => b.has(w)).length;
 
 /**
@@ -54,6 +56,11 @@ const sharedCount = (a, b) => [...a].filter((w) => b.has(w)).length;
 export function mergeStories(items) {
   const out = [];
   for (const item of items) {
+    // Sammel-Überblicke („News: A, B, C“) bleiben für sich: kein Zuhause für andere, kein Anschluss an andere.
+    if (isRoundup(item.title)) {
+      out.push({ entry: { ...item, also: [], groups: [item.source.group] }, words: new Set(), keys: new Set([item.source.key]) });
+      continue;
+    }
     const w = words(item.title);
     const home = out.find((p) => !p.keys.has(item.source.key) && sharedCount(p.words, w) >= 2);
     if (home) {
