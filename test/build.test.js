@@ -158,3 +158,14 @@ test('topic sources: at most 5 each, 9to5Mac without podcast recaps and deals, E
 test('The Decoder without images (only 2.4 MB originals exist)', async () => {
   assert.ok(get(await build(), 'decoder').articles.every((a) => a.image === null));
 });
+
+test('each source also hands over up to as many further articles ("more"), none twice', async () => {
+  const sections = await build();
+  const z = get(sections, 'zeit');
+  assert.ok(z.more.length > 0 && z.more.length <= 8);
+  const ids = new Set(z.articles.map((a) => a.id));
+  assert.ok(z.more.every((a) => !ids.has(a.id)));
+  assert.ok(get(sections, 'fuji').more.length <= 5);
+  assert.ok(get(sections, 'wdr').more.every((a) => a.author === null));
+  for (const s of sections) assert.ok(Array.isArray(s.more), s.key);
+});

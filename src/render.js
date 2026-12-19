@@ -90,20 +90,28 @@ header{padding:2.5rem .25rem 1.25rem}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
 .updated{color:var(--muted);font-size:.875rem;margin:.75rem 0 0}
 .reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
-nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 86%,transparent);
--webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.filter{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:3px;border:0;border-radius:12px;
-background:color-mix(in srgb,var(--ink) 8%,transparent)}
+nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);
+border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.filter{display:flex;gap:.25rem;margin:0 -.4rem;padding:0;border:0;min-width:0;overflow-x:auto;scrollbar-width:none}
 .filter input{position:absolute;opacity:0;pointer-events:none}
-.filter label{display:grid;place-items:center;min-height:44px;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
-.filter input:checked+label{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.filter label{display:flex;align-items:center;flex:none;min-height:44px;padding:0 .85rem;border-radius:999px;
+font:600 .95rem/1 var(--sans);color:var(--muted);cursor:pointer}
+.filter label:hover{color:var(--ink)}
+.filter input:checked+label{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
 body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"]),body:has(#f-welt:checked) .feed li:not([data-g~="welt"]),
-body:has(#f-themen:checked) .feed li:not([data-g~="themen"]){display:none}
-.feed::after{display:block;padding:1rem;color:var(--muted)}
-body:has(#f-koeln:checked) .feed:not(:has([data-g~="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
-body:has(#f-welt:checked) .feed:not(:has([data-g~="welt"]))::after{content:"Heute keine Welt-Meldungen."}
-body:has(#f-themen:checked) .feed:not(:has([data-g~="themen"]))::after{content:"Heute keine Themen-Meldungen."}
+body:has(#f-themen:checked) .feed li:not([data-g~="themen"]),
+body:has(#f-koeln:checked) .more:not(:has([data-g~="koeln"])),body:has(#f-welt:checked) .more:not(:has([data-g~="welt"])),
+body:has(#f-themen:checked) .more:not(:has([data-g~="themen"])){display:none}
+.feed-main::after{display:block;padding:1rem;color:var(--muted)}
+body:has(#f-koeln:checked) .feed-main:not(:has([data-g~="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
+body:has(#f-welt:checked) .feed-main:not(:has([data-g~="welt"]))::after{content:"Heute keine Welt-Meldungen."}
+body:has(#f-themen:checked) .feed-main:not(:has([data-g~="themen"]))::after{content:"Heute keine Themen-Meldungen."}
+.more{margin-top:2.25rem}
+.more-head{display:flex;align-items:center;gap:.75rem;margin:0;font:600 1.15rem/1.2 var(--serif)}
+.more-head::after{content:"";flex:1;border-top:1px solid var(--line)}
+.more-sub{color:var(--muted);font-size:.85rem;margin:.2rem 0 .4rem}
+.end{color:var(--muted);font-size:.9rem;text-align:center;margin:2.5rem 0 0}
 main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-top:1px solid var(--line)}
@@ -146,12 +154,39 @@ h3{font-size:1.2rem}
 .item img{width:104px;height:78px}}
 `;
 
+const MORE_MAX = 40;
+const stamp = (a) => (a.date ? Date.parse(a.date) : 0);
+
+/**
+ * Oben die nach Wichtigkeit gemischte Liste, darunter „Weitere Artikel“ (neueste zuerst, höchstens 40).
+ * Doppelte Geschichten werden über beide Teile hinweg zusammengefasst; der obere Eintrag gewinnt.
+ */
+function splitEntries(sections) {
+  const main = mixByRank(sections);
+  const more = mixByRank(sections.map((s) => ({ ...s, articles: s.more ?? [] })))
+    .sort((a, b) => stamp(b) - stamp(a))
+    .slice(0, MORE_MAX)
+    .map((a) => ({ ...a, isMore: true }));
+  const all = mergeStories([...main, ...more]);
+  return { main: all.filter((e) => !e.isMore), more: all.filter((e) => e.isMore) };
+}
+
 /** Ganze Seite als HTML-String, ohne JavaScript. */
 export function renderPage({ sections, updatedAt }) {
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
-  const items = mergeStories(mixByRank(sections)).map((a) => renderItem(a, updatedAt)).join('\n');
+  const { main, more } = splitEntries(sections);
+  const items = main.map((a) => renderItem(a, updatedAt)).join('\n');
+  const moreHtml = more.length
+    ? `\n<section class="more">
+<h2 class="more-head">Weitere Artikel</h2>
+<p class="more-sub">Neueste zuerst</p>
+<ol class="feed feed-more">
+${more.map((a) => renderItem(a, updatedAt)).join('\n')}
+</ol>
+</section>`
+    : '';
   const radio = (id, label, checked = false) =>
     `<input type="radio" name="f" id="f-${id}"${checked ? ' checked' : ''}><label for="f-${id}">${label}</label>`;
   return `<!DOCTYPE html>
@@ -183,9 +218,10 @@ ${radio('welt', 'Welt')}
 ${radio('themen', 'Themen')}
 </fieldset></nav>
 <main>
-${notice}<ol class="feed">
+${notice}<ol class="feed feed-main">
 ${items}
-</ol>
+</ol>${moreHtml}
+<p class="end">Das war alles. Morgen früh gibt es neue Artikel.</p>
 </main>
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>

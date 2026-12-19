@@ -66,11 +66,13 @@ async function loadSource(src, fetchText, now) {
   if (src.home) items = await orderFromHome(src, items, fetchText);
   if (src.agency) items = ownFirst(items, src.agency);
   if (src.topFirst) items = ownFirst(items, (a) => !a.top);
-  let articles = items.slice(0, src.limit ?? PER_SOURCE);
-  if (src.paidFromArticle) articles = await withPaidFromArticles(articles, fetchText);
-  if (src.noAuthor) articles = articles.map((a) => ({ ...a, author: null }));
-  if (src.noImage) articles = articles.map((a) => ({ ...a, image: null }));
-  return articles;
+  // Oben die wichtigsten, darunter höchstens noch einmal so viele für „Weitere Artikel“.
+  const limit = src.limit ?? PER_SOURCE;
+  let picked = items.slice(0, 2 * limit);
+  if (src.paidFromArticle) picked = await withPaidFromArticles(picked, fetchText);
+  if (src.noAuthor) picked = picked.map((a) => ({ ...a, author: null }));
+  if (src.noImage) picked = picked.map((a) => ({ ...a, image: null }));
+  return { articles: picked.slice(0, limit), more: picked.slice(limit) };
 }
 
 const meta = ({ key, name, short, group, lang }) => ({ key, name, short, group, lang: lang ?? 'de' });
@@ -80,10 +82,10 @@ export async function buildSections(fetchText, now = new Date()) {
   return Promise.all(
     SOURCES.map(async (src) => {
       try {
-        return { ...meta(src), articles: await loadSource(src, fetchText, now), error: false };
+        return { ...meta(src), ...(await loadSource(src, fetchText, now)), error: false };
       } catch (err) {
         console.warn(`${src.key}: ${err.message}`);
-        return { ...meta(src), articles: [], error: true };
+        return { ...meta(src), articles: [], more: [], error: true };
       }
     }),
   );

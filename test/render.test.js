@@ -152,7 +152,7 @@ test('duplicate story: both source labels, "Auch bei" link outside the main link
   assert.match(html, /<span class="src src-spiegel">Spiegel<\/span><span class="src src-express">Express<\/span>/);
   assert.match(html, /<\/a>\n<a class="also" href="https:\/\/express\.de\/b"><span class="lead">Auch bei <span class="src src-express">Express<\/span>:<\/span> <span class="t">Böhmermann beendet ZDF Magazin Royale<\/span><span class="plus"/);
   assert.ok(html.includes('body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"])'));
-  assert.ok(html.includes('.feed:not(:has([data-g~="koeln"]))'));
+  assert.ok(html.includes('.feed-main:not(:has([data-g~="koeln"]))'));
 });
 
 test('flat list like a social feed: no card frame, full width on the phone, one column on desktop', () => {
@@ -166,7 +166,6 @@ test('flat list like a social feed: no card frame, full width on the phone, one 
 test('fourth filter "Themen" with its own empty notice', () => {
   const html = page();
   assert.ok(html.includes('<input type="radio" name="f" id="f-themen"><label for="f-themen">Themen</label>'));
-  assert.ok(html.includes('grid-template-columns:repeat(4,1fr)'));
   assert.ok(html.includes('body:has(#f-themen:checked) .feed li:not([data-g~="themen"])'));
   assert.ok(html.includes('Heute keine Themen-Meldungen.'));
 });
@@ -180,4 +179,47 @@ test('English titles: only a short label (1–2 words) becomes the kicker', () =
   assert.equal(splitKicker('Just saw Avengers: Doomsday? Here’s how to read it', 'en').kicker, null);
   assert.equal(splitKicker('RUMOR: Fujifilm GFX180 Coming First Half 2027', 'en').kicker, 'RUMOR');
   assert.equal(splitKicker('Weihnachten im TV: Stadelmanns Lieblingsfilm', 'de').kicker, 'Weihnachten im TV');
+});
+
+const withMore = (more, articles = [art({ id: 'm', title: 'Haupt-Geschichte heute' })]) =>
+  page([sec({ articles, more }), sec({ key: 'ksta', name: 'KStA', short: 'KStA', group: 'koeln', articles: [], more: [] })]);
+
+test('further articles: below the main list under "Weitere Artikel", newest first, with an end note', () => {
+  const html = withMore([
+    art({ id: 'a', title: 'Frühmeldung Alpha', date: '2026-12-18T08:00:00Z' }),
+    art({ id: 'b', title: 'Abendmeldung Beta', date: '2026-12-18T20:00:00Z' }),
+  ]);
+  const main = html.indexOf('Haupt-Geschichte'), head = html.indexOf('<h2 class="more-head">Weitere Artikel</h2>');
+  assert.ok(main > 0 && head > main);
+  assert.ok(html.indexOf('Abendmeldung Beta') > head);
+  assert.ok(html.indexOf('Abendmeldung Beta') < html.indexOf('Frühmeldung Alpha'));
+  assert.ok(html.includes('<ol class="feed feed-more">'));
+  assert.ok(html.includes('class="end"'));
+});
+
+test('further articles: no section when there are none', () => {
+  assert.ok(!withMore([]).includes('Weitere Artikel'));
+});
+
+test('further articles: the same story as a main entry becomes its "Auch bei" line instead', () => {
+  const html = page([
+    sec({ articles: [art({ id: 'm', title: 'Gaffel erhöht Kölschpreise deutlich' })], more: [] }),
+    sec({ key: 'express', short: 'Express', group: 'koeln', articles: [], more: [art({ id: 'x', link: 'https://express.de/g', title: 'Kölschpreise: Gaffel erhöht' })] }),
+  ]);
+  assert.ok(!html.includes('Weitere Artikel'));
+  assert.ok(html.includes('<a class="also" href="https://express.de/g">'));
+});
+
+test('further articles: the section hides when the active filter has nothing in it; main empty notice only on the main list', () => {
+  const html = page();
+  assert.ok(html.includes('body:has(#f-koeln:checked) .more:not(:has([data-g~="koeln"]))'));
+  assert.ok(html.includes('body:has(#f-koeln:checked) .feed-main:not(:has([data-g~="koeln"]))::after'));
+});
+
+test('filter bar like a feed app: plain text tabs in one row, a line below, no grey box', () => {
+  const html = page();
+  assert.ok(html.includes('.filter{display:flex;gap:.25rem;'));
+  assert.ok(!html.includes('grid-template-columns:repeat(4,1fr)'));
+  assert.ok(html.includes('nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;'));
+  assert.match(html, /nav\{[^}]*border-bottom:1px solid var\(--line\)/);
 });
