@@ -1,5 +1,5 @@
 import { mixByRank, mixFeed, mergeStories, TOPICS } from './mix.js';
-import { renderSide } from './side.js';
+import { renderSide, weatherChip } from './side.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -104,7 +104,9 @@ header{padding:.9rem .25rem 1.4rem}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}
 .brand{display:flex;align-items:center;gap:.6rem;margin:0;font:600 1.05rem/1 var(--serif);letter-spacing:.01em}
 .mark{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.5rem;background:color-mix(in srgb,var(--ink) 7%,transparent);font:600 1.2rem/1 var(--serif)}
-.tools{display:flex;gap:.4rem}
+.tools{display:flex;align-items:center;gap:.4rem}
+.wxchip{display:flex;align-items:center;gap:.3rem;margin-right:.35rem;font:600 .95rem/1 var(--sans);font-variant-numeric:tabular-nums}
+.wxchip svg{width:1.25rem;height:1.25rem;color:var(--muted)}
 .tool{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}
 .tool:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
 .tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -118,7 +120,7 @@ header{padding:.9rem .25rem 1.4rem}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
 .updated{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;color:var(--muted);font-size:.875rem;margin:1rem 0 0}
 .dots{display:flex;gap:.3rem}
-.dot{width:.55rem;height:.55rem;border-radius:2px;background:var(--c)}
+.dot{width:.42rem;height:.42rem;border-radius:50%;background:var(--c);opacity:.5}
 nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);
 border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .filter{display:flex;gap:.25rem;margin:0 -.4rem;padding:0;border:0;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -129,6 +131,8 @@ font:600 .95rem/1 var(--sans);color:var(--muted);cursor:pointer}
 .filter input:checked+label{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
 ${FILTER_CSS}
+.nav-h,.by-src{display:none}
+.sw{flex:none;width:.5rem;height:.5rem;margin-right:.6rem;border-radius:50%;background:var(--c)}
 .more{margin-top:2.25rem}
 .more-head{display:flex;align-items:center;gap:.75rem;margin:0;font:600 1.15rem/1.2 var(--serif)}
 .more-head::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -208,9 +212,15 @@ h3{font-size:1.25rem;line-height:1.32}
 @media (min-width:1180px){
 .wrap{max-width:none;padding:0 2rem 4rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,52rem) minmax(16rem,1fr);column-gap:2.5rem}
 header{grid-column:2}
-nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;position:sticky;top:1.5rem;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .filter{flex-direction:column;gap:.15rem;margin:0;overflow:visible}
 .filter label{min-height:40px}
+.nav-h{display:block;margin:0 0 .5rem .85rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
+.filter+.nav-h{margin-top:1.6rem}
+.by-src{display:flex}
+.by-src label{min-height:28px;font-weight:500;font-size:.9rem}
+.dots{display:none}
+.wxchip{display:none}
 main{grid-column:2;grid-row:2;margin-top:0}
 .side{display:block;grid-column:3;justify-self:end;width:16rem;grid-row:2;align-self:start;position:sticky;top:1.5rem}
 footer{grid-column:2}}
@@ -269,6 +279,8 @@ export function renderPage({ sections, updatedAt, side }) {
   const count = main.length + more.length;
   const live = sections.filter((s) => !s.error && (s.articles.length || s.more?.length));
   const dots = live.map((s) => `<span class="dot src-${esc(s.key)}" title="${esc(s.name)}"></span>`).join('');
+  const bySrc = [...live].sort((a, b) => (a.short ?? a.name).localeCompare(b.short ?? b.name, 'de'));
+  const srcCss = bySrc.map(({ key: k }) => `body:has(#f-s-${k}:checked) .feed li:not(:has(.src-${k})),body:has(#f-s-${k}:checked) .more:not(:has(.src-${k})){display:none}`).join('\n');
   const items = main.map((a) => renderItem(a, updatedAt)).join('\n');
   const moreHtml = more.length
     ? `\n<section class="more">
@@ -297,20 +309,28 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <title>News Hub – ${esc(weekday)}, ${esc(day)}</title>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>${CSS}</style>
+<style>${CSS}
+${srcCss}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${TOOLS}</div></div>
+<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${weatherChip(side?.weather)}${TOOLS}</div></div>
 <h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
 </header>
-<nav><fieldset class="filter"><legend class="sr">Quellen filtern</legend>
+<nav>
+<h2 class="nav-h" aria-hidden="true">Rubriken</h2>
+<fieldset class="filter"><legend class="sr">Rubriken</legend>
 ${radio('alle', 'Alle', true)}
 ${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
-</fieldset></nav>
+</fieldset>
+<h2 class="nav-h" aria-hidden="true">Quellen</h2>
+<fieldset class="filter by-src"><legend class="sr">Quellen</legend>
+${bySrc.map((s) => radio(`s-${esc(s.key)}`, `<span class="sw src-${esc(s.key)}"></span>${esc(s.short ?? s.name)}`)).join('\n')}
+</fieldset>
+</nav>
 <main>
 ${notice}<ol class="feed feed-main">
 ${items}

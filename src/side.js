@@ -3,7 +3,7 @@
  * Die Daten holt der stündliche Lauf mit; fällt ein Dienst aus, fehlt nur sein Kasten.
  */
 const LAT = 50.94, LON = 6.96;
-export const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FBerlin&forecast_days=3`;
+export const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FBerlin&forecast_days=3`;
 export const AIR_URL = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=european_aqi,pm2_5,nitrogen_dioxide&timezone=Europe%2FBerlin`;
 const PEGEL = 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/K%C3%96LN/W';
 export const RHINE_URL = `${PEGEL}.json?includeCurrentMeasurement=true`;
@@ -18,6 +18,18 @@ const WMO = {
   80: 'Regenschauer', 81: 'Regenschauer', 82: 'Heftige Schauer', 85: 'Schneeschauer', 86: 'Schneeschauer',
   95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Gewitter mit Hagel',
 };
+/** Symbol zum Wettercode; klar und leicht bewölkt nachts mit Mond. */
+function iconKind(code, isDay) {
+  const night = isDay === 0;
+  if (code <= 1) return night ? 'moon' : 'sun';
+  if (code === 2) return night ? 'moon-cloud' : 'sun-cloud';
+  if (code === 3) return 'cloud';
+  if (code === 45 || code === 48) return 'fog';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if (code >= 95) return 'storm';
+  return 'rain';
+}
+
 const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const r = (n) => Math.round(n) || 0; // ohne „-0“
 const hm = (iso) => iso.slice(11, 16);
@@ -25,7 +37,7 @@ const hm = (iso) => iso.slice(11, 16);
 export function parseWeather(j) {
   const d = j.daily;
   return {
-    now: { temp: r(j.current.temperature_2m), text: WMO[j.current.weather_code] ?? '' },
+    now: { temp: r(j.current.temperature_2m), text: WMO[j.current.weather_code] ?? '', icon: iconKind(j.current.weather_code, j.current.is_day) },
     days: d.time.map((t, i) => ({
       label: i === 0 ? 'Heute' : DAYS[new Date(`${t}T12:00:00Z`).getUTCDay()],
       text: WMO[d.weather_code[i]] ?? '',
@@ -53,6 +65,27 @@ export function parseRhine(station, series) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const de = (n, digits) => n.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+/** Linien-Symbole im Stil der Knöpfe (nach Lucide, ISC-Lizenz). */
+const CLOUD = '<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/>';
+const ICONS = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  'sun-cloud': '<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+  'moon-cloud': '<path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z"/><path d="M10.1 9A6 6 0 0 1 16 4a4 4 0 0 0 6 6 6 6 0 0 1-3 5.2"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  fog: `${CLOUD}<path d="M16 17H7M17 21H9"/>`,
+  rain: `${CLOUD}<path d="M16 14v6M8 14v6M12 16v6"/>`,
+  snow: `${CLOUD}<path d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>`,
+  storm: '<path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 .5 9"/><path d="m13 12-3 5h4l-3 5"/>',
+};
+
+/** Kleines Wetter für den Seitenkopf am Handy (dort fehlt die Seitenspalte). */
+export function weatherChip(w) {
+  if (!w) return '';
+  const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[w.now.icon] ?? ICONS.cloud}</svg>`;
+  return `<span class="wxchip" role="img" aria-label="Köln: ${esc(w.now.text)}, ${w.now.temp}°">${svg}${w.now.temp}°</span>`;
+}
 
 function weatherBox(w) {
   const [today] = w.days;

@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseWeather, parseAir, parseRhine, renderSide, loadSide } from '../src/side.js';
+import { parseWeather, parseAir, parseRhine, renderSide, loadSide, weatherChip, WEATHER_URL } from '../src/side.js';
 
 const fx = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8'));
 
 test('parseWeather: now, today and the next two days in plain words', () => {
   const w = parseWeather(fx('wetter.json'));
-  assert.deepEqual(w.now, { temp: 8, text: 'Nieselregen' });
+  assert.deepEqual(w.now, { temp: 8, text: 'Nieselregen', icon: 'rain' });
   assert.deepEqual(w.days[0], { label: 'Heute', text: 'Starker Nieselregen', min: 8, max: 9, rain: 100 });
   assert.deepEqual(w.days[1], { label: 'So', text: 'Bedeckt', min: 7, max: 10, rain: 22 });
   assert.equal(w.days[2].label, 'Mo');
@@ -66,4 +66,25 @@ test('loadSide: a failing service only drops its own box', async () => {
   assert.equal(side.weather, null);
   assert.equal(side.rhine, null);
   assert.equal(side.air.index, 21);
+});
+
+test('parseWeather: icon kind from the WMO code, moon at night', () => {
+  const at = (weather_code, is_day) => { const j = fx('wetter.json'); j.current = { ...j.current, weather_code, is_day }; return parseWeather(j).now.icon; };
+  assert.equal(at(0, 1), 'sun');
+  assert.equal(at(1, 0), 'moon');
+  assert.equal(at(2, 1), 'sun-cloud');
+  assert.equal(at(2, 0), 'moon-cloud');
+  assert.equal(at(3, 1), 'cloud');
+  assert.equal(at(45, 1), 'fog');
+  assert.equal(at(81, 1), 'rain');
+  assert.equal(at(73, 0), 'snow');
+  assert.equal(at(95, 1), 'storm');
+  assert.ok(WEATHER_URL.includes('current=temperature_2m,weather_code,is_day'));
+});
+
+test('weatherChip: small icon and temperature for the phone header, nothing without data', () => {
+  const html = weatherChip(parseWeather(fx('wetter.json')));
+  assert.match(html, /^<span class="wxchip" role="img" aria-label="Köln: Nieselregen, 8°"><svg [^>]*aria-hidden="true">.*<\/svg>8°<\/span>$/);
+  assert.equal(weatherChip(null), '');
+  assert.equal(weatherChip(undefined), '');
 });

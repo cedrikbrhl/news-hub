@@ -27,3 +27,5 @@ Sind alle Quellen nicht erreichbar, bleibt die Seite vom Vortag stehen.
 Design und Plan: `docs/design.md`, `docs/plan.md`.
 
 Tab-Symbol (Favicon): `static/favicon-32.png` und `favicon-48.png`, verkleinert aus dem Home-Bildschirm-Symbol. Home-Bildschirm-Symbol: `static/apple-touch-icon.png` (seit der Umbenennung „N“ statt „Z“, sonst gleich) (helles „Z“ mit sechs Quellenpunkten; ein dunkler Gegenentwurf vom 19.12.2026 wurde verworfen, Cedrik: „Das alte, danke!“).
+
+**Seit 19.12.2026:** Am Handy und Tablet zeigt der Kopf ein kleines Wetter-Symbol mit Temperatur (Köln). Am breiten Bildschirm hat die linke Leiste die Überschriften „Rubriken“ und „Quellen“; jede Quelle lässt sich dort einzeln filtern (reines CSS mit `:has()`, wie die Reiter). Die Farbpunkte im Kopf sind kleiner und blasser und fehlen am breiten Bildschirm.

@@ -106,7 +106,8 @@ test('header summary: one coloured dot per source (like the icon), article and s
   const html = page([sec(), sec({ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', articles: [art({ id: '2', link: 'https://x.de/b' }), art({ id: '3', link: 'https://x.de/c' })] }),
     sec({ key: 'nyt', name: 'New York Times', short: 'NYT', error: true, articles: [] })]);
   assert.match(html, /<p class="updated"><span class="dots" aria-hidden="true"><span class="dot src-zeit" title="Die Zeit"><\/span><span class="dot src-ksta" title="Kölner Stadt-Anzeiger"><\/span><\/span>3 Artikel aus 2 Quellen, Stand 06:02 Uhr<\/p>/);
-  assert.ok(html.includes('.dot{width:.55rem;height:.55rem;border-radius:2px;background:var(--c)}'));
+  // ruhiger als früher: kleine runde, blasse Punkte (Cedrik: „etwas aufdringlich“)
+  assert.ok(html.includes('.dot{width:.42rem;height:.42rem;border-radius:50%;background:var(--c);opacity:.5}'));
   assert.match(page(), /1 Artikel aus 1 Quelle,/);
 });
 
@@ -169,7 +170,7 @@ test('review: an empty filter view says so', () => {
 
 test('review: filter has a clear name, big tap targets, page has a main heading', () => {
   const html = page();
-  assert.ok(html.includes('<legend class="sr">Quellen filtern</legend>'));
+  assert.ok(html.includes('<legend class="sr">Rubriken</legend>'));
   assert.ok(html.includes('min-height:44px'));
   assert.match(html, /<h1 class="weekday">Samstag<\/h1>/);
 });
@@ -410,4 +411,37 @@ test('desktop header: date on the left, source dots and count on the right, bott
   assert.ok(desk.includes('header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}'));
   assert.ok(desk.includes('.bar{grid-column:1/-1}'));
   assert.ok(desk.includes('.updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}'));
+});
+
+const two = () => page([sec({ key: 'zeit', short: 'Zeit' }), sec({ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', articles: [art({ id: '2', link: 'https://x.de/b' })] }),
+  sec({ key: 'nyt', name: 'New York Times', short: 'NYT', error: true, articles: [] })]);
+const wideCss = (html) => html.slice(html.indexOf('@media (min-width:1180px)'));
+
+test('left column: headings "Rubriken" and "Quellen", one filter per live source, A to Z with its colour', () => {
+  const html = two();
+  assert.match(html, /<nav>\n<h2 class="nav-h" aria-hidden="true">Rubriken<\/h2>\n<fieldset class="filter"><legend class="sr">Rubriken<\/legend>/);
+  assert.match(html, /<h2 class="nav-h" aria-hidden="true">Quellen<\/h2>\n<fieldset class="filter by-src"><legend class="sr">Quellen<\/legend>/);
+  const k = html.indexOf('id="f-s-ksta"'), z = html.indexOf('id="f-s-zeit"');
+  assert.ok(k > 0 && z > k, 'KStA vor Zeit');
+  assert.ok(html.includes('<input type="radio" name="f" id="f-s-zeit"><label for="f-s-zeit"><span class="sw src-zeit"></span>Zeit</label>'));
+  assert.ok(!html.includes('f-s-nyt'), 'ausgefallene Quelle ohne Filter');
+  assert.ok(html.includes('body:has(#f-s-zeit:checked) .feed li:not(:has(.src-zeit)),body:has(#f-s-zeit:checked) .more:not(:has(.src-zeit)){display:none}'));
+});
+
+test('source filter and headings only in the wide layout; header dots give way to it there', () => {
+  const html = two();
+  assert.ok(html.includes('.nav-h,.by-src{display:none}'));
+  const wide = wideCss(html);
+  assert.ok(wide.includes('.nav-h{display:block;'));
+  assert.ok(wide.includes('.by-src{display:flex}'));
+  assert.ok(wide.includes('.dots{display:none}'));
+  assert.ok(wide.includes('nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;'));
+});
+
+test('weather chip in the header bar next to the buttons, hidden where the side column shows the weather', () => {
+  const w = { now: { temp: 7, text: 'Leichter Regen', icon: 'rain' }, days: [{ label: 'Heute', text: 'Regen', min: 5, max: 8, rain: 90 }], sun: { rise: '08:31', set: '16:27' } };
+  const html = renderPage({ sections: [sec()], updatedAt: NOW, side: { weather: w, air: null, rhine: null } });
+  assert.match(html, /<div class="tools"><span class="wxchip" role="img" aria-label="Köln: Leichter Regen, 7°">.*?7°<\/span><a class="tool reload"/);
+  assert.ok(wideCss(html).includes('.wxchip{display:none}'));
+  assert.ok(!page().includes('class="wxchip"'));
 });
