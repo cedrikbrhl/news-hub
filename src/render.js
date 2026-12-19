@@ -198,13 +198,13 @@ h3{font-size:1.25rem;line-height:1.32}
 .aqi-1,.aqi-2{--q:var(--polizei)}.aqi-3{--q:var(--utopia)}.aqi-4,.aqi-5,.aqi-6{--q:var(--stadt)}
 .credit{margin:1rem 0 0;color:var(--muted);font-size:.72rem;line-height:1.4}
 @media (min-width:1180px){
-.wrap{max-width:84rem;display:grid;grid-template-columns:10rem minmax(0,52rem) 16rem;column-gap:2.5rem;justify-content:center}
-header{grid-column:2/-1}
-nav{grid-column:1;grid-row:2;align-self:start;position:sticky;top:1.5rem;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.wrap{max-width:none;padding:0 2rem 4rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,52rem) minmax(16rem,1fr);column-gap:2.5rem}
+header{grid-column:2}
+nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;position:sticky;top:1.5rem;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .filter{flex-direction:column;gap:.15rem;margin:0;overflow:visible}
 .filter label{min-height:40px}
 main{grid-column:2;grid-row:2;margin-top:0}
-.side{display:block;grid-column:3;grid-row:2;align-self:start;position:sticky;top:1.5rem}
+.side{display:block;grid-column:3;justify-self:end;width:16rem;grid-row:2;align-self:start;position:sticky;top:1.5rem}
 footer{grid-column:2}}
 `;
 

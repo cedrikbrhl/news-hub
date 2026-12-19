@@ -233,9 +233,12 @@ test('side column: hidden unless the screen is wide, then filters left and Köln
   assert.ok(html.includes('.side{display:none}'));
   const wide = html.slice(html.indexOf('@media (min-width:1180px)'));
   assert.ok(html.includes('@media (min-width:1180px)'));
-  assert.ok(wide.includes('.wrap{max-width:84rem;display:grid;grid-template-columns:10rem minmax(0,52rem) 16rem;column-gap:2.5rem;justify-content:center}'));
+  // Seitenleisten am äußeren Rand, die Liste bleibt in der Mitte (Cedrik, 19.12.2026)
+  assert.ok(wide.includes('.wrap{max-width:none;padding:0 2rem 4rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,52rem) minmax(16rem,1fr);column-gap:2.5rem}'));
+  assert.ok(wide.includes('header{grid-column:2}'));
+  assert.ok(wide.includes('nav{grid-column:1;justify-self:start;width:10rem'));
+  assert.ok(wide.includes('.side{display:block;grid-column:3;justify-self:end;width:16rem'));
   assert.ok(wide.includes('.filter{flex-direction:column'));
-  assert.ok(wide.includes('.side{display:block;grid-column:3'));
 });
 
 test('side column only when there is something to show', () => {
