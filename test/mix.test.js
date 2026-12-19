@@ -102,9 +102,10 @@ test('mixFeed: the other Technik/Umwelt articles come last and only show under t
   assert.equal(out.length, 27);
 });
 
-test('mixFeed: few news items, the visible topic articles still come before the tab-only ones', () => {
-  const out = mixFeed([sec('a', 'welt', 2), sec('t', 'technik', 3)]);
-  assert.deepEqual(out.map((x) => [x.id, !!x.tabOnly]), [['a1', false], ['a2', false], ['t1', false], ['t2', false], ['t3', true]]);
+test('mixFeed: topic articles only in the gaps between news; without news slots they move to their tab', () => {
+  const out = mixFeed([sec('a', 'welt', 6), sec('t', 'technik', 3)]);
+  assert.deepEqual(out.map((x) => [x.id, !!x.tabOnly]),
+    [['a1', false], ['a2', false], ['a3', false], ['a4', false], ['a5', false], ['t1', false], ['a6', false], ['t2', true], ['t3', true]]);
 });
 
 test('mergeStories: an entry is only tab-only if every merged article is', () => {

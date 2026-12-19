@@ -211,7 +211,8 @@ test('Technik/Umwelt: only the top 2 per source under "Alle", the rest under the
   const topic = sec({ key: 'decoder', short: 'Decoder', group: 'technik',
     articles: [1, 2, 3].map((i) => art({ id: `d${i}`, title: `Decoder Nummer${i} Meldung${i}`, link: `https://d.de/${i}` })),
     more: [art({ id: 'd4', title: 'Decoder Weiteres Viertes', link: 'https://d.de/4' })] });
-  const html = page([sec(), topic]);
+  const news = sec({ articles: Array.from({ length: 10 }, (_, i) => art({ id: `n${i}`, title: `Nachricht${i} Thema${i}`, link: `https://n.de/${i}` })) });
+  const html = page([news, topic]);
   assert.match(html, /<li data-g="technik"><a class="item" href="https:\/\/d\.de\/1">/);
   assert.match(html, /<li data-g="technik"><a class="item" href="https:\/\/d\.de\/2">/);
   assert.match(html, /<li data-g="technik" data-tab><a class="item" href="https:\/\/d\.de\/3">/);

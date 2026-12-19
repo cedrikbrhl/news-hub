@@ -39,6 +39,11 @@ export const SOURCES = [
     skip: /9to5Mac Daily|\bdeals?\b/i },
   { key: 'utopia', name: 'Utopia', short: 'Utopia', group: 'umwelt', feed: 'https://utopia.de/feed/', limit: 5 },
   { key: 'fuji', name: 'Fuji Rumors', short: 'Fuji Rumors', group: 'technik', lang: 'en', feed: 'https://www.fujirumors.com/feed/', limit: 5 },
+  { key: 'klima', name: 'Klimareporter°', short: 'Klimareporter', group: 'umwelt', feed: 'https://www.klimareporter.de/?format=feed&type=rss', limit: 5 },
+  // vegane Wirtschaft und Ernährung; der Feed liefert statt Autorennamen interne Kürzel
+  { key: 'veg', name: 'vegconomist', short: 'vegconomist', group: 'umwelt', feed: 'https://vegconomist.de/feed/', limit: 5, noAuthor: true },
+  // vegane Rezepte; der Blog schreibt etwa einmal pro Woche
+  { key: 'eatthis', name: 'Eat this! (vegane Rezepte)', short: 'Eat this!', group: 'umwelt', feed: 'https://www.eat-this.org/feed/', limit: 3, maxAge: 14 * DAY },
 ];
 
 async function orderFromHome(src, items, fetchText) {

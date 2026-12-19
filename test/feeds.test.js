@@ -199,3 +199,11 @@ test('teaser falls back to content:encoded when a feed has no description (Utopi
 <content:encoded><![CDATA[<p>Was du beachten solltest und wie gesund Salat ist.</p>]]></content:encoded></item></channel></rss>`;
   assert.equal(parseFeed(xml)[0].teaser, 'Was du beachten solltest und wie gesund Salat ist.');
 });
+
+test('WordPress image captions are not part of the teaser', () => {
+  const xml = `<rss><channel><item><title>T</title><link>https://v.de/a</link>
+<description><![CDATA[<div class="wp-caption thumb-caption"><img src="https://v.de/x.jpg" alt="" /><p class="wp-caption-text">© Max Muster</p></div>Der Text beginnt hier.]]></description></item></channel></rss>`;
+  const [a] = parseFeed(xml);
+  assert.equal(a.teaser, 'Der Text beginnt hier.');
+  assert.equal(a.image, 'https://v.de/x.jpg');
+});

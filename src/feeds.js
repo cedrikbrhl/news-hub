@@ -110,7 +110,9 @@ function endAtSentence(t) {
   if (last && last.index > 40) return body.slice(0, last.index + last[0].length);
   return `${body} …`;
 }
-const teaserOf = (raw) => endAtSentence(stripMore(noDateOnly(stripJoin(stripOts(cleanText(raw))))));
+/** WordPress-Bildunterschriften („© …“, „Foto: …“) gehören nicht in den Anreißer (vegconomist). */
+const stripCaption = (raw) => (typeof raw === 'string' ? raw.replace(/<div class="wp-caption[^"]*">[\s\S]*?<\/div>/g, '') : raw);
+const teaserOf = (raw) => endAtSentence(stripMore(noDateOnly(stripJoin(stripOts(cleanText(stripCaption(raw)))))));
 
 /** Zeigt der Link auf einen echten Artikel und nicht nur auf eine Startseite? */
 function isArticleLink(link) {

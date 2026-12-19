@@ -19,7 +19,7 @@ export const TOPICS = ['technik', 'umwelt'];
 
 /**
  * Nachrichten nach Wichtigkeit gemischt; von jeder Themen-Quelle stehen die besten `perSource` Artikel
- * verteilt dazwischen (nach jeder `every`-ten Nachricht einer). Die übrigen Themen-Artikel kommen ans Ende
+ * verteilt dazwischen (nach jeder `every`-ten Nachricht einer, solange Nachrichten da sind). Die übrigen Themen-Artikel kommen ans Ende
  * und sind als `tabOnly` markiert: Sie erscheinen nur unter ihrem Reiter.
  */
 export function mixFeed(sections, { every = 5, perSource = 2 } = {}) {
@@ -33,7 +33,8 @@ export function mixFeed(sections, { every = 5, perSource = 2 } = {}) {
     out.push(a);
     if ((i + 1) % every === 0 && shown.length) out.push(shown.shift());
   });
-  return [...out, ...shown, ...rest];
+  // Reichen die Nachrichten nicht für alle Lücken, wandern die übrigen unter ihren Reiter.
+  return [...out, ...[...shown, ...rest].map((a) => ({ ...a, tabOnly: true }))];
 }
 
 /** Wörter, die in vielen Kölner Meldungen vorkommen und deshalb nichts über die Geschichte sagen. */
