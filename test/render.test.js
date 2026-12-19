@@ -445,3 +445,23 @@ test('weather chip in the header bar next to the buttons, hidden where the side 
   assert.ok(wideCss(html).includes('.wxchip{display:none}'));
   assert.ok(!page().includes('class="wxchip"'));
 });
+
+test('source list: newspapers first, the rest behind "Mehr anzeigen", open while one of them is chosen', () => {
+  const html = page([sec({ key: 'zeit', short: 'Zeit', paper: true }), sec({ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', paper: true, articles: [art({ id: '2', link: 'https://x.de/b' })] }),
+    sec({ key: 'mac', name: '9to5Mac', short: '9to5Mac', group: 'technik', paper: false, articles: [art({ id: '3', link: 'https://x.de/c' })] }),
+    sec({ key: 'wdr', name: 'WDR Rheinland', short: 'WDR', group: 'koeln', paper: false, articles: [art({ id: '4', link: 'https://x.de/d' })] })]);
+  const list = html.slice(html.indexOf('<fieldset class="filter by-src">'), html.indexOf('</nav>'));
+  assert.ok(list.indexOf('f-s-ksta') < list.indexOf('f-s-zeit'), 'Zeitungen A–Z');
+  assert.ok(list.indexOf('f-s-zeit') < list.indexOf('<div class="extra">'), 'Zeitungen vor dem Rest');
+  assert.ok(list.indexOf('<div class="extra">') < list.indexOf('f-s-mac') && list.indexOf('f-s-mac') < list.indexOf('f-s-wdr'), 'Rest A–Z hinter dem Knopf');
+  assert.ok(list.includes('<input type="checkbox" id="more-src" class="toggle">\n<div class="extra">'));
+  assert.ok(list.includes('</div>\n<label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>'));
+  assert.ok(html.includes('.extra{display:none;flex-direction:column;gap:.15rem}'));
+  assert.ok(html.includes('#more-src:checked~.extra,.extra:has(input:checked){display:flex}'));
+  assert.ok(html.includes('#more-src:checked~.more-src .m,.more-src .l{display:none}'));
+  assert.ok(html.includes('.by-src .extra:has(input:checked)+.more-src{display:none}'), 'kein Zuklappen, solange dort eine Quelle gewählt ist');
+});
+
+test('source list without hidden sources has no "Mehr anzeigen"', () => {
+  assert.ok(!page([sec({ paper: true })]).includes('id="more-src"'));
+});

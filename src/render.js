@@ -218,6 +218,15 @@ nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;pos
 .nav-h{display:block;margin:0 0 .5rem .85rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .filter+.nav-h{margin-top:1.6rem}
 .by-src{display:flex}
+.extra{display:none;flex-direction:column;gap:.15rem}
+#more-src:checked~.extra,.extra:has(input:checked){display:flex}
+.toggle{position:absolute;opacity:0;pointer-events:none}
+.by-src .more-src{display:flex;align-items:center;min-height:32px;padding:0 .85rem;border-radius:999px;font:500 .85rem/1 var(--sans);color:var(--accent);cursor:pointer}
+.more-src:hover{text-decoration:underline}
+.toggle:focus-visible+.extra+.more-src{outline:3px solid var(--accent);outline-offset:1px}
+#more-src:checked~.more-src .m,.more-src .l{display:none}
+#more-src:checked~.more-src .l{display:inline}
+.by-src .extra:has(input:checked)+.more-src{display:none}
 .by-src label{min-height:28px;font-weight:500;font-size:.9rem}
 .dots{display:none}
 .wxchip{display:none}
@@ -293,6 +302,9 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
     : '';
   const radio = (id, label, checked = false) =>
     `<input type="radio" name="f" id="f-${id}"${checked ? ' checked' : ''}><label for="f-${id}">${label}</label>`;
+  // Zeitungen zuerst, Portale, Stadt, Polizei und Themenquellen hinter „Mehr anzeigen“
+  const srcRadios = (list) => list.map((s) => radio(`s-${esc(s.key)}`, `<span class="sw src-${esc(s.key)}"></span>${esc(s.short ?? s.name)}`)).join('\n');
+  const extra = bySrc.filter((s) => !s.paper);
   return `<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -328,8 +340,13 @@ ${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
 </fieldset>
 <h2 class="nav-h" aria-hidden="true">Quellen</h2>
 <fieldset class="filter by-src"><legend class="sr">Quellen</legend>
-${bySrc.map((s) => radio(`s-${esc(s.key)}`, `<span class="sw src-${esc(s.key)}"></span>${esc(s.short ?? s.name)}`)).join('\n')}
-</fieldset>
+${srcRadios(bySrc.filter((s) => s.paper))}
+${extra.length ? `<input type="checkbox" id="more-src" class="toggle">
+<div class="extra">
+${srcRadios(extra)}
+</div>
+<label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
+` : ''}</fieldset>
 </nav>
 <main>
 ${notice}<ol class="feed feed-main">

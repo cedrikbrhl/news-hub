@@ -12,27 +12,27 @@ const MAX_AGE = 3 * DAY;
 
 /** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Technik und Umwelt im Wechsel. */
 export const SOURCES = [
-  { key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
+  { key: 'zeit', paper: true, name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
     agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link),
     // Die Zeit sperrt Abrufe der Artikelseiten; Texte aus der gedruckten Ausgabe (zeit.de/2026/55/…) sind Z+.
     paid: (a) => (/^https:\/\/www\.zeit\.de\/\d{4}\/\d{2}\//.test(a.link) ? true : a.paid) },
-  { key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', feed: 'https://feed.ksta.de/feed/rss/index.rss',
+  { key: 'ksta', paper: true, name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', feed: 'https://feed.ksta.de/feed/rss/index.rss',
     home: 'https://www.ksta.de/' },
-  { key: 'spiegel', name: 'Der Spiegel', short: 'Spiegel', group: 'welt', feed: 'https://www.spiegel.de/index.rss',
+  { key: 'spiegel', paper: true, name: 'Der Spiegel', short: 'Spiegel', group: 'welt', feed: 'https://www.spiegel.de/index.rss',
     paidFromArticle: true },
-  { key: 'express', name: 'Express', short: 'Express', group: 'koeln', feed: 'https://feed.express.de/feed/rss/index.rss',
+  { key: 'express', paper: true, name: 'Express', short: 'Express', group: 'koeln', feed: 'https://feed.express.de/feed/rss/index.rss',
     home: 'https://www.express.de/' },
-  { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
+  { key: 'nyt', paper: true, name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
   // Die Welt seit 19.12.2026 als Ersatz für die FAZ (Cedrik: „Nimm noch eine weitere Zeitung statt der FAZ dazu“)
-  { key: 'diewelt', name: 'Die Welt', short: 'Welt', group: 'welt', feed: 'https://www.welt.de/feeds/topnews.rss',
+  { key: 'diewelt', paper: true, name: 'Die Welt', short: 'Welt', group: 'welt', feed: 'https://www.welt.de/feeds/topnews.rss',
     paidFromArticle: true },
   // FAZ (https://www.faz.net/rss/aktuell/) wäre gewünscht, antwortet GitHubs Servern aber mit HTTP 302 ohne Ziel
   // (geprüft 19.12.2026, zwei Läufe); vom Mac aus klappt es. Deshalb vorerst nicht dabei.
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
     feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY, needsDate: true },
   // SZ seit 19.12.2026: anderer Blickwinkel auf dieselben Geschichten (Cedriks Wunsch statt Ground News)
-  { key: 'sz', name: 'Süddeutsche Zeitung', short: 'SZ', group: 'welt', feed: 'https://rss.sueddeutsche.de/rss/Topthemen',
+  { key: 'sz', paper: true, name: 'Süddeutsche Zeitung', short: 'SZ', group: 'welt', feed: 'https://rss.sueddeutsche.de/rss/Topthemen',
     paidFromArticle: true },
   { key: 'wdr', name: 'WDR Rheinland', short: 'WDR', group: 'koeln',
     feed: 'https://www1.wdr.de/nachrichten/rheinland/uebersicht-rheinland-100.feed', topFirst: true, noAuthor: true },
@@ -95,7 +95,7 @@ async function loadSource(src, fetchText, now) {
   return { articles: picked.slice(0, limit), more: picked.slice(limit) };
 }
 
-const meta = ({ key, name, short, group, lang }) => ({ key, name, short, group, lang: lang ?? 'de' });
+const meta = ({ key, name, short, group, lang, paper }) => ({ key, name, short, group, lang: lang ?? 'de', paper: !!paper });
 
 /** Lädt alle Quellen; eine kaputte Quelle wird zum Hinweis statt zum Abbruch. */
 export async function buildSections(fetchText, now = new Date()) {

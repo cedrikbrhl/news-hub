@@ -235,3 +235,9 @@ test('Welt: WELTplus comes from the article page', async () => {
   assert.equal(w[1].paid, null);
   assert.equal(w[0].author, 'Frank Stocker');
 });
+
+test('the seven newspapers are marked as papers (shown first in the source list)', async () => {
+  const sections = await build();
+  assert.deepEqual(sections.filter((s) => s.paper).map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'diewelt', 'sz']);
+  assert.ok(sections.filter((s) => !s.paper).every((s) => s.paper === false));
+});
