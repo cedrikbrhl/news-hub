@@ -55,34 +55,34 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const de = (n, digits) => n.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 function weatherBox(w) {
-  const [today, ...next] = w.days;
-  return `<section class="box"><h2>Wetter in Köln</h2>
-<p class="now"><span class="temp">${w.now.temp}°</span><span>${esc(w.now.text)}</span></p>
-<p class="today">Heute ${today.min}° bis ${today.max}°, Regen ${today.rain} %</p>
-<ul class="days">${next.map((d) => `<li><span class="dname">${esc(d.label)}</span><span class="dtext">${esc(d.text)}</span><span class="dtemp">${d.min}° / ${d.max}°</span></li>`).join('')}</ul>
-<p class="small">Sonne ${esc(w.sun.rise)} bis ${esc(w.sun.set)} Uhr</p></section>`;
+  const [today] = w.days;
+  const row = (d) => `<tr><th>${esc(d.label)}</th><td>${esc(d.text)}</td><td class="t"><span class="lo">${d.min}°</span> ${d.max}°</td></tr>`;
+  return `<section class="wx">
+<p class="now"><span class="temp">${w.now.temp}°</span><span><span class="cond">${esc(w.now.text)}</span><span class="sub">Regen heute ${today.rain} %</span></span></p>
+<table class="days">${w.days.map(row).join('')}</table>
+<p class="sub">Sonne ${esc(w.sun.rise)} bis ${esc(w.sun.set)}</p>
+</section>`;
 }
-
-function airBox(a) {
+function airRow(a) {
   const step = AQI.findIndex(([, label]) => label === a.label) + 1;
-  return `<section class="box"><h2>Luftqualität</h2>
-<p class="now"><span class="aqi aqi-${step}">${esc(a.label)}</span><span>Index ${a.index}</span></p>
-<p class="small">Feinstaub ${de(a.pm25, 1)} µg/m³, Stickstoffdioxid ${de(a.no2, 0)} µg/m³</p></section>`;
+  const detail = `Index ${a.index}, Feinstaub ${de(a.pm25, 1)} µg/m³, Stickstoffdioxid ${de(a.no2, 0)} µg/m³`;
+  return `<div title="${esc(detail)}"><dt>Luftqualität</dt><dd><span class="aqi aqi-${step}">${esc(a.label)}</span></dd></div>`;
 }
-
-function rhineBox(p) {
+function rhineRow(p) {
   const change = p.diff == null ? '' : p.diff === 0 ? 'wie gestern' : `${Math.abs(p.diff)} cm ${p.diff > 0 ? 'mehr' : 'weniger'} als gestern`;
-  const line = [p.state ? `Wasserstand ${p.state}` : '', change].filter(Boolean).join(', ');
-  return `<section class="box"><h2>Rhein in Köln</h2>
-<p class="now"><span class="temp">${de(p.cm / 100, 2)} m</span></p>
-${line ? `<p class="small">${esc(line)}</p>` : ''}</section>`;
+  // „normal“ ist keine Nachricht; nur ungewöhnliche Stände werden genannt.
+  const line = [p.state && p.state !== 'normal' ? `Wasserstand ${p.state}` : '', change].filter(Boolean).join(', ');
+  return `<div><dt>Rhein</dt><dd><b>${de(p.cm / 100, 2)} m</b>${line ? `<small>${esc(line)}</small>` : ''}</dd></div>`;
 }
 
 export function renderSide(side) {
   if (!side || (!side.weather && !side.air && !side.rhine)) return '';
   const credit = [side.weather || side.air ? 'Wetter und Luft: Open-Meteo' : '', side.rhine ? 'Pegel: PEGELONLINE (WSV)' : ''].filter(Boolean).join('. ');
+  const facts = [side.air && airRow(side.air), side.rhine && rhineRow(side.rhine)].filter(Boolean);
   return `<aside class="side" aria-label="Köln heute">
-${[side.weather && weatherBox(side.weather), side.air && airBox(side.air), side.rhine && rhineBox(side.rhine)].filter(Boolean).join('\n')}
+<h2>Köln heute</h2>
+${side.weather ? weatherBox(side.weather) : ''}
+${facts.length ? `<dl class="facts">${facts.join('')}</dl>` : ''}
 <p class="credit">${esc(credit)}.</p>
 </aside>`;
 }

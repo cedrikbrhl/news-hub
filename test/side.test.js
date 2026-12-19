@@ -25,22 +25,35 @@ test('parseRhine: level in cm, state and change since yesterday', () => {
   assert.deepEqual(parseRhine(fx('pegel.json'), fx('pegel-verlauf.json')), { cm: 264, state: 'normal', diff: -15 });
 });
 
-test('renderSide: weather, air and Rhine boxes with sources named', () => {
+test('renderSide: one calm block, weather with a three-day table, then air and Rhine as two rows', () => {
   const html = renderSide({
     weather: parseWeather(fx('wetter.json')), air: parseAir(fx('luft.json')), rhine: parseRhine(fx('pegel.json'), fx('pegel-verlauf.json')),
   });
-  assert.match(html, /^<aside class="side" aria-label="Köln heute">/);
-  assert.ok(html.includes('<h2>Wetter in Köln</h2>'));
+  assert.match(html, /^<aside class="side" aria-label="Köln heute">\n<h2>Köln heute<\/h2>/);
   assert.ok(html.includes('<span class="temp">8°</span>'));
-  assert.ok(html.includes('Nieselregen'));
-  assert.ok(html.includes('Sonne 08:31 bis 16:27 Uhr'));
-  assert.ok(html.includes('<h2>Luftqualität</h2>'));
-  assert.ok(html.includes('class="aqi aqi-2">gut</span>'));
-  assert.ok(html.includes('<h2>Rhein in Köln</h2>'));
-  assert.ok(html.includes('2,64 m'));
+  assert.ok(html.includes('<span class="cond">Nieselregen</span>'));
+  assert.ok(html.includes('Regen heute 100 %'));
+  // drei Tage als Tabelle: Name, Wetter, tief/hoch
+  assert.equal((html.match(/<tr>/g) || []).length, 3);
+  assert.ok(html.includes('<tr><th>Heute</th><td>Starker Nieselregen</td><td class="t"><span class="lo">8°</span> 9°</td></tr>'));
+  assert.ok(html.includes('Sonne 08:31 bis 16:27'));
+  // Luft und Rhein als zwei gleich gebaute Zeilen; Einzelwerte nur beim Darüberfahren
+  assert.ok(html.includes('<dt>Luftqualität</dt>'));
+  assert.ok(html.includes('class="aqi aqi-2"'));
+  assert.ok(html.includes('title="Index 21, Feinstaub 3,3 µg/m³, Stickstoffdioxid 11 µg/m³"'));
+  assert.ok(html.includes('<dt>Rhein</dt>'));
+  assert.ok(html.includes('<b>2,64 m</b>'));
   assert.ok(html.includes('15 cm weniger als gestern'));
+  assert.ok(!html.includes('Wasserstand normal'), 'normal ist keine Nachricht');
   assert.ok(html.includes('Open-Meteo'));
   assert.ok(html.includes('PEGELONLINE'));
+});
+
+test('renderSide: an unusual Rhine level is named', () => {
+  const html = renderSide({ weather: null, air: null, rhine: { cm: 720, state: 'hoch', diff: 40 } });
+  assert.ok(html.includes('Wasserstand hoch, 40 cm mehr als gestern'));
+  const low = renderSide({ weather: null, air: null, rhine: { cm: 80, state: 'niedrig', diff: 0 } });
+  assert.ok(low.includes('Wasserstand niedrig, wie gestern'));
 });
 
 test('renderSide: nothing at all without data', () => {
