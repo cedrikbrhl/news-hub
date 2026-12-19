@@ -52,9 +52,36 @@ function paidOf(item) {
 }
 
 function idOf(item, link) {
-  const ksta = link.match(/^https:\/\/www\.ksta\.de\/.*-(\d{6,8})$/);
-  if (ksta) return ksta[1];
+  const dumont = link.match(/^https:\/\/www\.(?:ksta|express)\.de\/.*-(\d{6,8})$/);
+  if (dumont) return dumont[1];
   return textOf(item.guid).trim() || link;
+}
+
+/** Autor aus dc:creator; Zeit-Ressortvorspann und Kürzel in Klammern fallen weg. */
+function authorOf(item) {
+  let a = cleanText(item['dc:creator'] ?? item.author);
+  if (/^DIE ZEIT:/i.test(a)) a = a.includes(' - ') ? a.slice(a.indexOf(' - ') + 3) : '';
+  a = a.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  return a || null;
+}
+
+function dateOf(item) {
+  const t = Date.parse(textOf(item.pubDate).trim());
+  return Number.isFinite(t) ? new Date(t).toISOString() : null;
+}
+
+/** Presseportal: „POL-K: 261218-6-K “ vor dem Titel und „Köln (ots) - “ vor dem Text. */
+const stripReportNo = (t) => t.replace(/^POL-[A-Z]+:\s*\d{6}-\d+-[A-Z]+(?:\/[A-Z]+)?\s+/, '');
+const stripOts = (t) => t.replace(/^[^()]{1,40}\(ots\)\s*-\s*/, '');
+
+/** Zeigt der Link auf einen echten Artikel und nicht nur auf eine Startseite? */
+function isArticleLink(link) {
+  if (!/^https?:\/\//.test(link)) return false;
+  try {
+    return !/^\/(index)?$/.test(new URL(link).pathname);
+  } catch {
+    return false;
+  }
 }
 
 /** RSS-XML → Artikel-Liste in Feed-Reihenfolge. */
@@ -66,14 +93,16 @@ export function parseFeed(xml) {
       const link = textOf(item.link).trim();
       return {
         id: idOf(item, link),
-        title: cleanText(item.title),
+        title: stripReportNo(cleanText(item.title)),
         link,
-        teaser: cleanText(item.description),
+        teaser: stripOts(cleanText(item.description)),
         image: smallImage(imageOf(item)),
         paid: paidOf(item),
+        author: authorOf(item),
+        date: dateOf(item),
       };
     })
-    .filter((a) => a.title && /^https?:\/\//.test(a.link));
+    .filter((a) => a.title && isArticleLink(a.link));
 }
 
 const linkKey = (link) => link.replace(/#.*$/, '');
@@ -87,4 +116,14 @@ export function dedupe(items) {
     seen.add(k);
     return true;
   });
+}
+
+/** Ohne Shopping-Anzeigen und Eigenwerbung der Redaktion. */
+export const skipAds = (items) => items.filter((a) => !/\/(shoppingwelt|redaktion)\//.test(a.link));
+
+/** Bezahlartikel laut Artikelseite (schema.org isAccessibleForFree); unbekannt → null. */
+export function paidFromPage(html) {
+  const m = String(html).match(/"isAccessibleForFree"\s*:\s*"?(true|false)"?/i);
+  if (!m) return null;
+  return m[1].toLowerCase() === 'false';
 }

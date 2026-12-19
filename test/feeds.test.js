@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseFeed, cleanText, dedupe } from '../src/feeds.js';
+import { parseFeed, cleanText, dedupe, skipAds, paidFromPage } from '../src/feeds.js';
 
 const fx = (n) => readFileSync(new URL(`./fixtures/${n}.xml`, import.meta.url), 'utf8');
 
@@ -64,4 +64,70 @@ test('ksta: image is requested small, not 1600px wide', () => {
 
 test('cleanText keeps text between encoded < and > (no tag)', () => {
   assert.equal(cleanText('Temperaturen &lt; 0 Grad: Glätte droht &gt; heute'), 'Temperaturen < 0 Grad: Glätte droht > heute');
+});
+
+// --- v2 ---
+const first = (name, pred) => parseFeed(fx(name)).find(pred);
+
+test('author: Zeit "DIE ZEIT: Ressort - Name" becomes the name', () => {
+  const a = first('zeit', (x) => x.link.includes('teilkrankschreibung'));
+  assert.equal(a.author, 'Lino Wimmer');
+});
+
+test('author: Zeit agency item without name is null', () => {
+  const a = first('zeit', (x) => x.link.includes('/news/'));
+  assert.equal(a.author, null);
+});
+
+test('author: KStA initials in brackets are dropped, double spaces collapsed', () => {
+  const names = parseFeed(fx('ksta')).map((x) => x.author).filter(Boolean);
+  assert.ok(names.includes('Lucie Rozanowicz'));
+  assert.ok(names.includes('Gerhard Voogt'));
+});
+
+test('author: NYT keeps full byline; Spiegel has none', () => {
+  assert.equal(parseFeed(fx('nyt'))[0].author, 'Jonathan Swan, Maggie Haberman and Julian E. Barnes');
+  assert.ok(parseFeed(fx('spiegel')).every((x) => x.author === null));
+});
+
+test('date: pubDate becomes ISO string, missing becomes null', () => {
+  assert.equal(parseFeed(fx('nyt'))[0].date, '2026-12-18T23:41:05.000Z');
+  const noDate = parseFeed('<rss><channel><item><title>T</title><link>https://x.de/a</link></item></channel></rss>');
+  assert.equal(noDate[0].date, null);
+  const bad = parseFeed('<rss><channel><item><title>T</title><link>https://x.de/a</link><pubDate>quatsch</pubDate></item></channel></rss>');
+  assert.equal(bad[0].date, null);
+});
+
+test('express links get their numeric id like KStA', () => {
+  const a = parseFeed(fx('express'))[0];
+  assert.equal(a.id, '1444161');
+});
+
+test('polizei: report number prefix and "(ots) -" are removed', () => {
+  const a = parseFeed(fx('polizei')).find((x) => x.link.endsWith('/6413400'));
+  assert.equal(a.title, '53-Jähriger bei Freigang aus Maßregelvollzug geflüchtet - Fahndung der Polizei läuft');
+  assert.match(a.teaser, /^Während eines begleiteten Freigangs/);
+  assert.ok(parseFeed(fx('polizei')).every((x) => !/^POL-/.test(x.title)));
+});
+
+test('links that only point to a homepage are dropped', () => {
+  const xml = `<rss><channel>
+<item><title>Start</title><link>https://www.zeit.de/index</link></item>
+<item><title>Root</title><link>https://www.zeit.de/</link></item>
+<item><title>Echt</title><link>https://www.zeit.de/politik/x</link></item></channel></rss>`;
+  assert.deepEqual(parseFeed(xml).map((x) => x.title), ['Echt']);
+});
+
+test('skipAds drops shopping and newsroom self-promotion', () => {
+  const items = parseFeed(fx('express'));
+  assert.ok(items.some((x) => x.link.includes('/shoppingwelt/')));
+  const clean = skipAds([...items, { ...items[0], link: 'https://www.express.de/redaktion/fotos-898036' }]);
+  assert.ok(clean.every((x) => !/\/(shoppingwelt|redaktion)\//.test(x.link)));
+  assert.equal(clean.length, items.length - 1);
+});
+
+test('paidFromPage reads isAccessibleForFree', () => {
+  assert.equal(paidFromPage('{"isAccessibleForFree":false,"x":1}'), true);
+  assert.equal(paidFromPage('{"isAccessibleForFree": "True"}'), false);
+  assert.equal(paidFromPage('<html>nichts</html>'), null);
 });
