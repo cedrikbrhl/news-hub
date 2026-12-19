@@ -142,7 +142,7 @@ test('review: filter has a clear name, big tap targets, page has a main heading'
   assert.match(html, /<h1 class="weekday">Samstag<\/h1>/);
 });
 
-test('duplicate story: both source labels, "Auch bei" link outside the main link, filter for both groups', () => {
+test('duplicate story: one entry with both source labels, no "Auch bei" line, filter for both groups', () => {
   const html = page([
     sec({ key: 'spiegel', short: 'Spiegel', group: 'welt', articles: [art({ title: 'ZDF Magazin Royale: Böhmermann trollt Kritiker', link: 'https://spiegel.de/b' })] }),
     sec({ key: 'express', short: 'Express', group: 'koeln', articles: [art({ title: 'Satireshow: Böhmermann beendet ZDF Magazin Royale', link: 'https://express.de/b', paid: true })] }),
@@ -150,7 +150,9 @@ test('duplicate story: both source labels, "Auch bei" link outside the main link
   assert.equal((html.match(/<li /g) ?? []).length, 1);
   assert.match(html, /<li data-g="welt koeln">/);
   assert.match(html, /<span class="src src-spiegel">Spiegel<\/span><span class="src src-express">Express<\/span>/);
-  assert.match(html, /<\/a>\n<a class="also" href="https:\/\/express\.de\/b"><span class="lead">Auch bei <span class="src src-express">Express<\/span>:<\/span> <span class="t">Böhmermann beendet ZDF Magazin Royale<\/span><span class="plus"/);
+  assert.ok(!html.includes('Auch bei'));
+  assert.ok(!html.includes('class="also"'));
+  assert.ok(!html.includes('express.de/b'));
   assert.ok(html.includes('body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"])'));
   assert.ok(html.includes('.feed-main:not(:has([data-g~="koeln"]))'));
 });
@@ -201,13 +203,13 @@ test('further articles: no section when there are none', () => {
   assert.ok(!withMore([]).includes('Weitere Artikel'));
 });
 
-test('further articles: the same story as a main entry becomes its "Auch bei" line instead', () => {
+test('further articles: the same story as a main entry is folded into it (second source label) instead', () => {
   const html = page([
     sec({ articles: [art({ id: 'm', title: 'Gaffel erhöht Kölschpreise deutlich' })], more: [] }),
     sec({ key: 'express', short: 'Express', group: 'koeln', articles: [], more: [art({ id: 'x', link: 'https://express.de/g', title: 'Kölschpreise: Gaffel erhöht' })] }),
   ]);
   assert.ok(!html.includes('Weitere Artikel'));
-  assert.ok(html.includes('<a class="also" href="https://express.de/g">'));
+  assert.match(html, /<span class="src src-[a-z]+">[^<]+<\/span><span class="src src-express">Express<\/span>/);
 });
 
 test('further articles: the section hides when the active filter has nothing in it; main empty notice only on the main list', () => {
@@ -227,7 +229,7 @@ test('filter bar like a feed app: plain text tabs in one row, a line below, no g
 test('teasers are shown in full, never clamped', () => {
   const html = page();
   assert.ok(!html.includes('line-clamp'));
-  assert.ok(html.includes('.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}'));
+  assert.ok(html.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));
 });
 
 test('browser bar colour matches the page background (light and dark)', () => {
@@ -243,14 +245,14 @@ test('no double line under the filter bar when a filter hides the first entry: l
   assert.ok(!/\.feed li\{[^}]*border-top/.test(html));
 });
 
-test('desktop: more air – larger teaser with more line spacing, more space between entries; phone unchanged', () => {
+test('desktop: more air – larger teaser with more line spacing, more space between entries', () => {
   const html = page();
   const desk = html.slice(html.indexOf('@media (min-width:760px)'));
   assert.ok(desk.includes('.teaser{font-size:1rem;line-height:1.6;margin-top:.6rem}'));
   assert.ok(desk.includes('.item{padding:1.35rem .9rem 1.4rem}'));
   assert.ok(desk.includes('.meta{margin-bottom:.55rem}'));
   assert.ok(desk.includes('h3{font-size:1.25rem;line-height:1.32}'));
-  assert.ok(html.includes('.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}'));
+  assert.ok(html.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));
 });
 
 test('desktop: teaser sits next to the picture, directly under the headline (no gap below the title)', () => {
@@ -263,9 +265,9 @@ test('desktop: teaser sits next to the picture, directly under the headline (no 
   assert.ok(desk.includes('.item .teaser{grid-column:1}'));
 });
 
-test('hover highlights the whole entry between the dividers, including the "Auch bei" line', () => {
+test('hover highlights the whole entry between the dividers', () => {
   const html = page();
-  assert.ok(html.includes('.feed li:has(.item:hover,.item:active,.also:hover,.also:active){background:var(--hover)}'));
+  assert.ok(html.includes('.feed li:has(.item:hover,.item:active){background:var(--hover)}'));
   assert.ok(!html.includes('.item:active,.item:hover{background'));
   assert.ok(!html.includes('.item,.also{border-radius:10px}'));
 });
@@ -275,10 +277,19 @@ test('read articles fade clearly: title, kicker, teaser, source, author and time
   assert.match(html, /:root\{[^}]*--read:#A0A9B5/);
   assert.match(html, /prefers-color-scheme:dark\)\{:root\{[^}]*--read:#5C6673/);
   assert.ok(html.includes('.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}'));
-  assert.ok(html.includes('.also:visited .t,.also:visited .src{color:var(--read)}'));
+  assert.ok(!html.includes('.also'));
 });
 
 test('desktop: slightly bigger pictures for the wider column', () => {
   const desk = page().slice(page().indexOf('@media (min-width:760px)'));
   assert.ok(desk.includes('.item img{width:120px;height:90px}'));
+});
+
+test('phone: more air – more space between entries, under the source line and around the teaser', () => {
+  const html = page();
+  const phone = html.slice(0, html.indexOf('@media (min-width:760px)'));
+  assert.ok(phone.includes('.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none}'));
+  assert.ok(phone.includes('.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;'));
+  assert.ok(phone.includes('h3{font:600 1.1rem/1.32 var(--serif);'));
+  assert.ok(phone.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));
 });

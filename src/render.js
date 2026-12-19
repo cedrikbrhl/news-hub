@@ -50,9 +50,6 @@ const plusMark = (paid) => (paid === true ? `<span class="plus" aria-hidden="tru
 const badge = (s) => `<span class="src src-${esc(s.key)}">${esc(s.short)}</span>`;
 const langOf = (s) => (s.lang && s.lang !== 'de' ? ` lang="${esc(s.lang)}"` : '');
 
-function renderAlso(o) {
-  return `\n<a class="also" href="${esc(o.link)}"><span class="lead">Auch bei ${badge(o.source)}:</span> <span class="t"${langOf(o.source)}>${esc(splitKicker(o.title, o.source.lang).title)}</span>${plusMark(o.paid)}</a>`;
-}
 
 function renderItem(a, now) {
   const src = a.source;
@@ -69,7 +66,7 @@ function renderItem(a, now) {
   return `<li data-g="${esc(groups.join(' '))}"><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${time}</p>
 <div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}${plus}</h3></div>${img}</div>
-${teaser}</a>${also.map(renderAlso).join('')}</li>`;
+${teaser}</a></li>`;
 }
 
 const CSS = `
@@ -115,9 +112,9 @@ body:has(#f-themen:checked) .feed-main:not(:has([data-g~="themen"]))::after{cont
 main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
-.item{display:block;padding:.85rem 1rem 1rem;color:inherit;text-decoration:none}
-.feed li:has(.item:hover,.item:active,.also:hover,.also:active){background:var(--hover)}
-.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .35rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
+.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none}
+.feed li:has(.item:hover,.item:active){background:var(--hover)}
+.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
 .src-zeit{--c:var(--zeit)}.src-ksta{--c:var(--ksta)}.src-spiegel{--c:var(--spiegel)}
@@ -128,18 +125,12 @@ main{margin-top:.5rem}
 .row{display:flex;gap:.9rem;align-items:flex-start}
 .head{flex:1;min-width:0}
 .kicker{margin:0 0 .1rem;font:600 .85rem/1.3 var(--sans);color:var(--muted)}
-h3{font:600 1.1rem/1.3 var(--serif);margin:0;overflow-wrap:break-word;hyphens:manual;text-wrap:pretty}
+h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;hyphens:manual;text-wrap:pretty}
 .item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
 .item img{flex:none;width:76px;height:76px;object-fit:cover;border-radius:8px;background:var(--line);margin-top:.1rem}
-.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
 .plus{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;
 background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);vertical-align:.12em}
-.also{display:flex;align-items:baseline;gap:.35rem;margin:-.5rem 0 0;padding:0 1rem .9rem;font-size:.85rem;line-height:1.35;color:var(--muted);text-decoration:none;min-width:0}
-.also .lead{flex:none;white-space:nowrap}
-.also .src{font-size:.78rem}
-.also .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
-.also:visited .t,.also:visited .src{color:var(--read)}
-.also .plus{flex:none;margin-left:.1rem}
 .notice{color:var(--muted);font-size:.875rem;margin:0 .25rem .75rem}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -147,7 +138,6 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 @media (min-width:760px){.wrap{max-width:52rem}
 .feed{margin:0}
 .item{padding:1.35rem .9rem 1.4rem}
-.also{padding:0 .9rem 1.2rem}
 .meta{margin-bottom:.55rem}
 .kicker{margin-bottom:.2rem}
 h3{font-size:1.25rem;line-height:1.32}
