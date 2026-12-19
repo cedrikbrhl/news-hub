@@ -8,10 +8,10 @@ const PER_SOURCE = 8;
 const KSTA_HOME = 'https://www.ksta.de/';
 
 export const SOURCES = [
-  { key: 'zeit', name: 'Die Zeit', feed: 'https://newsfeed.zeit.de/index' },
-  { key: 'ksta', name: 'Kölner Stadt-Anzeiger', feed: 'https://feed.ksta.de/feed/rss/index.rss' },
-  { key: 'spiegel', name: 'Der Spiegel', feed: 'https://www.spiegel.de/index.rss' },
-  { key: 'nyt', name: 'New York Times', feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
+  { key: 'zeit', name: 'Die Zeit', short: 'Zeit', feed: 'https://newsfeed.zeit.de/index' },
+  { key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', feed: 'https://feed.ksta.de/feed/rss/index.rss' },
+  { key: 'spiegel', name: 'Der Spiegel', short: 'Spiegel', feed: 'https://www.spiegel.de/index.rss' },
+  { key: 'nyt', name: 'New York Times', short: 'NYT', feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
 ];
 
 async function loadSource(src, fetchText) {
@@ -32,14 +32,17 @@ export async function buildSections(fetchText) {
   return Promise.all(
     SOURCES.map(async (src) => {
       try {
-        return { key: src.key, name: src.name, articles: await loadSource(src, fetchText), error: false };
+        return { key: src.key, name: src.name, short: src.short, articles: await loadSource(src, fetchText), error: false };
       } catch (err) {
         console.warn(`${src.key}: ${err.message}`);
-        return { key: src.key, name: src.name, articles: [], error: true };
+        return { key: src.key, name: src.name, short: src.short, articles: [], error: true };
       }
     }),
   );
 }
+
+/** Alle Zeitungen ausgefallen? Dann lieber die alte Seite stehen lassen. */
+export const allFailed = (sections) => sections.every((s) => s.error);
 
 export async function fetchText(url) {
   const res = await fetch(url, {
@@ -52,6 +55,11 @@ export async function fetchText(url) {
 
 async function main() {
   const sections = await buildSections(fetchText);
+  if (allFailed(sections)) {
+    console.error('Keine Zeitung erreichbar – Seite wird nicht ersetzt.');
+    process.exitCode = 1;
+    return;
+  }
   await mkdir('dist', { recursive: true });
   await writeFile('dist/index.html', renderPage({ sections, updatedAt: new Date() }));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel`}`);

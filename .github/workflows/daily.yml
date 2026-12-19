@@ -41,3 +41,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  keepalive:
+    # GitHub legt geplante Läufe nach 60 Tagen ohne Aktivität still; das schaltet sie täglich wieder aktiv.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -57,3 +57,16 @@ test('section has anchor id and nav link', () => {
   assert.ok(html.includes('id="zeit"'));
   assert.ok(html.includes('href="#zeit"'));
 });
+
+test('nav uses short labels so all four fit on a phone', () => {
+  const html = renderPage({
+    sections: [{ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', articles: [art()], error: false }],
+    updatedAt: new Date('2026-12-19T05:02:00Z'),
+  });
+  assert.ok(html.includes('<a href="#ksta">KStA</a>'));
+  assert.ok(html.includes('Kölner Stadt-Anzeiger</h2>'));
+});
+
+test('page offers a plain reload link (home-screen use has no browser bar)', () => {
+  assert.match(page([art()]), /<a [^>]*href="\.\/"[^>]*>Neu laden<\/a>/);
+});

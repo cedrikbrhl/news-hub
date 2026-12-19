@@ -10,4 +10,14 @@ Antippen öffnet den Originalartikel.
 - **Hinweis:** Ein Bezahlartikel-„+“ gibt es nur beim KStA; die anderen Feeds verraten das nicht.
   Fällt eine Zeitung aus, steht dort „Gerade nicht erreichbar.“, der Rest erscheint normal.
 
+## Einmalige Einrichtung bei GitHub
+
+1. Repository öffentlich anlegen (GitHub Pages ist im kostenlosen Konto nur für öffentliche Repositories möglich) und hochladen.
+2. Settings → Pages → Source: „GitHub Actions“ wählen. Ohne diesen Schritt schlägt der erste Lauf fehl.
+3. Actions → „Zeitungsschau täglich“ → „Run workflow“. Danach ist die Seite unter `https://<konto>.github.io/zeitungsschau/` erreichbar.
+4. Am iPhone in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Oben auf der Seite gibt es „Neu laden“, weil die Homescreen-Ansicht keine Adressleiste hat.
+
+Der Lauf hält sich selbst aktiv (GitHub würde geplante Läufe sonst nach 60 Tagen ohne Aktivität stilllegen).
+Sind alle vier Zeitungen nicht erreichbar, bleibt die Seite vom Vortag stehen.
+
 Design und Plan: `docs/design.md`, `docs/plan.md`.

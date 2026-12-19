@@ -63,6 +63,7 @@ h3{font:600 1.08rem/1.32 var(--serif);margin:0;overflow-wrap:anywhere;hyphens:au
 .item img{flex:none;width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--line)}
 .plus{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;margin-left:.35rem;border-radius:50%;
 background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);vertical-align:.12em}
+.reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
 .notice{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;color:var(--muted);margin:0}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -72,7 +73,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 /** Ganze Seite als HTML-String, ohne JavaScript. */
 export function renderPage({ sections, updatedAt }) {
   const { weekday, day, time } = dateParts(updatedAt);
-  const nav = sections.map((s) => `<li><a href="#${esc(s.key)}">${esc(s.name)}</a></li>`).join('');
+  const nav = sections.map((s) => `<li><a href="#${esc(s.key)}">${esc(s.short ?? s.name)}</a></li>`).join('');
   return `<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -92,7 +93,7 @@ export function renderPage({ sections, updatedAt }) {
 <header>
 <p class="weekday">${esc(weekday)}</p>
 <p class="day">${esc(day)}</p>
-<p class="updated">Aktualisiert um ${esc(time)} Uhr</p>
+<p class="updated">Aktualisiert um ${esc(time)} Uhr. <a class="reload" href="./">Neu laden</a></p>
 </header>
 <nav aria-label="Zeitungen"><ul>${nav}</ul></nav>
 <main>

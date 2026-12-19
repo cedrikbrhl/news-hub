@@ -23,8 +23,7 @@ function decodeEntities(s) {
 export function cleanText(s) {
   if (s == null) return '';
   const text = typeof s === 'object' ? s['#text'] ?? '' : String(s);
-  return decodeEntities(text.replace(/<[^>]*>/g, ' '))
-    .replace(/<[^>]*>/g, ' ')
+  return decodeEntities(text.replace(/<\/?[a-z][^>]*>/gi, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }

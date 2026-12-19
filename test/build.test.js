@@ -53,3 +53,14 @@ test('ksta homepage failure still shows feed articles', async () => {
 test('SOURCES names are shown to the reader', () => {
   assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'New York Times']);
 });
+
+test('allFailed is true only when every section failed', async () => {
+  const { allFailed } = await import('../src/build.js');
+  const down = async () => { throw new Error('offline'); };
+  assert.equal(allFailed(await buildSections(down)), true);
+  assert.equal(allFailed(await buildSections(fakeFetch)), false);
+});
+
+test('SOURCES have short nav labels', () => {
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'NYT']);
+});

@@ -61,3 +61,7 @@ test('ksta: image is requested small, not 1600px wide', () => {
   assert.match(a.image, /[?&]w=240(&|$)/);
   assert.doesNotMatch(a.image, /w=1600/);
 });
+
+test('cleanText keeps text between encoded < and > (no tag)', () => {
+  assert.equal(cleanText('Temperaturen &lt; 0 Grad: Glätte droht &gt; heute'), 'Temperaturen < 0 Grad: Glätte droht > heute');
+});
