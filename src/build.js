@@ -24,11 +24,11 @@ export const SOURCES = [
     home: 'https://www.express.de/' },
   { key: 'nyt', name: 'New York Times', short: 'NYT', group: 'welt', lang: 'en',
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
-  // FAZ und SZ seit 19.12.2026: andere Blickwinkel auf dieselben Geschichten (Cedriks Wunsch statt Ground News)
-  { key: 'faz', name: 'Frankfurter Allgemeine', short: 'FAZ', group: 'welt', feed: 'https://www.faz.net/rss/aktuell/',
-    paidFromArticle: true },
+  // FAZ (https://www.faz.net/rss/aktuell/) wäre gewünscht, antwortet GitHubs Servern aber mit HTTP 302 ohne Ziel
+  // (geprüft 19.12.2026, zwei Läufe); vom Mac aus klappt es. Deshalb vorerst nicht dabei.
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
     feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY, needsDate: true },
+  // SZ seit 19.12.2026: anderer Blickwinkel auf dieselben Geschichten (Cedriks Wunsch statt Ground News)
   { key: 'sz', name: 'Süddeutsche Zeitung', short: 'SZ', group: 'welt', feed: 'https://rss.sueddeutsche.de/rss/Topthemen',
     paidFromArticle: true },
   { key: 'wdr', name: 'WDR Rheinland', short: 'WDR', group: 'koeln',
