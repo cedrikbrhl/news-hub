@@ -14,6 +14,11 @@ const FILES = {
   'https://feed.express.de/feed/rss/index.rss': 'express.xml',
   'https://www.express.de/': 'express_home.html',
   'https://www.presseportal.de/rss/dienststelle_12415.rss2': 'polizei.xml',
+  'https://www1.wdr.de/nachrichten/rheinland/uebersicht-rheinland-100.feed': 'wdr.xml',
+  'https://www.stadt-koeln.de/externe-dienste/rss/pressemeldungen.xml': 'stadt.xml',
+  'https://the-decoder.de/feed/': 'decoder.xml',
+  'https://9to5mac.com/feed/': 'mac.xml',
+  'https://www.fujirumors.com/feed/': 'fuji.xml',
 };
 const SPIEGEL_FIRST = parseFeed(fx('spiegel.xml'))[0].link;
 const fakeFetch = async (url) => {
@@ -25,10 +30,10 @@ const NOW = new Date('2026-12-19T09:00:00+01:00');
 const build = (f = fakeFetch, now = NOW) => buildSections(f, now);
 const get = (sections, key) => sections.find((s) => s.key === key);
 
-test('six sources in mixing order, alternating Welt and Köln', async () => {
+test('eleven sources in mixing order: news first, topics last', async () => {
   const sections = await build();
-  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei']);
-  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln']);
+  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei', 'wdr', 'stadt', 'decoder', 'mac', 'fuji']);
+  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'koeln', 'themen', 'themen', 'themen']);
   assert.ok(sections.every((s) => !s.error));
 });
 
@@ -40,8 +45,8 @@ test('newspapers bring 8 articles each', async () => {
 });
 
 test('SOURCES have names and short labels', () => {
-  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei']);
-  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln']);
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei', 'WDR', 'Stadt Köln', 'Decoder', '9to5Mac', 'Fuji Rumors']);
+  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', '9to5Mac', 'Fuji Rumors']);
 });
 
 test('polizei: at most 5, only from the last 24 hours, newest first', async () => {
@@ -124,4 +129,32 @@ test('review: articles older than 3 days are dropped from newspapers, undated on
 test('review: allFailed also when no source has a single article', () => {
   assert.equal(allFailed([{ error: true, articles: [] }, { error: false, articles: [] }]), true);
   assert.equal(allFailed([{ error: true, articles: [] }, { error: false, articles: [{}] }]), false);
+});
+
+test('WDR: highlighted stories first, no author "WDR"', async () => {
+  const w = get(await build(), 'wdr').articles;
+  assert.equal(w.length, 8);
+  // 5 Aufmacher im Feed, einer davon älter als 3 Tage → 4 vorne
+  assert.ok(w.slice(0, 4).every((a) => a.top));
+  assert.ok(w.slice(4).every((a) => !a.top));
+  assert.ok(w.every((a) => a.author === null));
+});
+
+test('Stadt Köln: at most 5, without the recurring digests', async () => {
+  const st = get(await build(), 'stadt').articles;
+  assert.ok(st.length > 0 && st.length <= 5);
+  assert.ok(st.every((a) => !/^(Ämter und Stadtbezirke|Baustellen in den Stadtteilen)$/.test(a.title)), st.map((a) => a.title).join(' | '));
+});
+
+test('topic sources: at most 5 each, 9to5Mac without podcast recaps and deals, English marked', async () => {
+  const sections = await build();
+  for (const k of ['decoder', 'mac', 'fuji']) assert.ok(get(sections, k).articles.length <= 5 && get(sections, k).articles.length > 0, k);
+  assert.ok(get(sections, 'mac').articles.every((a) => !/9to5Mac Daily|deals/i.test(a.title)));
+  assert.equal(get(sections, 'mac').lang, 'en');
+  assert.equal(get(sections, 'fuji').lang, 'en');
+  assert.equal(get(sections, 'decoder').lang, 'de');
+});
+
+test('The Decoder without images (only 2.4 MB originals exist)', async () => {
+  assert.ok(get(await build(), 'decoder').articles.every((a) => a.image === null));
 });

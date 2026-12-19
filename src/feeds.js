@@ -4,7 +4,7 @@ const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
   parseTagValue: false,
-  isArray: (name) => name === 'item' || name === 'category',
+  isArray: (name) => name === 'item' || name === 'entry' || name === 'category',
 });
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -33,7 +33,14 @@ const textOf = (v) => (v == null ? '' : typeof v === 'object' ? String(v['#text'
 /** Bildserver mit Größenparameter (KStA/DuMont) klein anfordern. */
 function smallImage(url) {
   if (!url) return null;
+  if (/^https:\/\/9to5mac\.com\//.test(url)) return `${url.split('?')[0]}?w=240`;
   return /image\.ds\.dumont\.de/.test(url) ? url.replace(/([?&])w=\d+/, '$1w=240') : url;
+}
+
+/** Erstes Bild im Artikel-HTML (WordPress-Feeds wie The Decoder oder 9to5Mac). */
+function imageInHtml(html) {
+  const src = html.match(/<img[^>]+src="(https:\/\/[^"]+)"/i)?.[1];
+  return src ? decodeEntities(src) : null;
 }
 
 function imageOf(item) {
@@ -41,7 +48,7 @@ function imageOf(item) {
   if (enc && enc['@_url'] && /^image\//.test(enc['@_type'] ?? 'image/')) return enc['@_url'];
   const media = Array.isArray(item['media:content']) ? item['media:content'][0] : item['media:content'];
   if (media && media['@_url']) return media['@_url'];
-  return null;
+  return imageInHtml(textOf(item.description) + textOf(item['content:encoded']));
 }
 
 function paidOf(item) {
@@ -66,14 +73,19 @@ function authorOf(item) {
   return a || null;
 }
 
-function dateOf(item) {
-  const t = Date.parse(textOf(item.pubDate).trim());
+function dateOf(raw) {
+  const t = Date.parse(textOf(raw).trim());
   return Number.isFinite(t) ? new Date(t).toISOString() : null;
 }
 
 /** Presseportal: „POL-K: 261218-6-K “ vor dem Titel und „Köln (ots) - “ vor dem Text. */
 const stripReportNo = (t) => t.replace(/^POL-[A-Z]+:\s*\d{6}-\d+-[A-Z]+(?:\/[A-Z]+)?\s+/, '');
 const stripOts = (t) => t.replace(/^[^()]{1,40}\(ots\)\s*-\s*/, '');
+/** Fuji Rumors: Werbezeile „Join Now – the … Community“ vor jedem Text. */
+const stripJoin = (t) => t.replace(/^\W*Join Now\s*[–-]\s*[^.!?]*?Community\s*/i, '');
+/** Stadt Köln: Anreißer ist nur „18. Dezember 2026, 14:55“. */
+const noDateOnly = (t) => (/^\d{1,2}\. \p{L}+ \d{4}(, \d{1,2}:\d{2})?$/u.test(t) ? '' : t);
+const teaserOf = (raw) => noDateOnly(stripJoin(stripOts(cleanText(raw))));
 
 /** Zeigt der Link auf einen echten Artikel und nicht nur auf eine Startseite? */
 function isArticleLink(link) {
@@ -85,25 +97,44 @@ function isArticleLink(link) {
   }
 }
 
-/** RSS-XML → Artikel-Liste in Feed-Reihenfolge. */
+function fromRss(item) {
+  const link = textOf(item.link).trim();
+  return {
+    id: idOf(item, link),
+    title: stripReportNo(cleanText(item.title)),
+    link,
+    teaser: teaserOf(item.description),
+    image: smallImage(imageOf(item)),
+    paid: paidOf(item),
+    author: authorOf(item),
+    date: dateOf(item.pubDate ?? item['dc:date']),
+    top: false,
+  };
+}
+
+/** Atom (WDR): Link als Attribut, Text in summary/content, „app:highlight“ = Aufmacher der Redaktion. */
+function fromAtom(e) {
+  const links = [].concat(e.link ?? []);
+  const l = links.find((x) => !x['@_rel'] || x['@_rel'] === 'alternate') ?? links[0];
+  const link = String(l?.['@_href'] ?? '').trim();
+  return {
+    id: textOf(e.id).trim() || link,
+    title: cleanText(e.title),
+    link,
+    teaser: teaserOf(e.summary ?? e.content),
+    image: imageInHtml(textOf(e.content)),
+    paid: null,
+    author: authorOf({ 'dc:creator': e['dc:creator'] ?? e.author?.name }),
+    date: dateOf(e.published ?? e.updated),
+    top: textOf(e['app:highlight']).trim() === 'ja',
+  };
+}
+
+/** RSS- oder Atom-XML → Artikel-Liste in Feed-Reihenfolge. */
 export function parseFeed(xml) {
   const doc = parser.parse(xml);
-  const items = doc?.rss?.channel?.item ?? [];
-  return items
-    .map((item) => {
-      const link = textOf(item.link).trim();
-      return {
-        id: idOf(item, link),
-        title: stripReportNo(cleanText(item.title)),
-        link,
-        teaser: stripOts(cleanText(item.description)),
-        image: smallImage(imageOf(item)),
-        paid: paidOf(item),
-        author: authorOf(item),
-        date: dateOf(item),
-      };
-    })
-    .filter((a) => a.title && isArticleLink(a.link));
+  const list = doc?.feed ? (doc.feed.entry ?? []).map(fromAtom) : (doc?.rss?.channel?.item ?? []).map(fromRss);
+  return list.filter((a) => a.title && isArticleLink(a.link));
 }
 
 const linkKey = (link) => link.replace(/#.*$/, '');

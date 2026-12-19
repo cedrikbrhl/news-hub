@@ -9,7 +9,7 @@ const DAY = 24 * 3600e3;
 /** Ältere Artikel (z. B. Dauer-Werbung für alte Spiegel+-Texte) fliegen raus. */
 const MAX_AGE = 3 * DAY;
 
-/** Reihenfolge = Reihenfolge beim Mischen (Welt und Köln im Wechsel). */
+/** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Themen. */
 export const SOURCES = [
   { key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
     agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link) },
@@ -23,6 +23,16 @@ export const SOURCES = [
     feed: 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml' },
   { key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln',
     feed: 'https://www.presseportal.de/rss/dienststelle_12415.rss2', limit: 5, maxAge: DAY, needsDate: true },
+  { key: 'wdr', name: 'WDR Rheinland', short: 'WDR', group: 'koeln',
+    feed: 'https://www1.wdr.de/nachrichten/rheinland/uebersicht-rheinland-100.feed', topFirst: true, noAuthor: true },
+  { key: 'stadt', name: 'Stadt Köln', short: 'Stadt Köln', group: 'koeln',
+    feed: 'https://www.stadt-koeln.de/externe-dienste/rss/pressemeldungen.xml', limit: 5,
+    skip: /^(Ämter und Stadtbezirke|Baustellen in den Stadtteilen)$/ },
+  { key: 'decoder', name: 'The Decoder', short: 'Decoder', group: 'themen', feed: 'https://the-decoder.de/feed/', limit: 5,
+    noImage: true /* nur Originale mit ca. 2,4 MB, keine kleinen Fassungen */ },
+  { key: 'mac', name: '9to5Mac', short: '9to5Mac', group: 'themen', lang: 'en', feed: 'https://9to5mac.com/feed/', limit: 5,
+    skip: /9to5Mac Daily|\bdeals?\b/i },
+  { key: 'fuji', name: 'Fuji Rumors', short: 'Fuji Rumors', group: 'themen', lang: 'en', feed: 'https://www.fujirumors.com/feed/', limit: 5 },
 ];
 
 async function orderFromHome(src, items, fetchText) {
@@ -50,12 +60,16 @@ const withPaidFromArticles = (articles, fetchText) =>
 async function loadSource(src, fetchText, now) {
   let items = skipAds(dedupe(parseFeed(await fetchText(src.feed))));
   if (items.length === 0) throw new Error('keine Artikel im Feed');
+  if (src.skip) items = items.filter((a) => !src.skip.test(a.title));
   const maxAge = src.maxAge ?? MAX_AGE;
   items = items.filter((a) => (a.date ? now - new Date(a.date) <= maxAge : !src.needsDate));
   if (src.home) items = await orderFromHome(src, items, fetchText);
   if (src.agency) items = ownFirst(items, src.agency);
+  if (src.topFirst) items = ownFirst(items, (a) => !a.top);
   let articles = items.slice(0, src.limit ?? PER_SOURCE);
   if (src.paidFromArticle) articles = await withPaidFromArticles(articles, fetchText);
+  if (src.noAuthor) articles = articles.map((a) => ({ ...a, author: null }));
+  if (src.noImage) articles = articles.map((a) => ({ ...a, image: null }));
   return articles;
 }
 

@@ -34,13 +34,15 @@ const quotesBalanced = (s) =>
   (count(s, /„/g) === count(s, /“/g) || (count(s, /„/g) === 0 && count(s, /“/g) === count(s, /”/g)));
 
 /** Dachzeile wie in der Zeitung: kurzer Vorspann vor dem ersten „: “ wandert über die Überschrift. */
-export function splitKicker(title) {
+export function splitKicker(title, lang = 'de') {
   const i = title.indexOf(': ');
   const none = { kicker: null, title };
   if (i <= 0 || i > 40) return none;
   const kicker = title.slice(0, i).trim();
   const rest = title.slice(i + 2).trim();
   if (!rest || !quotesBalanced(kicker)) return none;
+  // Englische Titel nutzen den Doppelpunkt oft mitten im Satz; nur kurze Etiketten wie „Opinion“ oder „RUMOR“.
+  if (lang === 'en' && kicker.split(/\s+/).length > 2) return none;
   return { kicker, title: rest };
 }
 
@@ -49,12 +51,12 @@ const badge = (s) => `<span class="src src-${esc(s.key)}">${esc(s.short)}</span>
 const langOf = (s) => (s.lang && s.lang !== 'de' ? ` lang="${esc(s.lang)}"` : '');
 
 function renderAlso(o) {
-  return `\n<a class="also" href="${esc(o.link)}"><span class="lead">Auch bei ${badge(o.source)}:</span> <span class="t"${langOf(o.source)}>${esc(splitKicker(o.title).title)}</span>${plusMark(o.paid)}</a>`;
+  return `\n<a class="also" href="${esc(o.link)}"><span class="lead">Auch bei ${badge(o.source)}:</span> <span class="t"${langOf(o.source)}>${esc(splitKicker(o.title, o.source.lang).title)}</span>${plusMark(o.paid)}</a>`;
 }
 
 function renderItem(a, now) {
-  const { kicker, title } = splitKicker(a.title);
   const src = a.source;
+  const { kicker, title } = splitKicker(a.title, src.lang);
   const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
   const when = formatWhen(a.date, now);
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
@@ -71,12 +73,14 @@ ${teaser}</a>${also.map(renderAlso).join('')}</li>`;
 }
 
 const CSS = `
-:root{--bg:#EEF1F4;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
+--wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--hover:rgb(28 36 48/.04);
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#13171D;--surface:#1B2028;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;
---zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F}}
+@media (prefers-color-scheme:dark){:root{--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;
+--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;
+--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--hover:rgb(227 231 237/.05)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
@@ -88,26 +92,30 @@ header{padding:2.5rem .25rem 1.25rem}
 .reload{color:var(--accent);text-decoration:none;margin-left:.35rem}
 nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 86%,transparent);
 -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.filter{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:3px;border:0;border-radius:12px;
+.filter{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:3px;border:0;border-radius:12px;
 background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .filter input{position:absolute;opacity:0;pointer-events:none}
 .filter label{display:grid;place-items:center;min-height:44px;border-radius:9px;font:500 1rem/1.2 var(--serif);color:var(--muted);cursor:pointer}
 .filter input:checked+label{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
-body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"]),body:has(#f-welt:checked) .feed li:not([data-g~="welt"]){display:none}
+body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"]),body:has(#f-welt:checked) .feed li:not([data-g~="welt"]),
+body:has(#f-themen:checked) .feed li:not([data-g~="themen"]){display:none}
 .feed::after{display:block;padding:1rem;color:var(--muted)}
 body:has(#f-koeln:checked) .feed:not(:has([data-g~="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
 body:has(#f-welt:checked) .feed:not(:has([data-g~="welt"]))::after{content:"Heute keine Welt-Meldungen."}
-main{margin-top:1rem}
-.feed{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.feed li{border-top:1px solid var(--line);margin-top:-1px}
+body:has(#f-themen:checked) .feed:not(:has([data-g~="themen"]))::after{content:"Heute keine Themen-Meldungen."}
+main{margin-top:.5rem}
+.feed{list-style:none;margin:0 -1rem;padding:0}
+.feed li{border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0}
 .item{display:block;padding:.85rem 1rem 1rem;color:inherit;text-decoration:none}
-.item:active{background:var(--bg)}
+.item:active,.item:hover{background:var(--hover)}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .35rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
 .src-zeit{--c:var(--zeit)}.src-ksta{--c:var(--ksta)}.src-spiegel{--c:var(--spiegel)}
 .src-express{--c:var(--express)}.src-nyt{--c:var(--nyt)}.src-polizei{--c:var(--polizei)}
+.src-wdr{--c:var(--wdr)}.src-stadt{--c:var(--stadt)}.src-decoder{--c:var(--decoder)}.src-mac{--c:var(--mac)}.src-fuji{--c:var(--fuji)}
 .by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta time{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:.9rem;align-items:flex-start}
@@ -129,10 +137,13 @@ background:var(--accent);color:var(--surface);font:700 .8rem/1 var(--sans);verti
 a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
-@media (min-width:1000px){.wrap{max-width:72rem}
-.feed{display:grid;grid-template-columns:1fr 1fr}
-.feed::after{grid-column:1/-1}
-.feed li{border-top:0;margin-top:0;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}}
+@media (min-width:760px){.wrap{max-width:46rem}
+.feed{margin:0}
+.item,.also{border-radius:10px}
+.item{padding:1rem .9rem 1.1rem}
+.also{padding:0 .9rem .9rem}
+h3{font-size:1.2rem}
+.item img{width:104px;height:78px}}
 `;
 
 /** Ganze Seite als HTML-String, ohne JavaScript. */
@@ -169,13 +180,14 @@ export function renderPage({ sections, updatedAt }) {
 ${radio('alle', 'Alle', true)}
 ${radio('koeln', 'Köln')}
 ${radio('welt', 'Welt')}
+${radio('themen', 'Themen')}
 </fieldset></nav>
 <main>
 ${notice}<ol class="feed">
 ${items}
 </ol>
 </main>
-<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen und der Polizei Köln.</footer>
+<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
 </body>
 </html>

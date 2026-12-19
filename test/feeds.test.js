@@ -135,3 +135,34 @@ test('paidFromPage reads isAccessibleForFree', () => {
 test('author: e-mail addresses (Presseportal <author>) are not shown as author', () => {
   assert.ok(parseFeed(fx('polizei')).every((x) => x.author === null));
 });
+
+test('atom feeds (WDR) are read: title, link, teaser, date, highlight', () => {
+  const items = parseFeed(fx('wdr'));
+  assert.equal(items.length, 35);
+  const [a] = items;
+  assert.equal(a.title, 'Öko-Weihnachtsbäume unterstützen soziale Projekte');
+  assert.equal(a.link, 'https://www1.wdr.de/nrw/rheinland/bonn/weihnachtsbaeume-naturschutz-bonn-nala-eifel-100.html');
+  assert.match(a.teaser, /^Seit 40 Jahren organisiert der Bonner Verein/);
+  assert.equal(a.date, '2026-12-19T04:02:00.000Z');
+  assert.equal(items.filter((x) => x.top).length, 5);
+});
+
+test('image from the first <img> in the description (The Decoder, 9to5Mac)', () => {
+  assert.match(parseFeed(fx('decoder'))[0].image, /^https:\/\/the-decoder\.de\/wp-content\/uploads\//);
+  assert.match(parseFeed(fx('mac'))[0].image, /^https:\/\/9to5mac\.com\/wp-content\/uploads\//);
+});
+
+test('Fuji Rumors: the "Join Now … Community" line is not part of the teaser', () => {
+  for (const a of parseFeed(fx('fuji'))) assert.ok(!/Join Now/i.test(a.teaser), a.teaser);
+  assert.match(parseFeed(fx('fuji'))[0].teaser, /^Here are the first images/);
+});
+
+test('Stadt Köln: a teaser that is only a date is dropped', () => {
+  assert.equal(parseFeed(fx('stadt')).find((a) => a.title.startsWith('Bezirksregierung')).teaser, '');
+});
+
+test('9to5Mac images are requested small (?w=240), with entities in the URL decoded', () => {
+  for (const a of parseFeed(fx('mac')).filter((x) => x.image)) {
+    assert.match(a.image, /^https:\/\/9to5mac\.com\/[^?]+\?w=240$/, a.image);
+  }
+});

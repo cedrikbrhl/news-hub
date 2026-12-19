@@ -155,8 +155,29 @@ test('duplicate story: both source labels, "Auch bei" link outside the main link
   assert.ok(html.includes('.feed:not(:has([data-g~="koeln"]))'));
 });
 
-test('desktop: wider page with two columns from 1000px', () => {
+test('flat list like a social feed: no card frame, full width on the phone, one column on desktop', () => {
   const html = page();
-  assert.match(html, /@media \(min-width:1000px\)\{\.wrap\{max-width:72rem\}/);
-  assert.match(html, /\.feed\{display:grid;grid-template-columns:1fr 1fr/);
+  assert.ok(html.includes('.feed{list-style:none;margin:0 -1rem;padding:0}'));
+  assert.ok(!/\.feed\{[^}]*border-radius/.test(html));
+  assert.match(html, /@media \(min-width:760px\)\{\.wrap\{max-width:46rem\}/);
+  assert.ok(!html.includes('grid-template-columns:1fr 1fr'));
+});
+
+test('fourth filter "Themen" with its own empty notice', () => {
+  const html = page();
+  assert.ok(html.includes('<input type="radio" name="f" id="f-themen"><label for="f-themen">Themen</label>'));
+  assert.ok(html.includes('grid-template-columns:repeat(4,1fr)'));
+  assert.ok(html.includes('body:has(#f-themen:checked) .feed li:not([data-g~="themen"])'));
+  assert.ok(html.includes('Heute keine Themen-Meldungen.'));
+});
+
+test('colours for the new sources', () => {
+  const html = page();
+  for (const k of ['wdr', 'stadt', 'decoder', 'mac', 'fuji']) assert.ok(html.includes(`.src-${k}{--c:var(--${k})}`), k);
+});
+
+test('English titles: only a short label (1–2 words) becomes the kicker', () => {
+  assert.equal(splitKicker('Just saw Avengers: Doomsday? Here’s how to read it', 'en').kicker, null);
+  assert.equal(splitKicker('RUMOR: Fujifilm GFX180 Coming First Half 2027', 'en').kicker, 'RUMOR');
+  assert.equal(splitKicker('Weihnachten im TV: Stadelmanns Lieblingsfilm', 'de').kicker, 'Weihnachten im TV');
 });

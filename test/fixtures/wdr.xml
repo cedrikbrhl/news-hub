@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:app="http://www.wdr.de/rss/1.0/modules/app/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title>Rheinland - WDR.de</title>
+  <link rel="alternate" type="text/html" href="https://www1.wdr.de/nrw/rheinland/uebersicht-rheinland-100.html" />
+  <link rel="self" href="https://www1.wdr.de/nrw/rheinland/uebersicht-rheinland-100.feed" />
+  <updated>2026-12-19T04:02:00Z</updated>
+  <dc:date>2026-12-19T04:02:00Z</dc:date>
+  <app:tags>Nachrichten, Rheinland, Köln, Bonn, Düsseldorf, Leverkusen, Rhein-Erft Kreis, Rhein-Sieg-Kreis, 53129, 53111, 53123, 53127, 53121, 53113, 53115, 53119, 53117, 53225, 53229, 53227, 53175, 53173, 53179, 53125, 53177, 40221, 40219, 40225, 40223, 40217, 40237, 40212, 40211, 40477, 40476, 40721, 40239, 40235, 40233, 40231, 40227, 40215, 40213, 40229, 40591, 40210, 40479, 40468, 40474, 40472, 40470, 40625, 40627, 40599, 40597, 40547, 40593, 40589, 40595, 40629, 40489, 40545, 40549, 50997, 50968, 50672, 50678, 50937, 50823, 50668, 50674, 50931, 51107, 51065, 51143, 51145, 51067, 51069, 51147, 51149, 51061, 51103, 51109, 51105, 51063, 50667, 50933, 50999, 50827, 50739, 50859, 50679, 50939, 50825, 50737, 50677, 50996, 50670, 50858, 50767, 50676, 50735, 50969, 50829, 50765, 50935, 50769, 50733, 51381, 51371, 51379, 51375, 51373, 51377, 50126, 50127, 50129, 50169, 50170, 50171, 50189, 50181, 50374, 50389, 50321, 50354, 50226, 50259, 53840, 53842, 53844, 53721, 53797, 53809, 53783, 53757, 53773, 53639, 51570, 53819, 53804, 53604, 53343, 53340, 53359, 53913, 53347, 53859, 53332</app:tags>
+  <entry>
+    <title>Öko-Weihnachtsbäume unterstützen soziale Projekte</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/weihnachtsbaeume-naturschutz-bonn-nala-eifel-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/weihnachtsbaeume-naturschutz-bonn-nala-eifel-100.html</id>
+    <updated>2026-12-19T04:02:00Z</updated>
+    <published>2026-12-19T04:02:00Z</published>
+    <content type="html">Seit 40 Jahren organisiert der Bonner Verein NaLa e.V. die Weihnachtsbaumaktion. Er unterstützt damit Natur und soziale Projekte.</content>
+    <summary>Seit 40 Jahren organisiert der Bonner Verein NaLa e.V. die Weihnachtsbaumaktion. Er unterstützt damit Natur und soziale Projekte.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-19T04:02:00Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:1191f7d1-380b-4b88-b0ba-3ff173e166a9</dc:identifier>
+    <app:tags>Weihnachtsbäume, Naturschutz, Bonn, Eifel. Nala e.V.</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8965106030628315722</app:componentid>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>ChatGPT und Co.: Funktionieren KI-Klagen vor Gericht?</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/ki-klage-beschwerde-recht-gericht-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/ki-klage-beschwerde-recht-gericht-100.html</id>
+    <updated>2026-12-19T04:00:00Z</updated>
+    <published>2026-12-19T04:00:00Z</published>
+    <content type="html">Wer KI nutzen möchte, um Klagen, Beschwerden oder Anträge zu formulieren, sollte vorsichtig sein. Darauf muss man achten.</content>
+    <summary>Wer KI nutzen möchte, um Klagen, Beschwerden oder Anträge zu formulieren, sollte vorsichtig sein. Darauf muss man achten.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-19T04:00:00Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:7b4e3410-c0da-472a-a30d-4e34a67afcc1</dc:identifier>
+    <app:tags>Künstliche Intelligenz, KI, Gericht, Klage, Beschwerde, Recht</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8965106030628315722</app:componentid>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>3. Liga: Viktoria Köln bleibt Drittliga-Spitzenreiter</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/fussball/dritte-liga/bericht-viktoria-mannheim-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/fussball/dritte-liga/bericht-viktoria-mannheim-100.html</id>
+    <updated>2026-12-18T20:33:00Z</updated>
+    <published>2026-12-18T21:07:04Z</published>
+    <content type="html">Viktoria Köln bleibt auch über die Weihnachtspause Spitzenreiter der 3. Liga. Ein glanzloser Sieg gegen Mannheim reichte dafür.</content>
+    <summary>Viktoria Köln bleibt auch über die Weihnachtspause Spitzenreiter der 3. Liga. Ein glanzloser Sieg gegen Mannheim reichte dafür.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T21:07:04Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:392050d8-3dc9-4b59-99d4-1c1d02038f2a</dc:identifier>
+    <app:tags>Fußball, 3. Liga, 18. Spieltag, Viktoria Köln, Waldhof Mannheim</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Nächstes Traditionsgeschäft in Kölner City schließt</title>
+    <link rel="alternate" href="https://www1.wdr.de/wirtschaft/koeln-einzelhandel-naechstes-traditionsgeschaeft-schliesst-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/wirtschaft/koeln-einzelhandel-naechstes-traditionsgeschaeft-schliesst-100.html</id>
+    <updated>2026-12-18T19:14:00Z</updated>
+    <published>2026-12-18T19:26:37Z</published>
+    <content type="html">Kämpgen auf der Hohe Straße macht dicht. Dahinter steckt ein Trend - und der Einzelhandel in der Kölner Innenstadt in einer Krise.</content>
+    <summary>Kämpgen auf der Hohe Straße macht dicht. Dahinter steckt ein Trend - und der Einzelhandel in der Kölner Innenstadt in einer Krise.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T19:26:37Z</dc:date>
+    <dc:type>Nachricht - Wirtschaft</dc:type>
+    <dc:identifier>urn:uuid:7697dffa-1e32-45d2-9008-e088eb7a6b7f</dc:identifier>
+    <app:tags>Planung-IA, Köln, Einzelhandel, Schuhgeschäft, Kämpgen, Traditionsgeschäft, Stadtmarketing, City</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Anwohner singen in Bonn Adventslieder am Bahnübergang</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/bahnschranke-weihnachtslieder-singen-nachbarschaft-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/bahnschranke-weihnachtslieder-singen-nachbarschaft-100.html</id>
+    <updated>2026-12-18T19:09:00Z</updated>
+    <published>2026-12-18T21:01:53Z</published>
+    <content type="html">An Bonner Bahnübergängen dauert es oft länger. Da hatte eine Wohngemeinschaft die Idee, die Wartezeit mit Singen zu verkürzen.</content>
+    <summary>An Bonner Bahnübergängen dauert es oft länger. Da hatte eine Wohngemeinschaft die Idee, die Wartezeit mit Singen zu verkürzen.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T21:01:53Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:3c7b5668-1969-44ee-9b99-a5f72a17e6c9</dc:identifier>
+    <app:tags>Bonn, Bahnschranke, Warten, Weinachtslieder, Nachbarschaft</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Politiker von CDU, FDP und AfD feiern zusammen in Köln</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/aerger-koelner-politik-wegen-afd-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/aerger-koelner-politik-wegen-afd-100.html</id>
+    <updated>2026-12-18T18:59:00Z</updated>
+    <published>2026-12-18T19:00:16Z</published>
+    <content type="html">Eine Weihnachtsfeier von CDU- und FDP-Politikern mit AfD-Gästen sorgt für Kritik. Mehrere Politiker äußern sich.</content>
+    <summary>Eine Weihnachtsfeier von CDU- und FDP-Politikern mit AfD-Gästen sorgt für Kritik. Mehrere Politiker äußern sich.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T19:00:16Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:42967a6b-9a4c-4351-9cce-3b67f38ec408</dc:identifier>
+    <app:tags>Weihnachtsfeier, AfD, CDU, FDP, Köln, Zusammenarbeit, Diskussion, Kritik</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Nordbrücke wieder für Radfahrer und Fußgänger frei</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/nordbruecke-fahrrad-fussgaenger-rampe-bonn100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/nordbruecke-fahrrad-fussgaenger-rampe-bonn100.html</id>
+    <updated>2026-12-18T17:46:00Z</updated>
+    <published>2026-12-18T17:47:33Z</published>
+    <content type="html">Der Auftrag für den Ersatzbau der Vorlandbrücke ist vergeben. Und seit Donnerstagabend ist die Nordbrücke auch wieder geöffnet.</content>
+    <summary>Der Auftrag für den Ersatzbau der Vorlandbrücke ist vergeben. Und seit Donnerstagabend ist die Nordbrücke auch wieder geöffnet.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T17:47:33Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:998ca213-b58e-41de-9f47-ffdb4e93630c</dc:identifier>
+    <app:tags>Fahrradturm, Nordbrücke, Bonn, Baustelle, Fußgänger, Fahrradrampe</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Tote Frau in Kölner Wohnung - Mann festgenommen</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/tote-frau-gefunden-ehrenfeld-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/tote-frau-gefunden-ehrenfeld-100.html</id>
+    <updated>2026-12-18T17:46:00Z</updated>
+    <published>2026-12-18T17:46:16Z</published>
+    <content type="html">Nachbarn hatten Hilfeschreie aus der Wohnung gehört und den Notarzt gerufen.</content>
+    <summary>Nachbarn hatten Hilfeschreie aus der Wohnung gehört und den Notarzt gerufen.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T17:46:16Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:1f43b161-d41d-4cb0-8aa0-4ac7927a69ef</dc:identifier>
+    <app:tags>Tote Frau, Köln, Neuehrenfeld, Polizei, gefunden</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8464945429257742898</app:componentid>
+    <app:componenttitle>Mehr aus dem Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Bundesliga: Kölns Tom Krauß vor Rückkehr nach Mainz</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/fc-koeln/fc-koeln-mikey-moore-tom-krauss-fsv-mainz-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/fc-koeln/fc-koeln-mikey-moore-tom-krauss-fsv-mainz-100.html</id>
+    <updated>2026-12-18T09:26:00Z</updated>
+    <published>2026-12-18T17:44:55Z</published>
+    <content type="html">Abwehr oder Sechser? Bei Kölns Tom Krauß ist das keine Entweder-oder-Frage. Am Samstag geht es für ihn zurück zum FSV Mainz 05.</content>
+    <summary>Abwehr oder Sechser? Bei Kölns Tom Krauß ist das keine Entweder-oder-Frage. Am Samstag geht es für ihn zurück zum FSV Mainz 05.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T17:44:55Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:94428fa4-b0bb-45f0-bc94-9f5dfebdbc72</dc:identifier>
+    <app:tags>Fußball, 1. FC Köln, Tom Krauß. Zieler, Moore, El Mala, Bundesliga, Feedmanager, Newsticker</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>6828832083462976740</app:componentid>
+    <app:componenttitle>Sport aus der Region</app:componenttitle>
+    <app:highlight>ja</app:highlight>
+  </entry>
+  <entry>
+    <title>Bayer Leverkusen bestätigt "eigenmächtige Kontrollen"</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/bayer-leverkusen/bayer-leverkusen-besiktas-kontrollen-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/bayer-leverkusen/bayer-leverkusen-besiktas-kontrollen-100.html</id>
+    <updated>2026-12-17T13:24:00Z</updated>
+    <published>2026-12-17T15:56:00Z</published>
+    <content type="html">Bei Bayer Leverkusen hat es im Spiel gegen Besiktas Istanbul "eigenmächtige Kontrollen" der Fans im Stadion gegeben.</content>
+    <summary>Bei Bayer Leverkusen hat es im Spiel gegen Besiktas Istanbul "eigenmächtige Kontrollen" der Fans im Stadion gegeben.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-17T15:56:00Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:73f8c9c7-1f8e-4e9b-9440-680cf0406b0a</dc:identifier>
+    <app:tags>Fußball, Europa League, Bayer Leverkusen, Newsticker, Feedmanager, Besiktas, Kontrollen</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>6828832083462976740</app:componentid>
+    <app:componenttitle>Sport aus der Region</app:componenttitle>
+    <app:highlight>ja</app:highlight>
+  </entry>
+  <entry>
+    <title>CHL: Kölner Haie scheitern an Frölunda Göteborg</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/eishockey/koelner-haie-froelunda-goeteborg-rueckspiel-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/eishockey/koelner-haie-froelunda-goeteborg-rueckspiel-100.html</id>
+    <updated>2026-12-16T06:26:00Z</updated>
+    <published>2026-12-16T06:26:55Z</published>
+    <content type="html">Die Kölner Haie sind im Viertelfinale der CHL ausgeschieden. Gegen Frölunda Göteborg war das Unterzahlspiel der Knackpunkt.</content>
+    <summary>Die Kölner Haie sind im Viertelfinale der CHL ausgeschieden. Gegen Frölunda Göteborg war das Unterzahlspiel der Knackpunkt.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-16T06:26:55Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:79e46dec-0451-47d7-8e65-7f5bf1ceba6c</dc:identifier>
+    <app:tags>Feedmanager, Champions Hockey League, Viertelfinale, Kölner Haie, Frölunda Göteborg</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>6828832083462976740</app:componentid>
+    <app:componenttitle>Sport aus der Region</app:componenttitle>
+    <app:highlight>ja</app:highlight>
+  </entry>
+  <entry>
+    <title>Düsseldorf bekommt Hallenhockey-WM</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/hallenhockey-wm-deutschand-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/hallenhockey-wm-deutschand-100.html</id>
+    <updated>2026-12-18T15:53:00Z</updated>
+    <published>2026-12-18T17:45:50Z</published>
+    <content type="html">Hallenhockey ist ein Nischensport. Dennoch freut sich Düsseldorf, Anfang 2029 die Weltmeisterschaften ausrichten zu dürfen.</content>
+    <summary>Hallenhockey ist ein Nischensport. Dennoch freut sich Düsseldorf, Anfang 2029 die Weltmeisterschaften ausrichten zu dürfen.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T17:45:50Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:23b169ad-4b40-468a-aedb-cfcdf6676e25</dc:identifier>
+    <app:tags>Hallenhockey, DHB,</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>6828832083462976740</app:componentid>
+    <app:componenttitle>Sport aus der Region</app:componenttitle>
+    <app:highlight>ja</app:highlight>
+  </entry>
+  <entry>
+    <title>Hass-Duell neu aufgelegt: Fortuna trifft auf RW Essen</title>
+    <link rel="alternate" href="https://www1.wdr.de/sport/fortuna-duesseldorf/fortuna-duesseldorf-rw-essen-anreise-fans-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/sport/fortuna-duesseldorf/fortuna-duesseldorf-rw-essen-anreise-fans-100.html</id>
+    <updated>2026-12-18T10:28:00Z</updated>
+    <published>2026-12-18T10:28:20Z</published>
+    <content type="html">12.000 RWE-Fans, NHL-Stars und Weihnachtsmarktbesucher: Die Polizei bereitet sich in Düsseldorf auf einen besonderen Einsatz vor.</content>
+    <summary>12.000 RWE-Fans, NHL-Stars und Weihnachtsmarktbesucher: Die Polizei bereitet sich in Düsseldorf auf einen besonderen Einsatz vor.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T10:28:20Z</dc:date>
+    <dc:type>Nachricht - Sport</dc:type>
+    <dc:identifier>urn:uuid:487e734c-fa6d-4a0e-99af-96015094203b</dc:identifier>
+    <app:tags>Düsseldorf, Fortuna Düsseldorf, Rot-Weiss Essen, Derby, NHL, Verkehr</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>6828832083462976740</app:componentid>
+    <app:componenttitle>Sport aus der Region</app:componenttitle>
+    <app:highlight>ja</app:highlight>
+  </entry>
+  <entry>
+    <title>Weiße Weihnachten 2026: So stehen die Chancen für NRW</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/wetter/aktuell/nrw-wetter-advent-weihnachten-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/wetter/aktuell/nrw-wetter-advent-weihnachten-100.html</id>
+    <updated>2026-12-14T11:53:00Z</updated>
+    <published>2026-12-14T15:49:00Z</published>
+    <content type="html">Das NRW-Wetter bleibt mild - erst mal. Weihnachten könnte es kühler werden - wie stehen die Chancen für Schnee?</content>
+    <summary>Das NRW-Wetter bleibt mild - erst mal. Weihnachten könnte es kühler werden - wie stehen die Chancen für Schnee?</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-14T15:49:00Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:9b2e69d6-1524-423a-b7f8-1065c087acbc</dc:identifier>
+    <app:tags>Wetter, Advent, NRW, Weihnachten, Kälte, Kältewelle, Regen, mild, Glatteis</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Wetter aktuell: Gibt es heute Schnee in NRW?</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/wetter/heute-schnee-in-nrw-schneefall-sauerland-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/wetter/heute-schnee-in-nrw-schneefall-sauerland-100.html</id>
+    <updated>2026-12-09T07:50:00Z</updated>
+    <published>2026-12-09T12:36:26Z</published>
+    <content type="html">Der Mittwochmorgen hat in NRW oft mit Regen - teils gefrierendem Regen - begonnen. Ob und wo heute mit Schnee zu rechnen ist.</content>
+    <summary>Der Mittwochmorgen hat in NRW oft mit Regen - teils gefrierendem Regen - begonnen. Ob und wo heute mit Schnee zu rechnen ist.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-09T12:36:26Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:5b0aea49-2f0b-4e0b-9513-92f827d80b8f</dc:identifier>
+    <app:tags>Schnee, NRW, Schneefall, Sauerland, Gefrierender Regen, Frost, Glatteis</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Wetter-Warnung: Glatteis und Eisregen in Teilen von NRW</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/wetter/glatteis-kaelte-winter-wetter-nrw-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/wetter/glatteis-kaelte-winter-wetter-nrw-100.html</id>
+    <updated>2026-12-08T07:39:00Z</updated>
+    <published>2026-12-09T12:36:26Z</published>
+    <content type="html">Im Sauerland, Siegerland und Oberbergischen warnt der DWD vor Glätte und Glatteis. Gleichzeitig gibt es Stau im Berufsverkehr.</content>
+    <summary>Im Sauerland, Siegerland und Oberbergischen warnt der DWD vor Glätte und Glatteis. Gleichzeitig gibt es Stau im Berufsverkehr.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-09T12:36:26Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:be214d85-ff5a-4efc-bb6b-a2cf6c4193f0</dc:identifier>
+    <app:tags>NRW, Wetter, Glätte, Winter, DWD, Glatteis</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>KI-Assistent SAM: Flughafen Düsseldorf testet Avatar</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/duesseldorf/ki-assistent-flughafen-duesseldorf-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/duesseldorf/ki-assistent-flughafen-duesseldorf-100.html</id>
+    <updated>2026-12-18T13:40:00Z</updated>
+    <published>2026-12-18T17:05:59Z</published>
+    <content type="html">Am Flughafen Düsseldorf beantwortet ein &lt;abbr title="Künstliche Intelligenz"&gt;KI&lt;/abbr&gt;-Avatar Fragen zu Flug und &lt;span lang="en"&gt;Gate&lt;/span&gt;, doch viele Reisende kennen ihn noch gar nicht.</content>
+    <summary>Am Flughafen Düsseldorf beantwortet ein KI-Avatar Fragen zu Flug und Gate, doch viele Reisende kennen ihn noch gar nicht.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T17:05:59Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:c7df1936-be29-44c9-8a8f-6d5cec91566c</dc:identifier>
+    <app:tags>KI-Assistent, Künstliche Intelligenz, Flughafen Düsseldorf, SAM, Self-Service, Self-Bag-Drop, Weihnachtsferien, Fliegen</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>TikToker füllt in Bonn Schlagloch mit Beton</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/tiktok-schlagloch-bonn-beton100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/tiktok-schlagloch-bonn-beton100.html</id>
+    <updated>2026-12-18T10:59:00Z</updated>
+    <published>2026-12-18T10:59:15Z</published>
+    <content type="html">Mit Schnellbeton, Küchenmixer und bloßen Händen flickt ein Bonner auf eigene Faust ein Schlagloch. Sein TikTok geht viral.</content>
+    <summary>Mit Schnellbeton, Küchenmixer und bloßen Händen flickt ein Bonner auf eigene Faust ein Schlagloch. Sein TikTok geht viral.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T10:59:15Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:857d95b5-6d45-4549-a16c-719043e35f34</dc:identifier>
+    <app:tags>TikTok, Schlagloch, Bonn, Straßenschäden, Verkehr, viral, Gymnasium, Video, marode Infrastruktur</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Nordbrücke Bonn: Bund fördert Verkehrsprojekte</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/verkehrsministerium-foerderurkunde-digitalisierungsprojekte-nordbruecke-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/verkehrsministerium-foerderurkunde-digitalisierungsprojekte-nordbruecke-100.html</id>
+    <updated>2026-12-17T19:06:00Z</updated>
+    <published>2026-12-17T19:06:32Z</published>
+    <content type="html">Fünf Millionen Euro für weniger Stau rund um Bonn: Der Bund fördert zwölf digitale Verkehrs-Projekte in der Region.</content>
+    <summary>Fünf Millionen Euro für weniger Stau rund um Bonn: Der Bund fördert zwölf digitale Verkehrs-Projekte in der Region.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-17T19:06:32Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:f6b862ee-fb4f-4cf1-8b8d-dda10ae2196d</dc:identifier>
+    <app:tags>Digitalisierungsprojekte, Förderung, Förderurkunden, Bonn, Verkehrsministerium, Verkehr, Nordbrücke,</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Weihnachtspakete 2026: Bis wann abgeben? DHL-Frist</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/duesseldorf/stress-weihnachten-pakete-dhl-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/duesseldorf/stress-weihnachten-pakete-dhl-100.html</id>
+    <updated>2026-12-18T17:27:00Z</updated>
+    <published>2026-12-18T18:03:44Z</published>
+    <content type="html">Im DHL-Paketzentrum in Düsseldorf werden gerade doppelt so viele Pakete sortiert, wie sonst. So kommt euer Paket rechtzeitig an.</content>
+    <summary>Im DHL-Paketzentrum in Düsseldorf werden gerade doppelt so viele Pakete sortiert, wie sonst. So kommt euer Paket rechtzeitig an.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T18:03:44Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:ea922cd9-a307-4265-b50f-02583ccb6e9d</dc:identifier>
+    <app:tags>Weihnachten, Weihnachtspakete, DHL, Deutsche Post, Paketzustellung, Düsseldorf, Dormagen, Verbraucherzentrale, Online-Shopping, Weihnachtsgeschenke, Widerrufsrecht</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8204803049419521039</app:componentid>
+    <app:componenttitle>Mehr aus den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Sexualstraftäter flüchtet in Kölner Innenstadt</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/sexualtaeter-forensik-koeln-freigang-gefluechtet-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/sexualtaeter-forensik-koeln-freigang-gefluechtet-100.html</id>
+    <updated>2026-12-18T16:45:00Z</updated>
+    <published>2026-12-19T06:27:05Z</published>
+    <content type="html">Ein Sexualstraftäter ist am Freitagmittag in Köln bei einem Freigang geflüchtet. Die Fahndung verlief bisher ohne Erfolg.</content>
+    <summary>Ein Sexualstraftäter ist am Freitagmittag in Köln bei einem Freigang geflüchtet. Die Fahndung verlief bisher ohne Erfolg.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-19T06:27:05Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:e8b4e1f5-1db6-4f15-b5b6-620dc798b16d</dc:identifier>
+    <app:tags>Sexualtäter, geflüchtet, Köln, Forensik, LVR</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8204803049419521039</app:componentid>
+    <app:componenttitle>Mehr aus den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Herr der Ringe: Filmkonzerte in Köln und Oberhausen</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/herr-der-ringe-konzert-koeln-2026-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/herr-der-ringe-konzert-koeln-2026-100.html</id>
+    <updated>2026-12-18T16:22:00Z</updated>
+    <published>2026-12-18T16:23:56Z</published>
+    <content type="html">Zum 25. Kinojubiläum von "Herr der Ringe" spielt das WDR Sinfonieorchester die preisgekrönte Filmmusik live zum Film.</content>
+    <summary>Zum 25. Kinojubiläum von "Herr der Ringe" spielt das WDR Sinfonieorchester die preisgekrönte Filmmusik live zum Film.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T16:23:56Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:4159b59c-c133-4c45-aa80-d55d4cc42fe4</dc:identifier>
+    <app:tags>Herr der Ringe, Köln, Konzert, 2026, Lanxess-Arena</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8204803049419521039</app:componentid>
+    <app:componenttitle>Mehr aus den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Gaby Köster: Betrüger nutzte ihren Namen für Spenden</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/gaby-koester-spendenaufruf-betrug-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/gaby-koester-spendenaufruf-betrug-100.html</id>
+    <updated>2026-12-18T15:28:00Z</updated>
+    <published>2026-12-18T15:28:34Z</published>
+    <content type="html">Nachdem die Komikerin Gaby Köster öffentlich über finanzielle Probleme gesprochen hatte, erstellte ein Betrüger eine Spendenseite.</content>
+    <summary>Nachdem die Komikerin Gaby Köster öffentlich über finanzielle Probleme gesprochen hatte, erstellte ein Betrüger eine Spendenseite.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-12-18T15:28:34Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:a8fb0551-93c7-4487-8e43-2f13c4241956</dc:identifier>
+    <app:tags>Köln, Gaby Köster, Polizei, Betrug, Spendenaufruf</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>8204803049419521039</app:componentid>
+    <app:componenttitle>Mehr aus den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus Bonn</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/bonn/uebersicht-bonn-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/bonn/uebersicht-bonn-100.html</id>
+    <updated>2026-04-20T23:21:33Z</updated>
+    <published>2026-04-20T23:21:33Z</published>
+    <content type="html">News aus der Bundesstadt Bonn am Rhein, bekannt als Geburtsstadt Beethovens, als Sitz großer Unternehmen und als UN-Standort. Hier leben mehr als 300.000 Menschen.</content>
+    <summary>News aus der Bundesstadt Bonn am Rhein, bekannt als Geburtsstadt Beethovens, als Sitz großer Unternehmen und als UN-Standort. Hier leben mehr als 300.000 Menschen.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-20T23:21:33Z</dc:date>
+    <dc:type>Nachricht - Bonn</dc:type>
+    <dc:identifier>urn:uuid:37016678-b8b3-4aa1-946b-234cd9a583b1</dc:identifier>
+    <app:tags>Bonn, Kreise und Städte, Bad Godesberg, Beuel, Hardtberg, Alt-Godesberg, Friesdorf, Godesberg-Nord, Godesberg-Villenviertel, Heiderhof, Hochkreuz, Lannesdorf, Mehlem, Muffendorf, Pennenfeld, Plittersdorf, Rüngsdorf, Schweinheim, Beuel-Mitte, Beuel-Ost, Geislar, Hoholz, Holtorf, Holzlar, Küdinghoven, Limperich, Oberkassel, Pützchen/Bechlinghoven, Ramersdorf, Schwarzrheindorf/Vilich-Rheindorf, Vilich, Vilich-Müldorf, Auerberg, Castell, Bonn-Zentrum, Buschdorf, Dottendorf, Dransdorf, Endenich, Graurheindorf, Gronau, Ippendorf, Kessenich, Lessenich/Meßdorf, Poppelsdorf, Röttgen, Bonn-Südstadt, Tannenbusch, Ückesdorf, Venusberg, Bonn-Weststadt, Brüser Berg, Duisdorf, Hardthöhe, Lengsdorf, 53129, 53111, 53123, 53127, 53121, 53113, 53115, 53119, 53117, 53225, 53229, 53227, 53175, 53173, 53179, 53125, 53177</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus Düsseldorf</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/duesseldorf/uebersicht-duesseldorf-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/duesseldorf/uebersicht-duesseldorf-100.html</id>
+    <updated>2026-04-20T23:25:04Z</updated>
+    <published>2026-04-20T23:25:04Z</published>
+    <content type="html">Aktuelle News aus der Landeshauptstadt von NRW, bekannt für Rheinturm, Kö, Karneval und die Altstadt am Rhein. Alles rund um Fortuna, Flughafen, Japantag, Messe und mehr.</content>
+    <summary>Aktuelle News aus der Landeshauptstadt von NRW, bekannt für Rheinturm, Kö, Karneval und die Altstadt am Rhein. Alles rund um Fortuna, Flughafen, Japantag, Messe und mehr.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-20T23:25:04Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:36be3e43-91d7-4683-8422-200da084583e</dc:identifier>
+    <app:tags>Düsseldorf, Landeshauptstadt, Übersicht, Übersichtsseite, Überblick</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus Köln</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/uebersicht-koeln-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/uebersicht-koeln-100.html</id>
+    <updated>2019-08-13T09:44:00Z</updated>
+    <published>2026-04-20T23:17:11Z</published>
+    <content type="html">Aktuelle News aus der größten Stadt in NRW und Karnevalshochburg am Rhein, bekannt für Dom, Kölsch und 1. FC Köln. Alles rund um KVB, Flughafen, Messe und Kölner Haie.</content>
+    <summary>Aktuelle News aus der größten Stadt in NRW und Karnevalshochburg am Rhein, bekannt für Dom, Kölsch und 1. FC Köln. Alles rund um KVB, Flughafen, Messe und Kölner Haie.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-20T23:17:11Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:f6de69d9-71c1-486a-9ca5-203b4257e254</dc:identifier>
+    <app:tags>Köln, Kreise und Städte, Nachrichten, Ehrenfeld, Chorweiler, Kalk, Lindenthal, Mülheim, Lindenthal, Nippes, Porz, Rodenkirchen, Blumenberg, Heimersdorf, Roggendorf/Thenhoven, Lindweiler, Seeberg, Esch/Auweiler, Merkenich, Volkhoven/Weiler, Fühlingen, Pesch, Worringen, Bickendorf, Ossendorf, Bocklemünd/Mengenich, Neuehrenfeld, Vogelsang, Köln-Altstadt/Nord, Deutz, Köln-Neustadt/Süd, Köln-Altstadt/Süd, Köln-Neustadt/Nord, Brück, Ostheim, Humboldt/Gremberg, Merheim, Rath/Heumar, Höhenberg, Neubrück, Vingst, Braunsfeld, Sülz, Junkersdorf, Lövenich, Weiden, Klettenberg, Müngersdorf, Widdersdorf, Buchforst, Dünnwald, Höhenhaus, Buchheim, Flittard, Dellbrück, Holweide, Stammheim, Bilderstöckchen, Niehl, Riehl, Longerich, Weidenpesch, Mauenheim, Eil, Elsdorf, Ensen, Finkenberg, Gremberghoven, Grengel, Langel, Libur, Lind, Poll, Urbach, Wahn, Wahnheide, Westhoven, Zündorf, Bayenthal, Godorf, Hahnwald, Immendorf, Marienburg, Meschenich, Raderberg, Raderthal, Rondorf, Sürth, Weiß, Zollstock, 50997, 50968, 50672, 50678, 50937, 50823, 50668, 50674, 50931, 51107, 51065, 51143, 51145, 51067, 51069, 51147, 51149, 51061, 51103, 51109, 51105, 51063, 50667, 50933, 50999, 50827, 50739, 50859, 50679, 50939, 50825, 50737, 50677, 50996, 50670, 50858, 50767, 50676, 50735, 50969, 50829, 50765, 50935, 50769, 50733</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus Leverkusen</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/leverkusen/uebersicht-leverkusen-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/leverkusen/uebersicht-leverkusen-100.html</id>
+    <updated>2026-04-30T06:34:45Z</updated>
+    <published>2026-04-30T06:34:45Z</published>
+    <content type="html">Aktuelle News aus der Stadt am Rhein, die nicht ohne Pharmakonzern Bayer, Fußballclub und Schloss Morsbroich zu denken ist. Alles rund um die Dauerbaustelle Rheinbrücke.</content>
+    <summary>Aktuelle News aus der Stadt am Rhein, die nicht ohne Pharmakonzern Bayer, Fußballclub und Schloss Morsbroich zu denken ist. Alles rund um die Dauerbaustelle Rheinbrücke.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-30T06:34:45Z</dc:date>
+    <dc:type>Nachricht - Leverkusen</dc:type>
+    <dc:identifier>urn:uuid:228e25d4-3ea6-44b5-ac23-a5b71a6ae256</dc:identifier>
+    <app:tags>Leverkusen, Kreise und Städte, Wiesdorf, Manfort, Rheindorf, Hitdorf, Opladen, Küppersteg, Bürrig, Quettingen, Bergisch Neukirchen, Schlebusch, Steinbüchel, Lützenkirchen, Alkenrath, 51381, 51371, 51379, 51375, 51373, 51377</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus dem Rhein-Erft-Kreis</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/rhein-erft-kreis/uebersicht-rhein-erft-kreis-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/rhein-erft-kreis/uebersicht-rhein-erft-kreis-100.html</id>
+    <updated>2026-04-29T15:23:28Z</updated>
+    <published>2026-04-29T15:23:28Z</published>
+    <content type="html">Aktuelle News aus den Städten an Rhein und Erft, bekannt für Tagebau und RWE, Barockschlösser, Phantasialand und das Naherholungsgebiet Naturpark Rheinland.</content>
+    <summary>Aktuelle News aus den Städten an Rhein und Erft, bekannt für Tagebau und RWE, Barockschlösser, Phantasialand und das Naherholungsgebiet Naturpark Rheinland.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-29T15:23:28Z</dc:date>
+    <dc:type>Nachricht - Rhein-Erft-Kreis</dc:type>
+    <dc:identifier>urn:uuid:2ffb7e08-5a86-469a-8818-3282c9bf5572</dc:identifier>
+    <app:tags>Rhein-Erft-Kreis, Kreise und Städte, Brühl, Frechen, Kerpen, Bergheim, Erftstadt, Elsdorf, Hürth, Pulheim, Wesseling, Bedburg, 50126, 50127, 50129, 50169, 50170, 50171, 50189, 50181, 50374, 50389, 50321, 50354, 50226, 50259</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Aktuelles und Geschichten aus dem Rhein-Sieg-Kreis</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/rheinland/rhein-sieg-kreis/uebersicht-rhein-sieg-kreis-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/rheinland/rhein-sieg-kreis/uebersicht-rhein-sieg-kreis-100.html</id>
+    <updated>2026-04-30T06:20:22Z</updated>
+    <published>2026-04-30T06:20:22Z</published>
+    <content type="html">Aktuelle News aus dem Rhein-Sieg-Kreis, einem der bevölkerungsreichsten Landkreise Deutschlands, bekannt unter anderem für Burgen und das Siebengebirge samt Drachenfels.</content>
+    <summary>Aktuelle News aus dem Rhein-Sieg-Kreis, einem der bevölkerungsreichsten Landkreise Deutschlands, bekannt unter anderem für Burgen und das Siebengebirge samt Drachenfels.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-30T06:20:22Z</dc:date>
+    <dc:type>Nachricht - Rhein-Sieg-Kreis</dc:type>
+    <dc:identifier>urn:uuid:8ecaaa23-433e-4820-9d97-15915b2b381c</dc:identifier>
+    <app:tags>Rhein-Sieg-Kreis, Kreise und Städte, Alfter, Bad Honnef, Bornheim, Eitorf, Hennef, Königswinter, Lohmar, Meckenheim, Much, Neunkirchen-Seelscheid, Niederkassel, Rheinbach, Ruppichteroth, Sankt Augustin, Siegburg, Swisttal, Troisdorf, Wachtberg, Windeck, 53840, 53842, 53844, 53721, 53797, 53809, 53783, 53757, 53773, 53639, 51570, 53819, 53804, 53604, 53343, 53340, 53359, 53913, 53347, 53859, 53332</app:tags>
+    <app:teasertyp>spaltenteaser</app:teasertyp>
+    <app:componenttitle>Zu den Kreisen und Städten</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Lokalzeit aus Bonn - Alle Videos</title>
+    <link rel="alternate" href="https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-bonn/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBCb25u/" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-bonn/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBCb25u/</id>
+    <updated>2020-11-25T13:40:46Z</updated>
+    <published>2020-11-25T13:40:46Z</published>
+    <content type="html">Aktuelle und vergangene Sendungen der Lokalzeit aus Bonn in der ARD Mediathek.</content>
+    <summary>Aktuelle und vergangene Sendungen der Lokalzeit aus Bonn in der ARD Mediathek.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2020-11-25T13:40:46Z</dc:date>
+    <dc:type>Nachricht - ARD Mediathek</dc:type>
+    <dc:identifier>urn:uuid:6596fa64-55ab-49e5-9f86-5dcef9c3ada0</dc:identifier>
+    <app:tags>Videos, Mediathek, Sendereihe, Übersicht, WDR Channel, ARD-MT-Link, Lokalzeit aus Bonn</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Lokalzeit aus Düsseldorf - Alle Videos</title>
+    <link rel="alternate" href="https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-duesseldorf/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBEdWVzc2VsZG9yZg/" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-duesseldorf/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBEdWVzc2VsZG9yZg/</id>
+    <updated>2020-11-25T13:47:05Z</updated>
+    <published>2020-11-25T13:47:05Z</published>
+    <content type="html">Aktuelle und vergangene Sendungen der Lokalzeit aus Düsseldorf in der ARD Mediathek.</content>
+    <summary>Aktuelle und vergangene Sendungen der Lokalzeit aus Düsseldorf in der ARD Mediathek.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2020-11-25T13:47:05Z</dc:date>
+    <dc:type>Nachricht - ARD Mediathek</dc:type>
+    <dc:identifier>urn:uuid:68169033-0d1b-4673-8b67-6e6f04341d03</dc:identifier>
+    <app:tags>Videos, Mediathek, Sendereihe, Übersicht, WDR Channel, ARD-MT-Link, Lokalzeit aus Düsseldorf</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Lokalzeit aus Köln - Alle Videos</title>
+    <link rel="alternate" href="https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-koeln/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBLb2Vsbg/" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www.ardmediathek.de/wdr/sendung/lokalzeit-aus-koeln/Y3JpZDovL3dkci5kZS9tZWRpYXRoZWsvTG9rYWx6ZWl0IGF1cyBLb2Vsbg/</id>
+    <updated>2020-11-25T13:48:49Z</updated>
+    <published>2020-11-25T13:48:49Z</published>
+    <content type="html">Aktuelle und vergangene Sendungen der Lokalzeit aus Köln in der ARD Mediathek.</content>
+    <summary>Aktuelle und vergangene Sendungen der Lokalzeit aus Köln in der ARD Mediathek.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2020-11-25T13:48:49Z</dc:date>
+    <dc:type>Nachricht - ARD Mediathek</dc:type>
+    <dc:identifier>urn:uuid:831281f9-56f0-4199-9cc4-7d2521ed403a</dc:identifier>
+    <app:tags>Videos, Mediathek, Sendereihe, Übersicht, WDR Channel, ARD-MT-Link, Lokalzeit aus Köln</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>WhatsApp-Kanal für Köln und Bonn: Jetzt abonnieren</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/koeln/whatsapp-kanal-koeln-bonn-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/koeln/whatsapp-kanal-koeln-bonn-100.html</id>
+    <updated>2025-09-21T12:55:00Z</updated>
+    <published>2026-04-21T10:28:33Z</published>
+    <content type="html">Auf dem &lt;span lang="en"&gt;WhatsApp&lt;/span&gt;-Kanal versorgen wir dich mit den wichtigsten Infos und schönen Geschichten rund um Köln und Bonn.</content>
+    <summary>Auf dem WhatsApp-Kanal versorgen wir dich mit den wichtigsten Infos und schönen Geschichten rund um Köln und Bonn.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-04-21T10:28:33Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:96c13cf9-d60d-4aa6-a783-202bd1b1d376</dc:identifier>
+    <app:tags>Whatsapp-Kanal Südwestfalen,</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>WhatsApp-Kanal für Düsseldorf und Niederrhein: Jetzt abonnieren</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/duesseldorf/whatsapp-kanal-duesseldorf-niederrhein-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/duesseldorf/whatsapp-kanal-duesseldorf-niederrhein-100.html</id>
+    <updated>2026-01-19T09:05:00Z</updated>
+    <published>2026-05-09T10:48:29Z</published>
+    <content type="html">Auf dem &lt;span lang="en"&gt;WhatsApp&lt;/span&gt;-Kanal versorgen wir dich mit den wichtigsten Infos und schönen Geschichten rund um Düsseldorf und vom Niederrhein.</content>
+    <summary>Auf dem WhatsApp-Kanal versorgen wir dich mit den wichtigsten Infos und schönen Geschichten rund um Düsseldorf und vom Niederrhein.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-05-09T10:48:29Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:eef54afd-0e50-4bc0-b6de-111c4f94ee6e</dc:identifier>
+    <app:tags>Whatsapp-Kanal, Düsseldorf, Niederrhein</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+  <entry>
+    <title>Für euch in NRW: Der Whatsapp-Kanal von WDR</title>
+    <link rel="alternate" href="https://www1.wdr.de/nrw/wdr-aktuell-whatsapp-kanal-100.html" />
+    <author>
+      <name>WDR</name>
+    </author>
+    <id>https://www1.wdr.de/nrw/wdr-aktuell-whatsapp-kanal-100.html</id>
+    <updated>2026-08-10T18:23:00Z</updated>
+    <published>2026-08-10T18:23:12Z</published>
+    <content type="html">Nachrichten vom WDR  gibts auch bei &lt;span lang="en"&gt;Whatsapp&lt;/span&gt;. Auf unserem Kanal erfahrt ihr alles, was wichtig ist für NRW – aus dem &lt;span lang="en"&gt;Newsroom&lt;/span&gt; direkt auf euer Handy.</content>
+    <summary>Nachrichten vom WDR  gibts auch bei Whatsapp. Auf unserem Kanal erfahrt ihr alles, was wichtig ist für NRW – aus dem Newsroom direkt auf euer Handy.</summary>
+    <dc:creator>WDR</dc:creator>
+    <dc:date>2026-08-10T18:23:12Z</dc:date>
+    <dc:type>Nachricht - Mein NRW</dc:type>
+    <dc:identifier>urn:uuid:11fa4113-73be-401c-9326-2a9a5e866bb0</dc:identifier>
+    <app:tags>WDR aktuell, Whatsapp, Kanal, Channel</app:tags>
+    <app:teasertyp>teaserstandard</app:teasertyp>
+    <app:componentid>-6999896557720254817</app:componentid>
+    <app:componenttitle>WDR-Angebote für das Rheinland</app:componenttitle>
+    <app:highlight>nein</app:highlight>
+  </entry>
+</feed>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	    
+	    
+	    
+	    
+	
+
+
+
+
+
+
+
+
+
+
+
