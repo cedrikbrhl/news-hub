@@ -85,7 +85,32 @@ const stripOts = (t) => t.replace(/^[^()]{1,40}\(ots\)\s*-\s*/, '');
 const stripJoin = (t) => t.replace(/^\W*Join Now\s*[–-]\s*[^.!?]*?Community\s*/i, '');
 /** Stadt Köln: Anreißer ist nur „18. Dezember 2026, 14:55“. */
 const noDateOnly = (t) => (/^\d{1,2}\. \p{L}+ \d{4}(, \d{1,2}:\d{2})?$/u.test(t) ? '' : t);
-const teaserOf = (raw) => noDateOnly(stripJoin(stripOts(cleanText(raw))));
+/** 9to5Mac: „more…“ ist nur der Weiterlesen-Link. */
+const stripMore = (t) => t.replace(/\s*more…$/, '');
+/**
+ * Manche Feeds kürzen selbst („… hat umgehend ...“). Dann enden wir am letzten ganzen Satz;
+ * gibt es keinen, bleibt der Text mit einem sauberen „…“ stehen.
+ */
+function endAtSentence(t) {
+  const cut = t.match(/\s*(\.\.\.|…)+$/);
+  if (!cut) return t;
+  const body = t.slice(0, cut.index);
+  // Kein Satzende: Punkt nach einem Einzelbuchstaben („z. B.“) oder nach einer Zahl,
+  // wenn ein Monat oder ein kleines Wort folgt („18. Dezember“, „3. bundesweite“). „December 31. Here“ endet dagegen.
+  const MONTH = /^\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b|^\s+\p{Ll}/u;
+  const isEnd = (m) => {
+    if (m[0][0] !== '.') return true;
+    const before = body.slice(0, m.index);
+    if (/(^|[\s(])\p{L}$/u.test(before)) return false;
+    if (/\d$/.test(before) && MONTH.test(body.slice(m.index + m[0].length))) return false;
+    return true;
+  };
+  const ends = [...body.matchAll(/[.!?][“”"»)]?(?=\s)/g)].filter(isEnd);
+  const last = ends.at(-1);
+  if (last && last.index > 40) return body.slice(0, last.index + last[0].length);
+  return `${body} …`;
+}
+const teaserOf = (raw) => endAtSentence(stripMore(noDateOnly(stripJoin(stripOts(cleanText(raw))))));
 
 /** Zeigt der Link auf einen echten Artikel und nicht nur auf eine Startseite? */
 function isArticleLink(link) {

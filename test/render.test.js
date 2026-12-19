@@ -223,3 +223,9 @@ test('filter bar like a feed app: plain text tabs in one row, a line below, no g
   assert.ok(html.includes('nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;'));
   assert.match(html, /nav\{[^}]*border-bottom:1px solid var\(--line\)/);
 });
+
+test('teasers are shown in full, never clamped', () => {
+  const html = page();
+  assert.ok(!html.includes('line-clamp'));
+  assert.ok(html.includes('.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}'));
+});

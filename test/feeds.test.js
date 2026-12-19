@@ -166,3 +166,30 @@ test('9to5Mac images are requested small (?w=240), with entities in the URL deco
     assert.match(a.image, /^https:\/\/9to5mac\.com\/[^?]+\?w=240$/, a.image);
   }
 });
+
+test('teasers the feed cut off end at the last full sentence, not mid-word (Polizei, Fuji Rumors)', () => {
+  for (const f of ['polizei', 'fuji']) {
+    for (const a of parseFeed(fx(f)).filter((x) => x.teaser)) {
+      assert.ok(!/\.\.\.$|[^ ]…$/.test(a.teaser), `${f}: ${a.teaser.slice(-60)}`);
+      // ganzer Satz – oder, wenn der Feed nur einen angefangenen Satz liefert, ein sauberes „ …“
+      assert.match(a.teaser, /([.!?“”"»)]| …)$/, `${f}: ${a.teaser.slice(-60)}`);
+    }
+  }
+  assert.match(parseFeed(fx('polizei')).find((a) => a.title.includes('Maßregelvollzug')).teaser, /in Porz untergebracht ist\.$/);
+  assert.ok(parseFeed(fx('fuji')).some((a) => a.teaser.endsWith('announced on December 31.')));
+});
+
+test('9to5Mac: the trailing "more…" link text is removed', () => {
+  for (const a of parseFeed(fx('mac'))) assert.ok(!/more…$/.test(a.teaser), a.teaser.slice(-40));
+});
+
+test('a cut-off teaser without any full sentence keeps its text and gets one "…"', () => {
+  const xml = '<rss><channel><item><title>T</title><link>https://x.de/a</link><description>Ein langer Satz ohne Ende und ohne Punkt der einfach weitergeht ...</description></item></channel></rss>';
+  assert.equal(parseFeed(xml)[0].teaser, 'Ein langer Satz ohne Ende und ohne Punkt der einfach weitergeht …');
+});
+
+test('a date like "(18. Dezember)" or "z. B." is no sentence end when shortening', () => {
+  const xml = (d) => `<rss><channel><item><title>T</title><link>https://x.de/a</link><description>${d}</description></item></channel></rss>`;
+  assert.equal(parseFeed(xml('Ein erster ganzer Satz mit genug Länge davor. Die Polizei hat in der Nacht auf Freitag (18. Dezember) z. B. umgehend ...'))[0].teaser,
+    'Ein erster ganzer Satz mit genug Länge davor.');
+});
