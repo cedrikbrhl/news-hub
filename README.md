@@ -23,3 +23,5 @@ Der Lauf hält sich selbst aktiv (GitHub würde geplante Läufe sonst nach 60 Ta
 Sind alle Quellen nicht erreichbar, bleibt die Seite vom Vortag stehen.
 
 Design und Plan: `docs/design.md`, `docs/plan.md`.
+
+Home-Bildschirm-Symbol: `static/apple-touch-icon.png`, erzeugt mit `python3 scripts/make-icon.py` (braucht Pillow und die Mac-Schrift Iowan Old Style). Großes „Z“ wie die Überschrift, darunter drei Feed-Zeilen in den Farben von Köln, Welt und Themen.

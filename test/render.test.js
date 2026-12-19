@@ -229,3 +229,9 @@ test('teasers are shown in full, never clamped', () => {
   assert.ok(!html.includes('line-clamp'));
   assert.ok(html.includes('.teaser{margin:.45rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}'));
 });
+
+test('browser bar colour matches the page background (light and dark)', () => {
+  const html = page();
+  assert.ok(html.includes('<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">'));
+  assert.ok(html.includes('<meta name="theme-color" content="#14181E" media="(prefers-color-scheme: dark)">'));
+});
