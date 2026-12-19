@@ -14,6 +14,28 @@ export function mixByRank(sections) {
   return out;
 }
 
+/** Technik und Umwelt sind Themen-Gruppen: in „Alle“ nur sparsam, unter ihrem Reiter vollständig. */
+export const TOPICS = ['technik', 'umwelt'];
+
+/**
+ * Nachrichten nach Wichtigkeit gemischt; von jeder Themen-Quelle stehen die besten `perSource` Artikel
+ * verteilt dazwischen (nach jeder `every`-ten Nachricht einer). Die übrigen Themen-Artikel kommen ans Ende
+ * und sind als `tabOnly` markiert: Sie erscheinen nur unter ihrem Reiter.
+ */
+export function mixFeed(sections, { every = 5, perSource = 2 } = {}) {
+  const isTopic = (s) => TOPICS.includes(s.group);
+  const news = mixByRank(sections.filter((s) => !isTopic(s)));
+  const topics = sections.filter(isTopic);
+  const shown = mixByRank(topics.map((s) => ({ ...s, articles: s.articles.slice(0, perSource) })));
+  const rest = mixByRank(topics.map((s) => ({ ...s, articles: s.articles.slice(perSource) }))).map((a) => ({ ...a, tabOnly: true }));
+  const out = [];
+  news.forEach((a, i) => {
+    out.push(a);
+    if ((i + 1) % every === 0 && shown.length) out.push(shown.shift());
+  });
+  return [...out, ...shown, ...rest];
+}
+
 /** Wörter, die in vielen Kölner Meldungen vorkommen und deshalb nichts über die Geschichte sagen. */
 const STOP = new Set(
   ('köln kölner kölnerin kölnerinnen kölns polizei jährige jähriger jährigen nach über eine einer einem einen sich wird werden ' +
@@ -37,6 +59,7 @@ export function mergeStories(items) {
       home.entry.also.push({ source: item.source, title: item.title, link: item.link, paid: item.paid });
       home.keys.add(item.source.key);
       if (!home.entry.groups.includes(item.source.group)) home.entry.groups.push(item.source.group);
+      if (!item.tabOnly) delete home.entry.tabOnly;
     } else {
       out.push({ entry: { ...item, also: [], groups: [item.source.group] }, words: w, keys: new Set([item.source.key]) });
     }

@@ -3,13 +3,14 @@ import { pathToFileURL } from 'node:url';
 import { parseFeed, dedupe, skipAds, paidFromPage } from './feeds.js';
 import { homeOrder, pickByOrder, ownFirst } from './order.js';
 import { renderPage } from './render.js';
+import { loadSide } from './side.js';
 
 const PER_SOURCE = 8;
 const DAY = 24 * 3600e3;
 /** Ältere Artikel (z. B. Dauer-Werbung für alte Spiegel+-Texte) fliegen raus. */
 const MAX_AGE = 3 * DAY;
 
-/** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Themen. */
+/** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Technik und Umwelt im Wechsel. */
 export const SOURCES = [
   { key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', feed: 'https://newsfeed.zeit.de/index',
     agency: (a) => /^https:\/\/www\.zeit\.de\/news\//.test(a.link),
@@ -30,11 +31,14 @@ export const SOURCES = [
   { key: 'stadt', name: 'Stadt Köln', short: 'Stadt Köln', group: 'koeln',
     feed: 'https://www.stadt-koeln.de/externe-dienste/rss/pressemeldungen.xml', limit: 5,
     skip: /^(Ämter und Stadtbezirke|Baustellen in den Stadtteilen)$/ },
-  { key: 'decoder', name: 'The Decoder', short: 'Decoder', group: 'themen', feed: 'https://the-decoder.de/feed/', limit: 5,
+  { key: 'decoder', name: 'The Decoder', short: 'Decoder', group: 'technik', feed: 'https://the-decoder.de/feed/', limit: 5,
     noImage: true /* nur Originale mit ca. 2,4 MB, keine kleinen Fassungen */ },
-  { key: 'mac', name: '9to5Mac', short: '9to5Mac', group: 'themen', lang: 'en', feed: 'https://9to5mac.com/feed/', limit: 5,
+  // taz nur „Ökologie“: das Ressort „Öko“ enthält auch Wirtschaft (Briefporto, Datenschutz …)
+  { key: 'taz', name: 'taz Ökologie', short: 'taz', group: 'umwelt', feed: 'https://taz.de/Oeko/Oekologie/!p4624;rss/', limit: 5 },
+  { key: 'mac', name: '9to5Mac', short: '9to5Mac', group: 'technik', lang: 'en', feed: 'https://9to5mac.com/feed/', limit: 5,
     skip: /9to5Mac Daily|\bdeals?\b/i },
-  { key: 'fuji', name: 'Fuji Rumors', short: 'Fuji Rumors', group: 'themen', lang: 'en', feed: 'https://www.fujirumors.com/feed/', limit: 5 },
+  { key: 'utopia', name: 'Utopia', short: 'Utopia', group: 'umwelt', feed: 'https://utopia.de/feed/', limit: 5 },
+  { key: 'fuji', name: 'Fuji Rumors', short: 'Fuji Rumors', group: 'technik', lang: 'en', feed: 'https://www.fujirumors.com/feed/', limit: 5 },
 ];
 
 async function orderFromHome(src, items, fetchText) {
@@ -116,13 +120,13 @@ export async function writeSite(dir, html) {
 }
 
 async function main() {
-  const sections = await buildSections(fetchText);
+  const [sections, side] = await Promise.all([buildSections(fetchText), loadSide(fetchText)]);
   if (allFailed(sections)) {
     console.error('Keine Zeitung erreichbar – Seite wird nicht ersetzt.');
     process.exitCode = 1;
     return;
   }
-  await writeSite('dist', renderPage({ sections, updatedAt: new Date() }));
+  await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel`}`);
 }
 

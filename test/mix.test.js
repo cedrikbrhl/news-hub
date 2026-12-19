@@ -83,3 +83,35 @@ test('mergeStories: a third source of the same story joins the first entry', () 
   assert.deepEqual(out[0].also.map((a) => a.source.key), ['express', 'zeit']);
   assert.deepEqual(out[0].groups, ['koeln', 'welt']);
 });
+
+import { mixFeed } from '../src/mix.js';
+
+test('mixFeed: news by rank, the top 2 of each Technik/Umwelt source spread in after every 5th news item', () => {
+  const out = mixFeed([sec('a', 'welt', 10), sec('b', 'koeln', 10), sec('t', 'technik', 4), sec('u', 'umwelt', 3)]);
+  const ids = out.map((x) => x.id);
+  assert.equal(ids.indexOf('t1'), 5);
+  assert.equal(ids.indexOf('u1'), 11);
+  assert.equal(ids.indexOf('t2'), 17);
+  assert.equal(ids.indexOf('u2'), 23);
+  assert.ok(out.slice(0, 24).every((x) => !x.tabOnly));
+});
+
+test('mixFeed: the other Technik/Umwelt articles come last and only show under their tab', () => {
+  const out = mixFeed([sec('a', 'welt', 10), sec('b', 'koeln', 10), sec('t', 'technik', 4), sec('u', 'umwelt', 3)]);
+  assert.deepEqual(out.slice(-3).map((x) => [x.id, x.tabOnly]), [['t3', true], ['u3', true], ['t4', true]]);
+  assert.equal(out.length, 27);
+});
+
+test('mixFeed: few news items, the visible topic articles still come before the tab-only ones', () => {
+  const out = mixFeed([sec('a', 'welt', 2), sec('t', 'technik', 3)]);
+  assert.deepEqual(out.map((x) => [x.id, !!x.tabOnly]), [['a1', false], ['a2', false], ['t1', false], ['t2', false], ['t3', true]]);
+});
+
+test('mergeStories: an entry is only tab-only if every merged article is', () => {
+  const [e] = mergeStories([
+    it('decoder', 'technik', 'Apple stellt neues Siri-Modell vor', { tabOnly: true }),
+    it('spiegel', 'welt', 'Apple stellt Siri-Modell vor'),
+  ]);
+  assert.ok(!e.tabOnly);
+  assert.deepEqual(e.groups, ['technik', 'welt']);
+});

@@ -95,7 +95,7 @@ test('failed sources are named once above the list', () => {
 test('home screen icon; header bar with name, round reload button and theme switch', () => {
   const html = page();
   assert.ok(html.includes('<link rel="apple-touch-icon" href="apple-touch-icon.png">'));
-  assert.match(html, /<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">Z<\/span>Zeitungsschau<\/p><div class="tools">/);
+  assert.match(html, /<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N<\/span>News Hub<\/p><div class="tools">/);
   assert.match(html, /<a class="tool reload" href="\.\/" aria-label="Neu laden" title="Neu laden"><svg[^>]*aria-hidden="true">/);
   // Ohne Skript bleibt der Schalter versteckt, die Seite folgt dann der Systemeinstellung.
   assert.match(html, /<button class="tool theme" type="button" hidden aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg class="i-moon"[^>]*>.*<\/svg><svg class="i-sun"[^>]*>.*<\/svg><\/button>/);
@@ -197,11 +197,50 @@ test('flat list like a social feed: no card frame, full width on the phone, one 
   assert.ok(!html.includes('grid-template-columns:1fr 1fr'));
 });
 
-test('fourth filter "Themen" with its own empty notice', () => {
+test('filters Technik and Umwelt instead of Themen, each with its own empty notice', () => {
   const html = page();
-  assert.ok(html.includes('<input type="radio" name="f" id="f-themen"><label for="f-themen">Themen</label>'));
-  assert.ok(html.includes('body:has(#f-themen:checked) .feed li:not([data-g~="themen"])'));
-  assert.ok(html.includes('Heute keine Themen-Meldungen.'));
+  assert.ok(!html.includes('themen'));
+  for (const [id, label] of [['technik', 'Technik'], ['umwelt', 'Umwelt']]) {
+    assert.ok(html.includes(`<input type="radio" name="f" id="f-${id}"><label for="f-${id}">${label}</label>`), id);
+    assert.ok(html.includes(`body:has(#f-${id}:checked) .feed li:not([data-g~="${id}"])`), id);
+    assert.ok(html.includes(`Heute keine ${label}-Meldungen.`), id);
+  }
+});
+
+test('Technik/Umwelt: only the top 2 per source under "Alle", the rest under their tab', () => {
+  const topic = sec({ key: 'decoder', short: 'Decoder', group: 'technik',
+    articles: [1, 2, 3].map((i) => art({ id: `d${i}`, title: `Decoder Nummer${i} Meldung${i}`, link: `https://d.de/${i}` })),
+    more: [art({ id: 'd4', title: 'Decoder Weiteres Viertes', link: 'https://d.de/4' })] });
+  const html = page([sec(), topic]);
+  assert.match(html, /<li data-g="technik"><a class="item" href="https:\/\/d\.de\/1">/);
+  assert.match(html, /<li data-g="technik"><a class="item" href="https:\/\/d\.de\/2">/);
+  assert.match(html, /<li data-g="technik" data-tab><a class="item" href="https:\/\/d\.de\/3">/);
+  assert.match(html, /<li data-g="technik" data-tab><a class="item" href="https:\/\/d\.de\/4">/);
+  assert.ok(html.includes('body:has(#f-alle:checked) .feed li[data-tab]'));
+  assert.ok(html.includes('body:has(#f-alle:checked) .more:not(:has(li:not([data-tab])))'));
+});
+
+test('new name "News Hub" in title, brand and home-screen name', () => {
+  const html = page();
+  assert.ok(!html.includes('Zeitungsschau'));
+  assert.ok(html.includes('<title>News Hub – Samstag, 19. Dezember</title>'));
+  assert.ok(html.includes('<meta name="apple-mobile-web-app-title" content="News Hub">'));
+});
+
+test('side column: hidden unless the screen is wide, then filters left and Köln info right', () => {
+  const html = page();
+  assert.ok(html.includes('.side{display:none}'));
+  const wide = html.slice(html.indexOf('@media (min-width:1180px)'));
+  assert.ok(html.includes('@media (min-width:1180px)'));
+  assert.ok(wide.includes('.wrap{max-width:84rem;display:grid;grid-template-columns:10rem minmax(0,52rem) 16rem;column-gap:2.5rem;justify-content:center}'));
+  assert.ok(wide.includes('.filter{flex-direction:column'));
+  assert.ok(wide.includes('.side{display:block;grid-column:3'));
+});
+
+test('side column only when there is something to show', () => {
+  assert.ok(!page().includes('<aside'));
+  const html = renderPage({ sections: [sec()], updatedAt: NOW, side: { weather: null, air: { index: 21, label: 'gut', pm25: 3.3, no2: 11 }, rhine: null } });
+  assert.match(html, /<aside class="side" aria-label="Köln heute">[\s\S]*Luftqualität[\s\S]*<\/aside>/);
 });
 
 test('colours for the new sources', () => {

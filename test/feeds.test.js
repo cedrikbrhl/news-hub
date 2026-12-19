@@ -193,3 +193,9 @@ test('a date like "(18. Dezember)" or "z. B." is no sentence end when shortening
   assert.equal(parseFeed(xml('Ein erster ganzer Satz mit genug Länge davor. Die Polizei hat in der Nacht auf Freitag (18. Dezember) z. B. umgehend ...'))[0].teaser,
     'Ein erster ganzer Satz mit genug Länge davor.');
 });
+
+test('teaser falls back to content:encoded when a feed has no description (Utopia)', () => {
+  const xml = `<rss><channel><item><title>T</title><link>https://u.de/a</link>
+<content:encoded><![CDATA[<p>Was du beachten solltest und wie gesund Salat ist.</p>]]></content:encoded></item></channel></rss>`;
+  assert.equal(parseFeed(xml)[0].teaser, 'Was du beachten solltest und wie gesund Salat ist.');
+});

@@ -19,6 +19,8 @@ const FILES = {
   'https://the-decoder.de/feed/': 'decoder.xml',
   'https://9to5mac.com/feed/': 'mac.xml',
   'https://www.fujirumors.com/feed/': 'fuji.xml',
+  'https://taz.de/Oeko/Oekologie/!p4624;rss/': 'taz.xml',
+  'https://utopia.de/feed/': 'utopia.xml',
 };
 const SPIEGEL_FIRST = parseFeed(fx('spiegel.xml'))[0].link;
 const fakeFetch = async (url) => {
@@ -30,10 +32,10 @@ const NOW = new Date('2026-12-19T09:00:00+01:00');
 const build = (f = fakeFetch, now = NOW) => buildSections(f, now);
 const get = (sections, key) => sections.find((s) => s.key === key);
 
-test('eleven sources in mixing order: news first, topics last', async () => {
+test('thirteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
   const sections = await build();
-  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei', 'wdr', 'stadt', 'decoder', 'mac', 'fuji']);
-  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'koeln', 'themen', 'themen', 'themen']);
+  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'polizei', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji']);
+  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik']);
   assert.ok(sections.every((s) => !s.error));
 });
 
@@ -45,8 +47,8 @@ test('newspapers bring 8 articles each', async () => {
 });
 
 test('SOURCES have names and short labels', () => {
-  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei', 'WDR', 'Stadt Köln', 'Decoder', '9to5Mac', 'Fuji Rumors']);
-  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', '9to5Mac', 'Fuji Rumors']);
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Polizei', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors']);
+  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Polizei Köln', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors']);
 });
 
 test('polizei: at most 5, only from the last 24 hours, newest first', async () => {
@@ -178,4 +180,15 @@ test('zeit: articles from the printed edition (zeit.de/YYYY/NN/…) count as pai
   const all = [...z.articles, ...z.more];
   assert.equal(all.find((a) => a.link === printLink).paid, true);
   assert.ok(all.filter((a) => a.link !== printLink).every((a) => a.paid === null));
+});
+
+test('Umwelt: taz Ökologie and Utopia, both German, Utopia with teaser and image', async () => {
+  const sections = await build();
+  const taz = get(sections, 'taz'), uto = get(sections, 'utopia');
+  assert.ok(taz.articles.length > 0 && taz.articles.length <= 5);
+  assert.ok(uto.articles.length > 0 && uto.articles.length <= 5);
+  assert.equal(taz.name, 'taz Ökologie');
+  assert.equal(uto.lang, 'de');
+  assert.ok(uto.articles[0].teaser.length > 20, uto.articles[0].teaser);
+  assert.ok(uto.articles[0].image);
 });

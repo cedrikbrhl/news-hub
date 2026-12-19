@@ -1,4 +1,5 @@
-import { mixByRank, mergeStories } from './mix.js';
+import { mixByRank, mixFeed, mergeStories, TOPICS } from './mix.js';
+import { renderSide } from './side.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -64,13 +65,13 @@ function renderItem(a, now) {
   const also = a.also ?? [];
   const groups = a.groups ?? [src.group];
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
-  return `<li data-g="${esc(groups.join(' '))}"><a class="item" href="${esc(a.link)}">
+  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
 <div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
 ${teaser}</a></li>`;
 }
 
-const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
+const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
 const darkRules = (sel) => `${sel}{${DARK_VARS}}
 ${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 ${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
@@ -79,10 +80,19 @@ ${sel} .i-moon{display:none}${sel} .i-sun{display:block}`;
 const DARK = `@media (prefers-color-scheme:dark){${darkRules(':root:not([data-theme=light])')}}
 ${darkRules(':root[data-theme=dark]')}`;
 
+/** Reiter unter „Alle“; Technik und Umwelt zeigen dort nur ihre besten Artikel (siehe mixFeed). */
+const GROUPS = [['koeln', 'Köln'], ['welt', 'Welt'], ['technik', 'Technik'], ['umwelt', 'Umwelt']];
+const FILTER_CSS = [
+  GROUPS.map(([g]) => `body:has(#f-${g}:checked) .feed li:not([data-g~="${g}"]),body:has(#f-${g}:checked) .more:not(:has([data-g~="${g}"]))`).join(',\n')
+    + ',\nbody:has(#f-alle:checked) .feed li[data-tab],body:has(#f-alle:checked) .more:not(:has(li:not([data-tab]))){display:none}',
+  '.feed-main::after{display:block;padding:1rem;color:var(--muted)}',
+  ...GROUPS.map(([g, label]) => `body:has(#f-${g}:checked) .feed-main:not(:has([data-g~="${g}"]))::after{content:"Heute keine ${label}-Meldungen."}`),
+].join('\n');
+
 const CSS = `
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
---wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--hover:rgb(28 36 48/.04);--read:#8D97A4;
+--wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
 ${DARK}
@@ -118,14 +128,7 @@ font:600 .95rem/1 var(--sans);color:var(--muted);cursor:pointer}
 .filter label:hover{color:var(--ink)}
 .filter input:checked+label{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 .filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
-body:has(#f-koeln:checked) .feed li:not([data-g~="koeln"]),body:has(#f-welt:checked) .feed li:not([data-g~="welt"]),
-body:has(#f-themen:checked) .feed li:not([data-g~="themen"]),
-body:has(#f-koeln:checked) .more:not(:has([data-g~="koeln"])),body:has(#f-welt:checked) .more:not(:has([data-g~="welt"])),
-body:has(#f-themen:checked) .more:not(:has([data-g~="themen"])){display:none}
-.feed-main::after{display:block;padding:1rem;color:var(--muted)}
-body:has(#f-koeln:checked) .feed-main:not(:has([data-g~="koeln"]))::after{content:"Heute keine Köln-Meldungen."}
-body:has(#f-welt:checked) .feed-main:not(:has([data-g~="welt"]))::after{content:"Heute keine Welt-Meldungen."}
-body:has(#f-themen:checked) .feed-main:not(:has([data-g~="themen"]))::after{content:"Heute keine Themen-Meldungen."}
+${FILTER_CSS}
 .more{margin-top:2.25rem}
 .more-head{display:flex;align-items:center;gap:.75rem;margin:0;font:600 1.15rem/1.2 var(--serif)}
 .more-head::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -141,7 +144,7 @@ main{margin-top:.5rem}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
 .src-zeit{--c:var(--zeit)}.src-ksta{--c:var(--ksta)}.src-spiegel{--c:var(--spiegel)}
 .src-express{--c:var(--express)}.src-nyt{--c:var(--nyt)}.src-polizei{--c:var(--polizei)}
-.src-wdr{--c:var(--wdr)}.src-stadt{--c:var(--stadt)}.src-decoder{--c:var(--decoder)}.src-mac{--c:var(--mac)}.src-fuji{--c:var(--fuji)}
+.src-wdr{--c:var(--wdr)}.src-stadt{--c:var(--stadt)}.src-decoder{--c:var(--decoder)}.src-mac{--c:var(--mac)}.src-fuji{--c:var(--fuji)}.src-taz{--c:var(--taz)}.src-utopia{--c:var(--utopia)}
 .by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta time{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:.9rem;align-items:flex-start}
@@ -180,6 +183,29 @@ h3{font-size:1.25rem;line-height:1.32}
 .item .head{grid-column:1}
 .item .pic{grid-column:2;grid-row:2/span 2}
 .item .teaser{grid-column:1}}
+.side{display:none}
+.box{padding:1.1rem 0 1.2rem;border-bottom:1px solid var(--line)}
+.box:first-child{padding-top:.2rem}
+.box h2{margin:0 0 .65rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
+.now{display:flex;align-items:baseline;gap:.6rem;margin:0}
+.temp{font:600 2rem/1 var(--serif);letter-spacing:-.01em}
+.today{margin:.5rem 0 0;font-size:.9rem}
+.days{list-style:none;margin:.6rem 0 0;padding:0;font-size:.85rem}
+.days li{display:grid;grid-template-columns:1.8rem 1fr auto;gap:.5rem;padding:.2rem 0}
+.dname{font-weight:600}.dtext{color:var(--muted)}.dtemp{font-variant-numeric:tabular-nums}
+.small{margin:.5rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
+.aqi{align-self:center;padding:.2rem .6rem;border-radius:999px;font:600 .95rem/1.2 var(--sans);color:var(--q);background:color-mix(in srgb,var(--q) 14%,transparent)}
+.aqi-1,.aqi-2{--q:var(--polizei)}.aqi-3{--q:var(--utopia)}.aqi-4,.aqi-5,.aqi-6{--q:var(--stadt)}
+.credit{margin:1rem 0 0;color:var(--muted);font-size:.72rem;line-height:1.4}
+@media (min-width:1180px){
+.wrap{max-width:84rem;display:grid;grid-template-columns:10rem minmax(0,52rem) 16rem;column-gap:2.5rem;justify-content:center}
+header{grid-column:2/-1}
+nav{grid-column:1;grid-row:2;align-self:start;position:sticky;top:1.5rem;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.filter{flex-direction:column;gap:.15rem;margin:0;overflow:visible}
+.filter label{min-height:40px}
+main{grid-column:2;grid-row:2;margin-top:0}
+.side{display:block;grid-column:3;grid-row:2;align-self:start;position:sticky;top:1.5rem}
+footer{grid-column:2}}
 `;
 
 const MORE_MAX = 40;
@@ -190,11 +216,11 @@ const stamp = (a) => (a.date ? Date.parse(a.date) : 0);
  * Doppelte Geschichten werden über beide Teile hinweg zusammengefasst; der obere Eintrag gewinnt.
  */
 function splitEntries(sections) {
-  const main = mixByRank(sections);
+  const main = mixFeed(sections);
   const more = mixByRank(sections.map((s) => ({ ...s, articles: s.more ?? [] })))
     .sort((a, b) => stamp(b) - stamp(a))
     .slice(0, MORE_MAX)
-    .map((a) => ({ ...a, isMore: true }));
+    .map((a) => ({ ...a, isMore: true, ...(TOPICS.includes(a.source.group) && { tabOnly: true }) }));
   const all = mergeStories([...main, ...more]);
   return { main: all.filter((e) => !e.isMore), more: all.filter((e) => e.isMore) };
 }
@@ -227,7 +253,7 @@ const THEME_SCRIPT = `(function () {
 })();`;
 
 /** Ganze Seite als HTML-String; ein kleines Skript nur für den Hell/Dunkel-Schalter. */
-export function renderPage({ sections, updatedAt }) {
+export function renderPage({ sections, updatedAt, side }) {
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
@@ -255,29 +281,27 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Zeitungsschau">
+<meta name="apple-mobile-web-app-title" content="News Hub">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<title>Zeitungsschau – ${esc(weekday)}, ${esc(day)}</title>
+<title>News Hub – ${esc(weekday)}, ${esc(day)}</title>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>${CSS}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">Z</span>Zeitungsschau</p><div class="tools">${TOOLS}</div></div>
+<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${TOOLS}</div></div>
 <h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
 </header>
 <nav><fieldset class="filter"><legend class="sr">Quellen filtern</legend>
 ${radio('alle', 'Alle', true)}
-${radio('koeln', 'Köln')}
-${radio('welt', 'Welt')}
-${radio('themen', 'Themen')}
+${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
 </fieldset></nav>
 <main>
 ${notice}<ol class="feed feed-main">
@@ -285,6 +309,7 @@ ${items}
 </ol>${moreHtml}
 <p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
 </main>
+${renderSide(side)}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
 <script>${THEME_SCRIPT}</script>

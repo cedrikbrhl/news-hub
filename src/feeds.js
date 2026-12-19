@@ -128,7 +128,7 @@ function fromRss(item) {
     id: idOf(item, link),
     title: stripReportNo(cleanText(item.title)),
     link,
-    teaser: teaserOf(item.description),
+    teaser: teaserOf(item.description ?? item['content:encoded']),
     image: smallImage(imageOf(item)),
     paid: paidOf(item),
     author: authorOf(item),

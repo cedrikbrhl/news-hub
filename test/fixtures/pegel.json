@@ -1,0 +1,17 @@
+{
+  "shortname": "W",
+  "longname": "WASSERSTAND ROHDATEN",
+  "unit": "cm",
+  "equidistance": 15,
+  "currentMeasurement": {
+    "timestamp": "2026-12-19T09:45:00+01:00",
+    "value": 264.0,
+    "stateMnwMhw": "normal",
+    "stateNswHsw": "normal"
+  },
+  "gaugeZero": {
+    "unit": "m. ü. NHN",
+    "value": 35.038,
+    "validFrom": "2019-11-01"
+  }
+}
