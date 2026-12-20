@@ -82,8 +82,16 @@ test('kicker is shown above the shortened headline', () => {
   assert.match(html, /<p class="kicker">Krankenkassenreform<\/p><h3>Ärzteverband warnt vor Überforderung/);
 });
 
-test('headlines are never hyphenated', () => {
-  assert.ok(!page().includes('hyphens:auto'));
+test('long words are hyphenated in headlines only (Cedrik, 20.12.2026); teasers stay unbroken, iOS split them too often', () => {
+  const html = page();
+  assert.ok(html.includes('h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}'));
+  assert.ok(!/\.teaser[^{]*\{[^}]*hyphens:auto/.test(html));
+  assert.ok(!html.includes('hyphens:manual'));
+  assert.ok(html.includes('<html lang="de">'));
+});
+
+test('headlines balance their lines so no line is left oddly short', () => {
+  assert.match(page(), /h3\{[^}]*text-wrap:balance/);
 });
 
 test('failed sources are named once above the list', () => {

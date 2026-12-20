@@ -159,7 +159,8 @@ main{margin-top:.5rem}
 .row{display:flex;gap:.9rem;align-items:flex-start}
 .head{flex:1;min-width:0}
 .kicker{margin:0 0 .1rem;font:600 .85rem/1.3 var(--sans);color:var(--muted)}
-h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;hyphens:manual;text-wrap:pretty}
+h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;text-wrap:balance}
+h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
 .item:visited .paid,.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
 .pic{position:relative;flex:none;align-self:start;margin-top:.1rem;border-radius:8px;overflow:hidden;line-height:0}
 .item img{display:block;width:76px;height:76px;object-fit:cover;background:var(--line)}
