@@ -45,3 +45,7 @@ Nachrangige Quellen (`LAST` in `src/mix.js`, 20.12.2026, Cedrik: „Express nich
 - `static/manifest.webmanifest` legt fest, dass alles unter /news-hub/ zur App gehört (start_url und scope `./`). So erscheint in der Home-Bildschirm-App keine Browser-Leiste mehr, auch wenn ein Icon von einer Unterseite gespeichert wurde.
 - `static/sw.js` ist ein Zwischenspeicher: Seiten kommen immer zuerst frisch aus dem Netz. Nur ohne Netz (oder nach mehr als 4 Sekunden Wartezeit) erscheint der zuletzt gespeicherte Stand. Artikel und Bilder anderer Seiten fasst er nicht an. Getestet in `test/offline.test.js`.
 - Überschriften nutzen `text-wrap:pretty` statt `balance`: Die Zeilen werden gefüllt, nur ein einzelnes Schlusswort wird vermieden.
+
+## Reihenfolge der Quellen bei gemeinsamen Geschichten (seit 20.12.2026)
+
+KStA zuerst (immer kostenlos), dann Welt, dann Zeit, dann alle übrigen, Express zuletzt (`rank` in `src/mix.js`). Das gilt für die Hauptquelle und die Zeile „Auch bei“. Die Quellen-Liste bleibt alphabetisch.

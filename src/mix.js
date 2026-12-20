@@ -1,6 +1,11 @@
 /** Quellen, die nur nachrangig zählen (Cedrik, 20.12.2026: „Express nicht als erste Quelle nehmen, die anderen bevorzugen“). */
 export const LAST = new Set(['express']);
 
+// Reihenfolge bei gemeinsamen Geschichten (Cedrik, 20.12.2026): „ksta als erstes, weil der immer kostenlos ist.
+// Dann welt, dann zeit dann express“. Nicht genannte Quellen stehen zwischen Zeit und Express.
+const FIRST = ['ksta', 'diewelt', 'zeit'];
+export const rank = (key) => (LAST.has(key) ? FIRST.length + 1 : FIRST.includes(key) ? FIRST.indexOf(key) : FIRST.length);
+
 /**
  * Eine Liste aus allen Quellen: erst der wichtigste Artikel jeder Quelle, dann jeweils der zweite usw.
  * So bleibt die Gewichtung der Redaktionen erhalten und keine Quelle drängt die anderen nach unten.
@@ -67,8 +72,8 @@ export function mergeStories(items) {
     }
     const w = words(item.title);
     const home = out.find((p) => !p.keys.has(item.source.key) && sharedCount(p.words, w) >= 2);
-    if (home && LAST.has(home.entry.source.key) && !LAST.has(item.source.key)) {
-      // Eine bevorzugte Quelle übernimmt die Geschichte; die nachrangige rückt unter „Auch bei“.
+    if (home && rank(item.source.key) < rank(home.entry.source.key)) {
+      // Die bevorzugte Quelle übernimmt die Geschichte; die bisherige rückt unter „Auch bei“.
       const old = home.entry;
       home.entry = { ...item, also: [{ source: old.source, title: old.title, link: old.link, paid: old.paid }, ...old.also], groups: old.groups };
       if (!home.entry.groups.includes(item.source.group)) home.entry.groups.push(item.source.group);
@@ -83,7 +88,7 @@ export function mergeStories(items) {
       out.push({ entry: { ...item, also: [], groups: [item.source.group] }, words: w, keys: new Set([item.source.key]) });
     }
   }
-  // Nachrangige Quellen werden auch unter „Auch bei“ zuletzt genannt.
-  for (const p of out) p.entry.also.sort((x, y) => LAST.has(x.source.key) - LAST.has(y.source.key));
+  // Auch unter „Auch bei“ gilt dieselbe Reihenfolge.
+  for (const p of out) p.entry.also.sort((x, y) => rank(x.source.key) - rank(y.source.key));
   return out.map((p) => p.entry);
 }

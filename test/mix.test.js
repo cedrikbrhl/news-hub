@@ -177,3 +177,25 @@ test('Express is named last among the sources of a shared story', () => {
   assert.equal(one.source.key, 'ksta');
   assert.deepEqual(one.also.map((a) => a.source.key), ['wdr', 'express']);
 });
+
+// Cedrik, 20.12.2026: „gerne ksta als erstes, weil der immer kostenlos ist. Dann welt, dann zeit dann express“.
+test('shared stories lead with KStA, then Welt, then Zeit; Express stays last', () => {
+  const [one] = mergeStories([
+    story('zeit', 'Brandserie in Aachen erfasst Weihnachtsmarkt'),
+    story('express', 'Brandserie Aachen: Feuer am Weihnachtsmarkt'),
+    story('diewelt', 'Feuer auf Weihnachtsmarkt in Aachen: Brandserie'),
+    story('ksta', 'Aachen: Brandserie trifft Weihnachtsmarkt'),
+  ]);
+  assert.equal(one.source.key, 'ksta');
+  assert.deepEqual(one.also.map((a) => a.source.key), ['diewelt', 'zeit', 'express']);
+});
+
+test('sources Cedrik did not rank come after Zeit and before Express', () => {
+  const [one] = mergeStories([
+    story('express', 'Brandserie in Aachen erfasst Weihnachtsmarkt'),
+    story('spiegel', 'Brandserie Aachen: Feuer am Weihnachtsmarkt'),
+    story('zeit', 'Feuer auf Weihnachtsmarkt in Aachen: Brandserie'),
+  ]);
+  assert.equal(one.source.key, 'zeit');
+  assert.deepEqual(one.also.map((a) => a.source.key), ['spiegel', 'express']);
+});
