@@ -1,0 +1,44 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { swipeTarget } from '../src/swipe.js';
+import { renderPage } from '../src/render.js';
+
+const ORDER = ['alle', 'koeln', 'welt', 'technik', 'umwelt'];
+const g = (o) => ({ dx: -80, dy: 10, startX: 200, width: 375, ...o });
+
+test('swipe left goes to the next category, right to the previous one', () => {
+  assert.equal(swipeTarget(ORDER, 'alle', g({})), 'koeln');
+  assert.equal(swipeTarget(ORDER, 'technik', g({})), 'umwelt');
+  assert.equal(swipeTarget(ORDER, 'koeln', g({ dx: 80 })), 'alle');
+});
+
+test('no wrap-around at the ends', () => {
+  assert.equal(swipeTarget(ORDER, 'alle', g({ dx: 80 })), null);
+  assert.equal(swipeTarget(ORDER, 'umwelt', g({})), null);
+});
+
+test('short or mostly vertical moves are ignored (scrolling stays scrolling)', () => {
+  assert.equal(swipeTarget(ORDER, 'alle', g({ dx: -40 })), null);
+  assert.equal(swipeTarget(ORDER, 'alle', g({ dx: -80, dy: 60 })), null);
+});
+
+test('swipes from the screen edges are left to iOS (back gesture)', () => {
+  assert.equal(swipeTarget(ORDER, 'koeln', g({ dx: 80, startX: 10 })), null);
+  assert.equal(swipeTarget(ORDER, 'alle', g({ startX: 368 })), null);
+});
+
+test('no swipe while a source filter is chosen', () => {
+  assert.equal(swipeTarget(ORDER, 's-zeit', g({})), null);
+  assert.equal(swipeTarget(ORDER, null, g({})), null);
+});
+
+test('page carries the swipe script on the article list, passive touch listeners, gentle motion only when allowed', () => {
+  const html = renderPage({ sections: [{ key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', lang: 'de', articles: [], error: false }], updatedAt: new Date('2026-12-20T07:00:00Z') });
+  const last = html.match(/<script>[\s\S]*?<\/script>/g).at(-1);
+  assert.ok(last.includes('function swipeTarget('));
+  assert.ok(last.includes('["alle","koeln","welt","technik","umwelt"]'));
+  assert.ok(last.includes("'touchstart'") && last.includes("'touchend'"));
+  assert.ok(last.includes('passive: true'));
+  assert.ok(last.includes("querySelector('main')"));
+  assert.match(html, /@media \(prefers-reduced-motion:no-preference\)\{[^\n]*main\.swipe-l\{animation:/);
+});

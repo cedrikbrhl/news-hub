@@ -1,5 +1,6 @@
 import { mixByRank, mixFeed, mergeStories, TOPICS } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
+import { swipeScript } from './swipe.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -116,6 +117,7 @@ header{padding:.9rem .25rem 1.4rem}
 .reload svg{transition:transform .45s ease}
 .reload:active svg{transform:rotate(160deg)}
 @media (prefers-reduced-motion:reduce){.reload svg{transition:none}}
+@media (prefers-reduced-motion:no-preference){@keyframes sw-l{from{opacity:.35;transform:translateX(28px)}}@keyframes sw-r{from{opacity:.35;transform:translateX(-28px)}}main.swipe-l{animation:sw-l .2s ease-out}main.swipe-r{animation:sw-r .2s ease-out}}
 .weekday{font:600 clamp(2.6rem,12vw,3.6rem)/1 var(--serif);letter-spacing:-0.02em;margin:0}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
 .updated{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;color:var(--muted);font-size:.875rem;margin:1rem 0 0}
@@ -357,7 +359,8 @@ ${items}
 ${renderSide(side)}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
-<script>${THEME_SCRIPT}</script>
+<script>${THEME_SCRIPT}
+${swipeScript(['alle', ...GROUPS.map(([g]) => g)])}</script>
 </body>
 </html>
 `;
