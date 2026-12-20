@@ -39,3 +39,9 @@ App-Anmutung (20.12.2026, Cedrik: „Reddit und News App etwas vermischen“, er
 **Ausfälle (seit 19.12.2026):** Ein Feed, der nicht antwortet, wird nach 5 s noch einmal geladen. Scheitert auch das, nimmt der Bau die Artikel dieser Quelle aus dem letzten Lauf (`https://cedrikbrhl.github.io/news-hub/data.json`, wird bei jedem Bau neu geschrieben), sofern sie jünger als das Alterslimit der Quelle sind. Sammel-Überblicke (`isRoundup` in `src/mix.js`) werden nie zusammengefasst.
 
 Nachrangige Quellen (`LAST` in `src/mix.js`, 20.12.2026, Cedrik: „Express nicht als erste Quelle nehmen, die anderen bevorzugen“): Express steht in jeder Runde des Mischens hinten; berichten andere Quellen dieselbe Geschichte, führt eine von ihnen, Express steht unter „Auch bei“.
+
+## App am iPhone (seit 20.12.2026)
+
+- `static/manifest.webmanifest` legt fest, dass alles unter /news-hub/ zur App gehört (start_url und scope `./`). So erscheint in der Home-Bildschirm-App keine Browser-Leiste mehr, auch wenn ein Icon von einer Unterseite gespeichert wurde.
+- `static/sw.js` ist ein Zwischenspeicher: Seiten kommen immer zuerst frisch aus dem Netz. Nur ohne Netz (oder nach mehr als 4 Sekunden Wartezeit) erscheint der zuletzt gespeicherte Stand. Artikel und Bilder anderer Seiten fasst er nicht an. Getestet in `test/offline.test.js`.
+- Überschriften nutzen `text-wrap:pretty` statt `balance`: Die Zeilen werden gefüllt, nur ein einzelnes Schlusswort wird vermieden.

@@ -90,8 +90,11 @@ test('long words are hyphenated in headlines only (Cedrik, 20.12.2026); teasers 
   assert.ok(html.includes('<html lang="de">'));
 });
 
-test('headlines balance their lines so no line is left oddly short', () => {
-  assert.match(page(), /h3\{[^}]*text-wrap:balance/);
+// Cedrik, 20.12.2026: „Schau dir doch nochmal den Zeilenumbruch an. Der ist manchmal etwas komisch.“
+// „balance“ brach früh um („Das sind die 13 besten / Bücher des Jahres“); „pretty“ füllt die Zeilen und vermeidet nur ein einzelnes Schlusswort.
+test('headlines fill their lines and only avoid a lone last word', () => {
+  assert.match(page(), /h3\{[^}]*text-wrap:pretty/);
+  assert.ok(!page().includes('text-wrap:balance'));
 });
 
 test('failed sources are named once above the list', () => {
