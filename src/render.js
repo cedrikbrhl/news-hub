@@ -100,7 +100,9 @@ ${DARK}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
-body{overflow-x:clip}
+html,body{overflow-x:clip}
+main{touch-action:pan-y pinch-zoom}
+.teaser,.kicker{overflow-wrap:anywhere}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
 header{padding:.9rem .25rem 1.4rem}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}

@@ -52,3 +52,10 @@ test('swipe motion is soft: fade with a small slide, eased, and the page cannot 
   assert.match(html, /main\.swipe-l\{animation:sw-l \.28s cubic-bezier\(/);
   assert.ok(html.includes('body{overflow-x:clip}') || /body\{[^}]*overflow-x:clip/.test(html));
 });
+
+test('long web addresses in teasers wrap, sideways finger moves never pan the page', () => {
+  const html = renderPage({ sections: [{ key: 'polizei', name: 'Polizei Köln', short: 'Polizei', group: 'koeln', lang: 'de', articles: [{ id: '1', title: 'T', link: 'https://x.de/a', teaser: 'Nachtrag https://www.presseportal.de/blaulicht/pm/12415/6413400', image: null, paid: null, author: null, date: null }], error: false }], updatedAt: new Date('2026-12-20T07:00:00Z') });
+  assert.ok(html.includes('.teaser,.kicker{overflow-wrap:anywhere}'));
+  assert.ok(html.includes('html,body{overflow-x:clip}'));
+  assert.ok(html.includes('main{touch-action:pan-y pinch-zoom}'));
+});
