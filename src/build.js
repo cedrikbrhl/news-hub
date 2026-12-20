@@ -1,6 +1,6 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { parseFeed, dedupe, skipAds, paidFromPage } from './feeds.js';
+import { parseFeed, dedupe, skipAds, paidFromPage, isFootball } from './feeds.js';
 import { homeOrder, pickByOrder, ownFirst } from './order.js';
 import { renderPage } from './render.js';
 import { loadSide } from './side.js';
@@ -48,8 +48,12 @@ export const SOURCES = [
   { key: 'utopia', name: 'Utopia', short: 'Utopia', group: 'umwelt', feed: 'https://utopia.de/feed/', limit: 5 },
   { key: 'fuji', name: 'Fuji Rumors', short: 'Fuji Rumors', group: 'technik', lang: 'en', feed: 'https://www.fujirumors.com/feed/', limit: 5 },
   { key: 'klima', name: 'Klimareporter°', short: 'Klimareporter', group: 'umwelt', feed: 'https://www.klimareporter.de/?format=feed&type=rss', limit: 5 },
+  // Bitcoin und Krypto (Cedrik, 20.12.2026), zwischen die Umwelt-Quellen gemischt
+  { key: 'blocktrainer', name: 'Blocktrainer', short: 'Blocktrainer', group: 'technik', feed: 'https://www.blocktrainer.de/feed/', limit: 5 },
   // vegane Wirtschaft und Ernährung; der Feed liefert statt Autorennamen interne Kürzel
   { key: 'veg', name: 'vegconomist', short: 'vegconomist', group: 'umwelt', feed: 'https://vegconomist.de/feed/', limit: 5, noAuthor: true },
+  // BTC-ECHO: Bezahlartikel stehen im Feed in der Kategorie „Plus+“
+  { key: 'btcecho', name: 'BTC-ECHO', short: 'BTC-ECHO', group: 'technik', feed: 'https://www.btc-echo.de/feed/', limit: 5 },
   // vegane Rezepte; der Blog schreibt etwa einmal pro Woche
   { key: 'eatthis', name: 'Eat this! (vegane Rezepte)', short: 'Eat this!', group: 'umwelt', feed: 'https://www.eat-this.org/feed/', limit: 3, maxAge: 14 * DAY },
 ];
@@ -79,6 +83,7 @@ const withPaidFromArticles = (articles, fetchText) =>
 async function loadSource(src, fetchText, now) {
   let items = skipAds(dedupe(parseFeed(await fetchText(src.feed))));
   if (items.length === 0) throw new Error('keine Artikel im Feed');
+  items = items.filter((a) => !isFootball(a));
   if (src.skip) items = items.filter((a) => !src.skip.test(a.title));
   const maxAge = src.maxAge ?? MAX_AGE;
   items = items.filter((a) => (a.date ? now - new Date(a.date) <= maxAge : !src.needsDate));

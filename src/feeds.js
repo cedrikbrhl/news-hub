@@ -52,6 +52,8 @@ function imageOf(item) {
 }
 
 function paidOf(item) {
+  // BTC-ECHO kennzeichnet Bezahlartikel mit der Kategorie „Plus+“
+  if ((item.category ?? []).some((c) => textOf(c).trim() === 'Plus+')) return true;
   const cat = (item.category ?? []).find((c) => typeof c === 'object' && /content-restriction/.test(c['@_domain'] ?? ''));
   if (!cat) return null;
   const v = textOf(cat).trim();
@@ -113,7 +115,9 @@ function endAtSentence(t) {
 }
 /** WordPress-Bildunterschriften („© …“, „Foto: …“) gehören nicht in den Anreißer (vegconomist). */
 const stripCaption = (raw) => (typeof raw === 'string' ? raw.replace(/<div class="wp-caption[^"]*">[\s\S]*?<\/div>/g, '') : raw);
-const teaserOf = (raw) => endAtSentence(stripMore(noDateOnly(stripJoin(stripOts(cleanText(stripCaption(raw)))))));
+// BTC-ECHO hängt jedem Anreißer „Source: BTC-ECHO“ an
+const stripSource = (s) => s.replace(/\s*Source: BTC-ECHO\b.*$/, '');
+const teaserOf = (raw) => endAtSentence(stripMore(noDateOnly(stripJoin(stripOts(stripSource(cleanText(stripCaption(raw))))))));
 
 /** Zeigt der Link auf einen echten Artikel und nicht nur auf eine Startseite? */
 function isArticleLink(link) {
@@ -176,6 +180,23 @@ export function dedupe(items) {
     seen.add(k);
     return true;
   });
+}
+
+/**
+ * Fußball raus (Cedrik, 20.12.2026: „Das interessiert mich gar nicht“). Erkennt Fußball zuerst an der Adresse,
+ * sonst an Begriffen; andere Sportarten (Hockey, Handball, Radsport …) bleiben.
+ */
+const FOOT_PATH = /\/(fussball|1-fc-koeln|fc-koeln|bayer-leverkusen|fortuna-duesseldorf|borussia-|bundesliga|champions-league|dfb-|schalke|fc-bayern|bvb|rot-weiss-essen|viktoria-koeln)/i;
+const OTHER_SPORT = /Handball|Basketball|Eishockey|Hockey|Volleyball|Tischtennis|Tennis|Rad-|Radsport|Formel 1|Ski|Biathlon|Boxen|Leichtathletik|Golf|Darts|NFL|NBA/;
+const FOOT_WORDS = /Fußball|Fussball|Bundesliga|Champions League|Europa League|Conference League|\bDFB\b/;
+const FOOT_SPORT_WORDS = /Bundestrainer|Wintermeister|Trainer|\bTor(e|jäger)?\b|Transfer|Elfmeter|Abstieg|Tabelle|Leverkusen|\bFC\b|Bayern|\bBVB\b|Dortmund|Gladbach|Schalke|Fortuna|Effzeh|Geißböcke|Klopp|Nagelsmann/;
+export function isFootball(a) {
+  const link = a.link ?? '';
+  if (FOOT_PATH.test(link)) return true;
+  const text = `${a.title ?? ''} ${a.teaser ?? ''}`;
+  if (OTHER_SPORT.test(text)) return false;
+  if (FOOT_WORDS.test(a.title ?? '')) return true;
+  return /\/sport\//.test(link) && FOOT_SPORT_WORDS.test(text);
 }
 
 /** Ohne Shopping-Anzeigen und Eigenwerbung der Redaktion. */

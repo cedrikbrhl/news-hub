@@ -54,3 +54,11 @@ KStA zuerst (immer kostenlos), dann Welt, dann Zeit, dann alle übrigen, Express
 
 - **Top-Geschichten:** Über dem Feed unter „Alle“ stehen bis zu 5 Geschichten aus mindestens 3 Quellen, die mit den meisten Quellen zuerst (`topStories` in `src/mix.js`, auch aus „Weitere Artikel“). Unter zwei Geschichten gibt es keinen Block. Unter „Alle“ erscheinen sie nicht doppelt (`data-top`), in den anderen Reitern stehen sie an ihrem normalen Platz. Achtung: Das Feld `top` der WDR-Meldungen ist etwas anderes (WDR-Hervorhebung), deshalb heißt die Markierung `inTop`.
 - **Weniger davon:** Jede Kachel hat ein Menü (⋯) mit „Weniger von <Quelle>“. Danach bleibt von dieser Quelle nur jede dritte Einzelmeldung stehen (`lessPlan` in `src/live.js`). Geschichten mehrerer Quellen bleiben immer. Das gilt nur in den Heute-Reitern und wird nur im Browser gespeichert (`nh-less`). Zurück geht es im selben Menü („Wieder normal: …“) oder im Quellen-Tab („Wieder alle normal anzeigen“).
+
+## Bitcoin, Krypto-News und ohne Fußball (seit 20.12.2026)
+
+Cedrik am 20.12.2026: „Kannst du in die Seitenleiste noch den aktuellen Bitcoin-Kurs einbauen? Und kannst du Fußballthemen rausfiltern? Das interessiert mich gar nicht“ und „Kannst du auch Bitcoin und Kryptnews mit rein nehmen z.B. vom Blocktrainer oder BTC Echo?“
+
+- **Bitcoin-Kurs:** eine Zeile in „Köln heute“ (Seitenspalte bzw. Reiter am Handy) mit Kurs in Euro und Änderung seit 24 Stunden. Quelle CoinGecko (kostenlos, ohne Schlüssel), abgefragt im stündlichen Lauf. Die Seite selbst ruft den Kurs nicht ab, damit sie weiterhin niemanden anruft (der Test in `lively.test.js` sichert das); der Kurs ist also bis zu einer Stunde alt.
+- **Ohne Fußball:** `isFootball` in `src/feeds.js` entfernt Fußball beim Laden, zuerst an der Adresse (`/fussball/`, `/1-fc-koeln/`, `/bayer-leverkusen/` …), sonst an Begriffen im Titel; auf Sportseiten auch an Wörtern wie Trainer, Tor, Transfer, Leverkusen. Andere Sportarten (Handball, Hockey, Radsport …) bleiben.
+- **Krypto-Quellen:** Blocktrainer und BTC-ECHO als Technik-Quellen (je höchstens 5, unter „Alle“ seltener, im Reiter Technik alle). BTC-ECHO-Bezahlartikel erkennt die Seite an der Feed-Kategorie „Plus+“; das angehängte „Source: BTC-ECHO“ fällt aus den Anreißern weg. Jetzt 20 Quellen.

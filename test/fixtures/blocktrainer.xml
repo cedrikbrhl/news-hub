@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+
+
+
+
+    <rss version="2.0"
+         xmlns:content="http://purl.org/rss/1.0/modules/content/"
+         xmlns:atom="http://www.w3.org/2005/Atom">
+        <channel>
+            <title>Bitcoin - sachlich und fundiert erklärt. Tools, Informationen, Vergleiche und mehr. - blocktrainer.de</title>
+            <link>https://www.blocktrainer.de/</link>
+            <description>Das Blocktrainer-Team liefert wissenschaftlich fundierte Aufklärungsarbeit rund um die Themen Bitcoin und Wirtschaft. Die Inhalte stellen keine Anlageberatung, sondern ein reines Bildungsangebot dar.</description>
+            <language>de-de</language>
+            
+                <copyright>blocktrainer.de</copyright>
+            
+            
+            <pubDate>Sun, 20 Dec 2026 11:33:25 +0100</pubDate>
+            <lastBuildDate>Sun, 20 Dec 2026 11:33:25 +0100</lastBuildDate>
+            
+            <atom:link href="https://www.blocktrainer.de/feed.xml" rel="self" type="application/rss+xml" />
+            <generator>TYPO3 EXT:news</generator>
+            
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3695</guid>
+                        <pubDate>Sun, 20 Dec 2026 11:32:52 +0100</pubDate>
+                        <title>Konkurrenz für Waystone? Bitcoin-Entwickler stellen alternatives Kryptografie-Upgrade „Hashstone“ vor</title>
+                        <link>https://www.blocktrainer.de/blog/bitcoin-entwickler-stellen-alternatives-kryptografie-upgrade-hashstone-vor</link>
+                        <description>Mit Hashstone präsentieren Bitcoin-Entwickler eine Alternative zu Waystone. Was unterscheidet die beiden Kryptografie-Upgrades?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Hashstone__Goldener_Bitcoin_auf_dunklem_Schiefer.png" length="2931144" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3694</guid>
+                        <pubDate>Fri, 18 Dec 2026 16:48:44 +0100</pubDate>
+                        <title>Neuer JPMorgan-Bericht: Short-Interesse bei BlackRocks Bitcoin-ETF erreicht Rekordniveau</title>
+                        <link>https://www.blocktrainer.de/blog/neue-jpmorgan-bericht-short-interesse-bei-blackrocks-bitcoin-etf-erreicht-rekordniveau</link>
+                        <description>JPMorgan-Analysten identifizieren eine extrem bärische Positionierung am Bitcoin-Markt. Während Sicherheitsbedenken belasten, macht die Großbank auch etwas Hoffnung.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-IBIT-JPMorgan-Chart.png" length="2116334" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3693</guid>
+                        <pubDate>Fri, 18 Dec 2026 15:32:58 +0100</pubDate>
+                        <title>Bitcoin und Co. im Visier: EU investiert drei Millionen Euro in KI-gestützte Blockchain-Überwachung</title>
+                        <link>https://www.blocktrainer.de/blog/eu-investiert-drei-millionen-euro-in-ki-gestuetzte-blockchain-ueberwachung</link>
+                        <description>Die EU investiert knapp drei Millionen Euro in die KI-gestützte Blockchain-Überwachung. Was bedeutet das für die Privatsphäre von Bitcoin-Nutzern?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Goldener_Bitcoin_im_Blick_der_EU-Kamera.png" length="2132418" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3692</guid>
+                        <pubDate>Fri, 18 Dec 2026 13:56:00 +0100</pubDate>
+                        <title>Bitcoin schon Mitte 2027 quantensicher? Entwickler stellen neues „Waystone“-Upgrade vor</title>
+                        <link>https://www.blocktrainer.de/blog/waystone-bitcoin-entwickler-streichen-umstrittenen-abschaltmechanismus-aus-kryptografie-upgrade</link>
+                        <description>Kommt der Quantenschutz für Bitcoin schon Mitte 2027? Die Entwickler präsentieren mit „Waystone“ einen überarbeiteten Vorschlag.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-Meilenstein_im_alpinen_Morgenlicht.png" length="3465534" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3691</guid>
+                        <pubDate>Fri, 18 Dec 2026 13:44:58 +0100</pubDate>
+                        <title>Liquidierung bei 16.152 US-Dollar? Ab welchem Bitcoin-Kurs es für Strategy wirklich gefährlich wird</title>
+                        <link>https://www.blocktrainer.de/blog/ab-welchem-bitcoin-kurs-es-fuer-strategy-wirklich-gefaehrlich-wird</link>
+                        <description>Strategy sitzt auf unrealisierten Verlusten von über 26 Milliarden US-Dollar. Ab welchem Bitcoin-Kurs drohen dem Unternehmen von Michael Saylor Zwangsverkäufe?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Strategy-Bitcoin.png" length="2371074" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Pressemitteilung</author>
+                        <guid isPermaLink="false">news-3690</guid>
+                        <pubDate>Thu, 17 Dec 2026 10:59:37 +0100</pubDate>
+                        <title>Miete, Gehalt oder Rechnungen zahlen: „Bringin“ erweitert sein Angebot</title>
+                        <link>https://www.blocktrainer.de/blog/miete-gehalt-oder-rechnungen-zahlen-bringin-erweitert-sein-angebot</link>
+                        <description>Bringin erweitert sein Angebot und ermöglicht Bitcoin-Zahlungen an und von Personen bzw. Unternehmen, die ausschließlich Euro nutzen.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-zu-Euro_am_Rechnungstisch.png" length="1789915" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3689</guid>
+                        <pubDate>Wed, 16 Dec 2026 20:01:37 +0100</pubDate>
+                        <title>Niederlande beschließen Steuerreform: Ab 2029 Steuern auf unrealisierte Krypto-Gewinne!</title>
+                        <link>https://www.blocktrainer.de/blog/niederlande-beschliessen-steuerreform-ab-2029-steuern-auf-unrealisierte-krypto-gewinne</link>
+                        <description>Die Niederlande besteuern ab 2029 auch unrealisierte Gewinne von Bitcoin und anderen Kryptowährungen. Was die Steuerreform für Anleger bedeutet.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin__Gavel_und_Amsterdam-Kulisse.png" length="2173298" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3688</guid>
+                        <pubDate>Wed, 16 Dec 2026 17:11:10 +0100</pubDate>
+                        <title>Bitcoin oder Banken? Wer im KI-Zeitalter gefährdeter ist</title>
+                        <link>https://www.blocktrainer.de/blog/bitcoin-oder-banken-wer-im-ki-zeitalter-gefaehrdeter-ist</link>
+                        <description>Während die Sorge um die Sicherheit von Bitcoin wächst, häufen sich Cyberangriffe auf das traditionelle Finanzsystem. Wer ist im KI-Zeitalter wirklich gefährdeter?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Goldener_Bitcoin_vor_neoklassischer_Bank.png" length="2237186" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3687</guid>
+                        <pubDate>Wed, 16 Dec 2026 12:30:40 +0100</pubDate>
+                        <title>Kein Kabinettsbeschluss in diesem Jahr: Bleibt die Bitcoin-Haltefrist bestehen?</title>
+                        <link>https://www.blocktrainer.de/blog/kein-kabinettsbeschluss-in-diesem-jahr-bleibt-die-bitcoin-haltefrist-bestehen</link>
+                        <description>Auch bei der letzten Kabinettsitzung des Jahres kam es, anders als vorgesehen, zu keinem Beschluss der neuen Krypto-Steuer. Gutes Zeichen für die Bitcoin-Haltefrist?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bundeskabinett_und_Bitcoin_vor_dem_Reichstag.png" length="2193661" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3686</guid>
+                        <pubDate>Tue, 15 Dec 2026 20:59:19 +0100</pubDate>
+                        <title>Historischer Bärenmarkt: Kann Bitcoin auch diese Krise meistern?</title>
+                        <link>https://www.blocktrainer.de/blog/historischer-baerenmarkt-kann-bitcoin-auch-diese-krise-meistern</link>
+                        <description>Bitcoin erlebt einen außergewöhnlichen Stresstest. Wieso der Bärenmarkt anders ist und wie sich die Herausforderungen in Chancen verwandeln könnten.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Goldener_Bitcoin_im_Sturmhimmel.png" length="2090074" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Stefan</author>
+                        <guid isPermaLink="false">news-3676</guid>
+                        <pubDate>Mon, 14 Dec 2026 12:15:00 +0100</pubDate>
+                        <title>Weniger Emissionen beim Bitcoin-Mining als Ende 2019 trotz zehnfacher Hashrate</title>
+                        <link>https://www.blocktrainer.de/blog/weniger-emissionen-beim-bitcoin-mining-als-ende-2019-trotz-zehnfacher-hashrate</link>
+                        <description>Die Treibhausgasemissionen des Bitcoin-Netzwerks liegen trotz zehnfacher Hashrate unter dem Niveau von 2019. Der Energiemix wird zunehmend nachhaltiger.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin_und_gr%C3%BCne_Energie_im_Sonnenlicht.png" length="2340150" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Gastbeitrag</author>
+                        <guid isPermaLink="false">news-3684</guid>
+                        <pubDate>Mon, 14 Dec 2026 10:40:52 +0100</pubDate>
+                        <title>Steuerkolumne: Public Key, xpub &amp; Co.: Wie viel Wallet-Einblick das Finanzamt verlangen darf</title>
+                        <link>https://www.blocktrainer.de/blog/public-key-xpub-co-wie-viel-wallet-einblick-das-finanzamt-verlangen-darf</link>
+                        <description>Darf das Finanzamt den xpub einer Bitcoin-Wallet verlangen? Welche Auskunftspflichten bestehen und wo die rechtlichen Grenzen liegen, erklären Dr. Ingo Heuel und Elias Tück in dieser Kolumne.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Finanzamt__Bitcoin_und_Gerechtigkeit.png" length="2276253" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3683</guid>
+                        <pubDate>Sat, 12 Dec 2026 17:09:43 +0100</pubDate>
+                        <title>Wie gefährdet ist Bitcoin wirklich? Neue Erkenntnisse und mehrere konkrete Upgrade-Vorschläge</title>
+                        <link>https://www.blocktrainer.de/blog/wie-gefaehrdet-ist-bitcoin-wirklich-neue-erkenntnisse-und-mehrere-konkrete-upgrade-vorschlaege</link>
+                        <description>Wie gefährdet ist Bitcoin durch KI und Quantencomputer? Neue Erkenntnisse zur Kryptografie-Bedrohung und drei konkrete Upgrade-Vorschläge im Überblick.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin_auf_elliptischer_Kurve.png" length="2258487" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3682</guid>
+                        <pubDate>Fri, 11 Dec 2026 08:56:02 +0100</pubDate>
+                        <title>Sicherheitslücke bei Ledger: Bitcoin-Nutzer mit Taproot-Adressen sollten handeln</title>
+                        <link>https://www.blocktrainer.de/blog/sicherheitsluecke-bei-ledger-bitcoin-nutzer-mit-taproot-adressen-sollten-handeln</link>
+                        <description>Sicherheitslücke bei Ledger: Angreifer könnten private Bitcoin-Schlüssel rekonstruieren. Betroffene Taproot-Nutzer sollten jetzt handeln.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Ledger-Wallet_mit_Bitcoin-Warnsymbol.png" length="2235193" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Stefan</author>
+                        <guid isPermaLink="false">news-3680</guid>
+                        <pubDate>Thu, 10 Dec 2026 17:30:00 +0100</pubDate>
+                        <title>HOLD Act: US-Senatorin Lummis will Bitcoin-ETF-Anleger bei Netzwerkspaltung schützen</title>
+                        <link>https://www.blocktrainer.de/blog/hold-act-us-senatorin-lummis-will-bitcoin-etf-anleger-bei-netzwerkspaltung-schuetzen</link>
+                        <description>US-Senatorin Cynthia Lummis will mit dem HOLD Act die Rechte von Bitcoin-ETF-Anlegern im Falle einer Spaltung des Bitcoin-Netzwerks stärken.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin_vor_dem_US-Kongress.png" length="2174267" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3681</guid>
+                        <pubDate>Thu, 10 Dec 2026 16:47:40 +0100</pubDate>
+                        <title>Nachruf Wir Trauern um Peter Taschler, den Veranstalter der BTC22 und BTC23 in Innsbruck</title>
+                        <link>https://www.blocktrainer.de/blog/wir-trauern-um-peter-taschler-den-veranstalter-der-btc22-und-btc23-in-innsbruck</link>
+                        <description>Peter Taschler, der Veranstalter der BTC22‑ und BTC23‑Konferenzen, ist leider plötzlich verstorben. Ein Nachruf.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Nachruf-Peter-Taschler-16x9.png" length="596780" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3679</guid>
+                        <pubDate>Thu, 10 Dec 2026 14:51:03 +0100</pubDate>
+                        <title>Weitere Zinsanhebungen voraus: Bitcoin schwächelt nach US-Inflationsdaten</title>
+                        <link>https://www.blocktrainer.de/blog/us-inflation-november-bitcoin-kurs</link>
+                        <description>Die US-Inflationsdaten für den November liegen im Rahmen der Erwartungen. An den Märkten kommt es dennoch zu Abgabedruck. Bitcoin schwächelt in erster Reaktion.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin__Inflation_und_Federal_Reserve.png" length="2267844" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Pressemitteilung</author>
+                        <guid isPermaLink="false">news-3678</guid>
+                        <pubDate>Thu, 10 Dec 2026 12:00:00 +0100</pubDate>
+                        <title>BTC Prague 2027 spricht Deutsch: Eigener Blocktrainer-Track für die Community!</title>
+                        <link>https://www.blocktrainer.de/blog/btc-prague-2027-wird-deutsch-eigener-blocktrainer-track-fuer-die-community</link>
+                        <description>Die BTC Prague spricht Deutsch! Freut euch auf einen eigenen Blocktrainer-Track und ein exklusives Community-Treffen in Prag.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Post_1_1200x628.jpg" length="719547" type="image/jpeg"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3677</guid>
+                        <pubDate>Wed, 09 Dec 2026 21:05:00 +0100</pubDate>
+                        <title>Federal Reserve hebt den Leitzins an und prognostiziert weitere Zinsanhebungen – Wie reagiert Bitcoin?</title>
+                        <link>https://www.blocktrainer.de/blog/federal-reserve-hebt-den-leitzins-an-und-prognostiziert-weitere-zinsanhebungen-wie-reagiert-bitcoin</link>
+                        <description>Die Federal Reserve hat den Leitzins um 25 Basispunkte angehoben und signalisiert zwei weitere Zinserhöhungen für 2027. Bitcoin schwächelte in erster Reaktion.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/_processed_/a/d/csm_Bild_verbesserte_Qualitaet_8e260f76ca.png" length="1589298" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3675</guid>
+                        <pubDate>Wed, 09 Dec 2026 13:31:32 +0100</pubDate>
+                        <title>150 Millionen US-Dollar Verlust: GameStop hat die Bitcoin-Position aufgelöst</title>
+                        <link>https://www.blocktrainer.de/blog/gamestop-hat-bitcoin-verkauft</link>
+                        <description>GameStop hat gemeldet, Bitcoin verkauft zu haben. Die BTC-Strategie wurde damit komplett beendet. Eine Kapitulation während des Crashs war es aber nicht.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Goldener_Bitcoin_vor_GameStop-Filiale.png" length="2259056" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3674</guid>
+                        <pubDate>Wed, 09 Dec 2026 10:31:55 +0100</pubDate>
+                        <title>Bitcoin-Entwickler reagieren auf Kritik: Bewährte Kryptografie bleibt Teil des Upgrade-Plans!</title>
+                        <link>https://www.blocktrainer.de/blog/bitcoin-entwickler-reagieren-auf-kritik-bewaehrte-kryptografie-bleibt-teil-des-upgrade-plans</link>
+                        <description>Bitcoin-Entwickler reagieren auf Kritik und überarbeiten ihren Entwurf für ein Kryptografie-Upgrade. Die bewährte Kurve secp256k1 bleibt als Option erhalten.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/P2MR-Revision__Hybrid-Krypto_im_Fokus.png" length="2248867" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3673</guid>
+                        <pubDate>Tue, 08 Dec 2026 13:42:50 +0100</pubDate>
+                        <title>Neue Details zur Gefahr für Bitcoin: Elliptische Kurven betroffen und Schwachstelle seit Oktober bekannt</title>
+                        <link>https://www.blocktrainer.de/blog/neue-details-zur-gefahr-fuer-bitcoin-elliptische-kurven-betroffen-und-schwachstelle-seit-oktober-bekannt</link>
+                        <description>Neue Insiderberichte liefern Details zur Schwachstelle in der elliptischen Kurvenkryptografie, die bereits seit Oktober bekannt sein soll. Wie sicher ist Bitcoin?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/KI__Verschl%C3%BCsselung_und_Bitcoin.png" length="2623973" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3672</guid>
+                        <pubDate>Tue, 08 Dec 2026 01:14:07 +0100</pubDate>
+                        <title>Bitcoin-Entwickler liefern: Erster konkreter Entwurf für ein umfassendes Kryptografie-Upgrade!</title>
+                        <link>https://www.blocktrainer.de/blog/erster-konkreter-entwurf-fuer-ein-umfassendes-kryptografie-upgrade</link>
+                        <description>Bitcoin-Entwickler liefern erste Ergebnisse und präsentieren einen ersten konkreten Entwurf für ein Kryptografie-Upgrade. Mit P-521, SHRINCS &amp; Notfallmechanismus.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-Kryptografie__Upgrade_im_Fokus.png" length="2446339" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3671</guid>
+                        <pubDate>Mon, 07 Dec 2026 15:51:11 +0100</pubDate>
+                        <title>Bitcoin-Schock: 15,7 Milliarden US-Dollar an realisierten Verlusten innerhalb von drei Tagen</title>
+                        <link>https://www.blocktrainer.de/blog/bitcoin-schock-157-milliarden-us-dollar-an-realisierten-verlusten-innerhalb-von-drei-tagen</link>
+                        <description>Bitcoin-Halter haben innerhalb von drei Tagen 15,7 Milliarden US-Dollar an Verlusten realisiert. Bitwise sieht jetzt Anzeichen für eine Erschöpfung der Verkäufer.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-Analyse_mit_Goldm%C3%BCnze.png" length="2764802" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3670</guid>
+                        <pubDate>Mon, 07 Dec 2026 10:10:53 +0100</pubDate>
+                        <title>Satoshis Bitcoin einfrieren? So denkt die Community laut einer ersten Umfrage darüber!</title>
+                        <link>https://www.blocktrainer.de/blog/satoshis-bitcoin-einfrieren-so-denkt-die-community-laut-einer-ersten-umfrage-darueber</link>
+                        <description>Soll man Satoshis Bitcoin einfrieren, um sie vor Quantencomputern zu schützen? Eine erste Umfrage zeigt, wie die Bitcoin-Community über eine Sperre denkt.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin_im_Schmelzeis__offene_Community-Umfrage.png" length="2524595" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3669</guid>
+                        <pubDate>Sun, 06 Dec 2026 16:22:35 +0100</pubDate>
+                        <title>Nicht nur „P = NP“: Diese mathematischen Probleme könnten Bitcoins Kryptografie gefährden</title>
+                        <link>https://www.blocktrainer.de/blog/diese-mathematischen-probleme-koennten-bitcoin-und-die-moderne-kryptografie-gefaehrden</link>
+                        <description>Welche weiteren offenen mathematischen Probleme neben „P = NP“ gibt es eigentlich, deren Lösung für die heutige Kryptografie oder sogar für die als quantenresistent geltenden Verfahren problematisch werden könnte?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Zerbrochener_Bitcoin_im_Quantenlabor.png" length="2449868" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3668</guid>
+                        <pubDate>Sun, 06 Dec 2026 12:30:53 +0100</pubDate>
+                        <title>Bitcoin soll quantensicher werden: Neuer Ansatz „PSQB“ überzeugt im Praxistest!</title>
+                        <link>https://www.blocktrainer.de/blog/bitcoin-soll-quantensicher-werden-neuer-ansatz-psqb-ueberzeugt-im-praxistest</link>
+                        <description>Bitcoin soll fit für das Quantenzeitalter werden. Neue Forschungsergebnisse zeigen, welche Möglichkeiten bereits heute bestehen.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Gesch%C3%BCtzter_Bitcoin_im_Quantenlabor.png" length="2404176" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>René</author>
+                        <guid isPermaLink="false">news-3667</guid>
+                        <pubDate>Sat, 05 Dec 2026 19:11:06 +0100</pubDate>
+                        <title>OpenAI und Anthropic bestätigen Schwachstellen: Was bedeutet das für Bitcoin?  </title>
+                        <link>https://www.blocktrainer.de/blog/openai-und-anthropic-brechen-ihr-schweigen-ki-entdeckt-mathematische-schwachstellen</link>
+                        <description>OpenAI und Anthropic bestätigen die Entdeckung mathematischer Schwachstellen in der Kryptografie. Was bedeutet das für Bitcoin?</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Rissiges_Vorh%C3%A4ngeschloss_im_Cybersecurity-Zentrum.png" length="2205269" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3666</guid>
+                        <pubDate>Sat, 05 Dec 2026 14:58:08 +0100</pubDate>
+                        <title>Gerüchte um bewegte Satoshi-Coins und P = BQP: Bitcoin im absoluten Stresstest</title>
+                        <link>https://www.blocktrainer.de/blog/geruechte-um-satoshi-coins-und-p-bqp-bitcoin-im-absoluten-stresstest</link>
+                        <description>Die Schreckensmeldungen rund um Bitcoin reißen nicht ab. Zunächst wurde angeblich P = BQP bewiesen, dann vermeintliche Satoshi-Coins bewegt. Der Kurs fällt weiter.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Gebrochener_Bitcoin_im_Krypto-Tech-Thriller.png" length="2215336" type="image/png"/>
+                        
+                    </item>
+                
+                    <item>
+                        <author>Tristan</author>
+                        <guid isPermaLink="false">news-3665</guid>
+                        <pubDate>Fri, 04 Dec 2026 22:09:13 +0100</pubDate>
+                        <title>Niedrigstes Niveau seit Februar 2024: Bitcoin fällt unter 48.000 US-Dollar</title>
+                        <link>https://www.blocktrainer.de/blog/niedrigstes-niveau-seit-februar-2024-bitcoin-faellt-unter-48000-us-dollar</link>
+                        <description>Bitcoin ist heute unter 48.000 US-Dollar und damit auf das tiefste Niveau seit Februar 2024 gefallen. Nicht nur die Sorge rund um die Kryptografie belastet den Kurs.</description>
+                        <content:encoded><![CDATA[]]></content:encoded>
+                        
+                        
+                            
+                            <enclosure url="https://www.blocktrainer.de/fileadmin/user_upload/Bitcoin-Crash_mit_goldener_M%C3%BCnze.png" length="1670001" type="image/png"/>
+                        
+                    </item>
+                
+            
+        </channel>
+    </rss>
+

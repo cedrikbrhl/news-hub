@@ -8,6 +8,8 @@ export const AIR_URL = `https://air-quality-api.open-meteo.com/v1/air-quality?la
 const PEGEL = 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/K%C3%96LN/W';
 export const RHINE_URL = `${PEGEL}.json?includeCurrentMeasurement=true`;
 export const RHINE_DAY_URL = `${PEGEL}/measurements.json?start=P1D`;
+/** Bitcoin-Kurs (Cedrik, 20.12.2026): kostenlose Schnittstelle von CoinGecko, abgefragt im stündlichen Lauf (die Seite selbst ruft niemanden an). */
+export const BTC_URL = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true';
 
 /** WMO-Wettercodes in einfachen Worten. */
 const WMO = {
@@ -55,6 +57,10 @@ export function parseAir(j) {
   const c = j.current;
   const index = r(c.european_aqi);
   return { index, label: AQI.find(([max]) => index <= max)[1], pm25: c.pm2_5, no2: c.nitrogen_dioxide };
+}
+
+export function parseBitcoin(j) {
+  return { eur: Math.round(j.bitcoin.eur), change: Math.round(j.bitcoin.eur_24h_change * 10) / 10 };
 }
 
 const STATE = { low: 'niedrig', normal: 'normal', high: 'hoch' };
@@ -108,10 +114,15 @@ function rhineRow(p) {
   return `<div><dt>Rhein</dt><dd><b>${de(p.cm / 100, 2)} m</b></dd>${line ? `<dd class="fine">${esc(line)}</dd>` : ''}</div>`;
 }
 
+const btcChange = (c) => (c === 0 ? 'wie vor 24 Stunden' : `${de(Math.abs(c), 1)} % ${c > 0 ? 'mehr' : 'weniger'} als vor 24 Stunden`);
+function btcRow(b) {
+  return `<div class="btc"><dt>Bitcoin</dt><dd><b class="btc-eur">${de(b.eur, 0)} €</b></dd><dd class="fine btc-change">${esc(btcChange(b.change))}</dd></div>`;
+}
+
 export function renderSide(side) {
-  if (!side || (!side.weather && !side.air && !side.rhine)) return '';
-  const credit = [side.weather || side.air ? 'Wetter und Luft: Open-Meteo' : '', side.rhine ? 'Pegel: PEGELONLINE (WSV)' : ''].filter(Boolean).join('. ');
-  const facts = [side.air && airRow(side.air), side.rhine && rhineRow(side.rhine)].filter(Boolean);
+  if (!side || (!side.weather && !side.air && !side.rhine && !side.bitcoin)) return '';
+  const credit = [side.weather || side.air ? 'Wetter und Luft: Open-Meteo' : '', side.rhine ? 'Pegel: PEGELONLINE (WSV)' : '', side.bitcoin ? 'Bitcoin: CoinGecko' : ''].filter(Boolean).join('. ');
+  const facts = [side.air && airRow(side.air), side.rhine && rhineRow(side.rhine), side.bitcoin && btcRow(side.bitcoin)].filter(Boolean);
   return `<aside class="side" aria-label="Köln heute">
 <h2>Köln heute</h2>
 ${side.weather ? weatherBox(side.weather) : ''}
@@ -131,10 +142,11 @@ const tryJson = async (fn) => {
 
 export async function loadSide(fetchText) {
   const get = async (url) => JSON.parse(await fetchText(url));
-  const [weather, air, rhine] = await Promise.all([
+  const [weather, air, rhine, bitcoin] = await Promise.all([
     tryJson(async () => parseWeather(await get(WEATHER_URL))),
     tryJson(async () => parseAir(await get(AIR_URL))),
     tryJson(async () => parseRhine(await get(RHINE_URL), await get(RHINE_DAY_URL))),
+    tryJson(async () => parseBitcoin(await get(BTC_URL))),
   ]);
-  return { weather, air, rhine };
+  return { weather, air, rhine, bitcoin };
 }

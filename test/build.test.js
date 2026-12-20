@@ -19,6 +19,8 @@ const FILES = {
   'https://the-decoder.de/feed/': 'decoder.xml',
   'https://9to5mac.com/feed/': 'mac.xml',
   'https://www.fujirumors.com/feed/': 'fuji.xml',
+  'https://www.blocktrainer.de/feed/': 'blocktrainer.xml',
+  'https://www.btc-echo.de/feed/': 'btcecho.xml',
   'https://taz.de/Oeko/Oekologie/!p4624;rss/': 'taz.xml',
   'https://utopia.de/feed/': 'utopia.xml',
   'https://www.klimareporter.de/?format=feed&type=rss': 'klimareporter.xml',
@@ -41,23 +43,25 @@ const NOW = new Date('2026-12-19T09:00:00+01:00');
 const build = (f = fakeFetch, now = NOW, opts = {}) => buildSections(f, now, { retryDelay: 0, ...opts });
 const get = (sections, key) => sections.find((s) => s.key === key);
 
-test('eighteen sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
+test('twenty sources in mixing order: news first, then Technik and Umwelt alternating', async () => {
   const sections = await build();
-  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'diewelt', 'polizei', 'sz', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'veg', 'eatthis']);
-  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'umwelt', 'umwelt']);
+  assert.deepEqual(sections.map((s) => s.key), ['zeit', 'ksta', 'spiegel', 'express', 'nyt', 'diewelt', 'polizei', 'sz', 'wdr', 'stadt', 'decoder', 'taz', 'mac', 'utopia', 'fuji', 'klima', 'blocktrainer', 'veg', 'btcecho', 'eatthis']);
+  assert.deepEqual(sections.map((s) => s.group), ['welt', 'koeln', 'welt', 'koeln', 'welt', 'welt', 'koeln', 'welt', 'koeln', 'koeln', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt', 'technik', 'umwelt']);
   assert.ok(sections.every((s) => !s.error));
 });
 
 test('newspapers bring 8 articles each', async () => {
   const sections = await build();
-  for (const k of ['zeit', 'ksta', 'express', 'nyt', 'sz', 'diewelt']) assert.equal(get(sections, k).articles.length, 8, k);
+  for (const k of ['zeit', 'express', 'nyt', 'sz', 'diewelt']) assert.equal(get(sections, k).articles.length, 8, k);
+  // Seit 20.12.2026 fällt Fußball weg (Cedrik: „Das interessiert mich gar nicht“). Im KStA-Feed bleiben dadurch 7.
+  assert.equal(get(sections, 'ksta').articles.length, 7);
   // Spiegel-Fixture enthält drei alte Werbe-Einträge (Mai, 3. und 10. Dez.), die wegfallen
   assert.equal(get(sections, 'spiegel').articles.length, 7);
 });
 
 test('SOURCES have names and short labels', () => {
-  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Welt', 'Polizei', 'SZ', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'vegconomist', 'Eat this!']);
-  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Die Welt', 'Polizei Köln', 'Süddeutsche Zeitung', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'vegconomist', 'Eat this! (vegane Rezepte)']);
+  assert.deepEqual(SOURCES.map((s) => s.short), ['Zeit', 'KStA', 'Spiegel', 'Express', 'NYT', 'Welt', 'Polizei', 'SZ', 'WDR', 'Stadt Köln', 'Decoder', 'taz', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter', 'Blocktrainer', 'vegconomist', 'BTC-ECHO', 'Eat this!']);
+  assert.deepEqual(SOURCES.map((s) => s.name), ['Die Zeit', 'Kölner Stadt-Anzeiger', 'Der Spiegel', 'Express', 'New York Times', 'Die Welt', 'Polizei Köln', 'Süddeutsche Zeitung', 'WDR Rheinland', 'Stadt Köln', 'The Decoder', 'taz Ökologie', '9to5Mac', 'Utopia', 'Fuji Rumors', 'Klimareporter°', 'Blocktrainer', 'vegconomist', 'BTC-ECHO', 'Eat this! (vegane Rezepte)']);
 });
 
 test('polizei: at most 5, only from the last 24 hours, newest first', async () => {
@@ -107,10 +111,9 @@ test('broken XML becomes an error section', async () => {
 test('homepage failure still shows feed articles (KStA and Express)', async () => {
   const noHome = async (url) => (/^https:\/\/www\.(ksta|express)\.de\/$/.test(url) ? Promise.reject(new Error('x')) : fakeFetch(url));
   const sections = await build(noHome);
-  for (const k of ['ksta', 'express']) {
-    assert.equal(get(sections, k).error, false);
-    assert.equal(get(sections, k).articles.length, 8);
-  }
+  for (const k of ['ksta', 'express']) assert.equal(get(sections, k).error, false);
+  assert.equal(get(sections, 'express').articles.length, 8);
+  assert.equal(get(sections, 'ksta').articles.length, 7); // ohne Fußball
 });
 
 test('allFailed is true only when every section failed', async () => {
@@ -145,9 +148,9 @@ test('review: allFailed also when no source has a single article', () => {
 test('WDR: highlighted stories first, no author "WDR"', async () => {
   const w = get(await build(), 'wdr').articles;
   assert.equal(w.length, 8);
-  // 5 Aufmacher im Feed, einer davon älter als 3 Tage → 4 vorne
-  assert.ok(w.slice(0, 4).every((a) => a.top));
-  assert.ok(w.slice(4).every((a) => !a.top));
+  // 5 Aufmacher im Feed, einer davon älter als 3 Tage, drei sind Fußball → 1 vorne
+  assert.ok(w[0].top);
+  assert.ok(w.slice(1).every((a) => !a.top));
   assert.ok(w.every((a) => a.author === null));
 });
 
@@ -225,8 +228,9 @@ test('Klimareporter: climate articles with teaser', async () => {
 test('SZ: SZ Plus comes from the article page, all 15 top stories used', async () => {
   const sz = get(await build(), 'sz');
   assert.equal(sz.articles[0].paid, null);
-  assert.equal(sz.articles[3].paid, true);
-  assert.equal(sz.articles.length + sz.more.length, 15);
+  assert.equal(sz.articles[2].paid, true);
+  // Seit 20.12.2026 fällt Fußball weg (Cedrik: „Das interessiert mich gar nicht“). 
+  assert.equal(sz.articles.length + sz.more.length, 11);
 });
 
 test('Welt: WELTplus comes from the article page', async () => {
