@@ -8,8 +8,8 @@ const fx = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}`, import.meta
 test('parseWeather: now, today and the next two days in plain words', () => {
   const w = parseWeather(fx('wetter.json'));
   assert.deepEqual(w.now, { temp: 8, text: 'Nieselregen', icon: 'rain' });
-  assert.deepEqual(w.days[0], { label: 'Heute', text: 'Starker Nieselregen', min: 8, max: 9, rain: 100 });
-  assert.deepEqual(w.days[1], { label: 'So', text: 'Bedeckt', min: 7, max: 10, rain: 22 });
+  assert.deepEqual(w.days[0], { label: 'Heute', text: 'Starker Nieselregen', icon: 'rain', min: 8, max: 9, rain: 100 });
+  assert.deepEqual(w.days[1], { label: 'So', text: 'Bedeckt', icon: 'cloud', min: 7, max: 10, rain: 22 });
   assert.equal(w.days[2].label, 'Mo');
   assert.deepEqual(w.sun, { rise: '08:31', set: '16:27' });
 });
@@ -31,12 +31,11 @@ test('renderSide: one calm block, weather with a three-day table, then air and R
   });
   assert.match(html, /^<aside class="side" aria-label="Köln heute">\n<h2>Köln heute<\/h2>/);
   assert.ok(html.includes('<span class="temp">8°</span>'));
-  assert.ok(html.includes('<span class="cond">Nieselregen</span>'));
-  assert.ok(html.includes('Regen heute 100 %'));
-  // drei Tage als Tabelle: Name, Wetter, tief/hoch
+  // Wetter seit 20.12.2026 mit Symbolen statt Worten (Einzelheiten in weather.test.js)
+  assert.ok(html.includes('aria-label="Regenrisiko heute 100 %"'));
+  // drei Tage als Tabelle: Name, Symbol, Regen, tief/hoch
   assert.equal((html.match(/<tr>/g) || []).length, 3);
-  assert.ok(html.includes('<tr><th>Heute</th><td>Starker Nieselregen</td><td class="t"><span class="lo">8°</span> 9°</td></tr>'));
-  assert.ok(html.includes('Sonne 08:31 bis 16:27'));
+  assert.ok(html.includes('<td class="t"><span class="lo">8°</span> 9°</td></tr>'));
   // Luft und Rhein als zwei gleich gebaute Zeilen, Details sichtbar darunter (Cedrik mochte sie)
   assert.ok(html.includes('<dt>Luftqualität</dt><dd><span class="aqi aqi-2">gut</span></dd><dd class="fine">Index 21, Feinstaub 3,3 µg/m³, Stickstoffdioxid 11 µg/m³</dd>'));
   assert.ok(html.includes('<dt>Rhein</dt><dd><b>2,64 m</b></dd><dd class="fine">15 cm weniger als gestern</dd>'));
@@ -62,7 +61,7 @@ test('loadSide: a failing service only drops its own box', async () => {
   const side = await loadSide(async (url) => {
     if (url.includes('air-quality')) return JSON.stringify(fx('luft.json'));
     throw new Error('weg');
-  });
+  }, { retryDelay: 0 });
   assert.equal(side.weather, null);
   assert.equal(side.rhine, null);
   assert.equal(side.air.index, 21);

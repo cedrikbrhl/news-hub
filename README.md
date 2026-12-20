@@ -62,3 +62,10 @@ Cedrik am 20.12.2026: „Kannst du in die Seitenleiste noch den aktuellen Bitcoi
 - **Bitcoin-Kurs:** eine Zeile in „Köln heute“ (Seitenspalte bzw. Reiter am Handy) mit Kurs in Euro und Änderung seit 24 Stunden. Quelle CoinGecko (kostenlos, ohne Schlüssel), abgefragt im stündlichen Lauf. Die Seite selbst ruft den Kurs nicht ab, damit sie weiterhin niemanden anruft (der Test in `lively.test.js` sichert das); der Kurs ist also bis zu einer Stunde alt.
 - **Ohne Fußball:** `isFootball` in `src/feeds.js` entfernt Fußball beim Laden, zuerst an der Adresse (`/fussball/`, `/1-fc-koeln/`, `/bayer-leverkusen/` …), sonst an Begriffen im Titel; auf Sportseiten auch an Wörtern wie Trainer, Tor, Transfer, Leverkusen. Andere Sportarten (Handball, Hockey, Radsport …) bleiben.
 - **Krypto-Quellen:** Blocktrainer und BTC-ECHO als Technik-Quellen (je höchstens 5, unter „Alle“ seltener, im Reiter Technik alle). BTC-ECHO-Bezahlartikel erkennt die Seite an der Feed-Kategorie „Plus+“; das angehängte „Source: BTC-ECHO“ fällt aus den Anreißern weg. Jetzt 20 Quellen.
+
+## Wetter mit Symbolen und ohne Lücken (seit 20.12.2026)
+
+- Das Wetter in „Köln heute“ zeigt Symbole statt Worten. Die Wolken sind grau, Tropfen blau, Sonne und Blitz warm, der Mond hellgelb. Das gilt für jetzt, für drei Tage mit Regenrisiko und für Sonnenauf- und -untergang. Die Worte bleiben als Beschriftung für Vorleseprogramme (`aria-label`).
+- Die Wetter-Teile heißen `w-sun`, `w-cloud` usw. Die Klassen `i-sun` und `i-moon` gehören dem Knopf für hell/dunkel und werden dort je nach Modus ausgeblendet.
+- Open-Meteo antwortet GitHubs geteilten Servern manchmal mit HTTP 429. Deshalb bekommt jeder Dienst der Seitenspalte einen zweiten Versuch. Klappt auch der nicht, bleibt sein Wert vom letzten Lauf stehen, solange er höchstens vier Stunden alt ist. Der Bau veröffentlicht dafür `side.json` mit Zeitstempeln je Dienst.
+- Weil GitHubs stündlicher Zeitplan oft ausfällt, gibt es eine geplante Aufgabe in der Claude-App auf Cedriks Mac: „News Hub aktualisieren“. Sie läuft von 6:37 bis 23:37 Uhr jede Stunde und stößt den Lauf nur an, wenn der letzte älter als 50 Minuten ist.

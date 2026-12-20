@@ -104,7 +104,7 @@ function renderItem(a, now, big = []) {
 ${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button><details class="opts"><summary aria-label="Weitere Optionen">${DOTS}</summary><div class="menu"><button class="less" type="button" data-src="${esc(src.key)}" data-name="${esc(src.short ?? src.name)}">Weniger von ${esc(src.short ?? src.name)}</button></div></details></div></li>`;
 }
 
-const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--blocktrainer:#F7A440;--btcecho:#6FB2E6;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
+const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--blocktrainer:#F7A440;--btcecho:#6FB2E6;--hover:rgb(227 231 237/.05);--read:#6A7482;--wx-sun:#F5B83D;--wx-moon:#E8D28A;--wx-cloud:#A7B2C1;--wx-drop:#6AB0F0;--wx-snow:#A8D4F2;--wx-bolt:#F5C04A;color-scheme:dark';
 const darkRules = (sel) => `${sel}{${DARK_VARS}}
 ${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 ${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
@@ -141,7 +141,7 @@ ${bigSel(' .item img')}{aspect-ratio:2/1}
 ${bigSel(' h3')}{font-size:1.55rem}}`;
 
 const CSS = `
-:root{--card-pad:1rem;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
+:root{--card-pad:1rem;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;--wx-sun:#D98E04;--wx-moon:#A8861C;--wx-cloud:#8391A3;--wx-drop:#2B7BC8;--wx-snow:#4A9AD0;--wx-bolt:#D98E04;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
 --wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--klima:#0E7490;--diewelt:#1E3A5F;--sz:#0F766E;--veg:#4D7C0F;--eatthis:#C2410C;--blocktrainer:#B45309;--btcecho:#0369A1;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -289,16 +289,25 @@ ${BIG_CSS}
 .side{display:none}
 .side h2{margin:0 0 .9rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .wx{padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.now{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem}
+.now{display:flex;align-items:center;gap:.7rem;margin:0 0 .9rem}
 .temp{font:600 2.4rem/1 var(--serif);letter-spacing:-.02em}
-.cond{display:block;font-weight:600;font-size:.95rem}
 .sub{display:block;margin:.15rem 0 0;color:var(--muted);font-size:.8rem}
+.wxi{width:1.35rem;height:1.35rem;flex:none;vertical-align:middle}
+.wxi.big{width:2.9rem;height:2.9rem;stroke-width:1.6}
+.wxi.drop{width:.85rem;height:.85rem;margin-right:.15rem;vertical-align:-.1em}
+.wxi .w-sun{color:var(--wx-sun)}.wxi .w-moon{color:var(--wx-moon)}.wxi .w-cloud{color:var(--wx-cloud)}.wxi .w-drop{color:var(--wx-drop)}.wxi .w-snow{color:var(--wx-snow)}.wxi .w-bolt{color:var(--wx-bolt)}
+.wxi .w-sun circle{fill:color-mix(in srgb,var(--wx-sun) 25%,transparent)}
+.now .rain-now{margin:0 0 0 auto;font-size:.85rem;font-variant-numeric:tabular-nums}
 .days{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.3}
-.days th,.days td{padding:.32rem 0;border-top:1px solid var(--line);vertical-align:top}
+.days th,.days td{padding:.3rem 0;border-top:1px solid var(--line);vertical-align:middle}
 .days th{width:3.2rem;text-align:left;font-weight:600}
+.days .i{width:2rem}
+.days .r{color:var(--muted);font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 .days .t{padding-left:.6rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lo{color:var(--muted)}
-.wx > .sub{margin-top:.6rem}
+.sunline{display:flex;gap:1.2rem;margin-top:.6rem;font-variant-numeric:tabular-nums}
+.sunline span{display:inline-flex;align-items:center;gap:.35rem}
+.sunline .wxi{width:1.1rem;height:1.1rem}
 .facts{margin:0}
 .facts div{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:.85rem;font-weight:600}

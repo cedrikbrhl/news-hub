@@ -133,6 +133,8 @@ export const snapshot = (sections) =>
   Object.fromEntries(sections.filter((s) => !s.error && s.articles.length).map((s) => [s.key, { articles: s.articles, more: s.more ?? [] }]));
 
 const LIVE_DATA = 'https://cedrikbrhl.github.io/news-hub/data.json';
+/** Wetter, Luft, Pegel und Bitcoin vom letzten Lauf, falls ein Dienst ausfällt. */
+const LIVE_SIDE = 'https://cedrikbrhl.github.io/news-hub/side.json';
 
 /** Alle Zeitungen ausgefallen? Dann lieber die alte Seite stehen lassen. */
 export const allFailed = (sections) => sections.every((s) => s.error) || sections.every((s) => s.articles.length === 0);
@@ -177,7 +179,14 @@ async function main() {
   } catch (err) {
     console.warn(`Letzter Stand nicht lesbar: ${err.message}`);
   }
-  const [sections, side] = await Promise.all([buildSections(fetchText, new Date(), { previous }), loadSide(fetchText)]);
+  let previousSide = {};
+  try {
+    previousSide = JSON.parse(await fetchText(LIVE_SIDE));
+  } catch (err) {
+    console.warn(`Letzte Seitenspalte nicht lesbar: ${err.message}`);
+  }
+  const now = new Date();
+  const [sections, side] = await Promise.all([buildSections(fetchText, now, { previous }), loadSide(fetchText, { now, previous: previousSide })]);
   if (allFailed(sections)) {
     console.error('Keine Zeitung erreichbar – Seite wird nicht ersetzt.');
     process.exitCode = 1;
@@ -186,6 +195,7 @@ async function main() {
   await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
   await writeSite('dist/test', testRedirect());
   await writeFile('dist/data.json', JSON.stringify(snapshot(sections)));
+  await writeFile('dist/side.json', JSON.stringify(side));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel${s.stale ? ' (vom letzten Lauf)' : ''}`}`);
 }
 
