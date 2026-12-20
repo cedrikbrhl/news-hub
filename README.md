@@ -78,3 +78,7 @@ Cedrik, 20.12.2026: „Gerne alles umsetzen. Und die Benachrichtigungszahl bei "
 - **Alter Stand:** Die Seite kennt ihre Bauzeit (`data-built`). Ist sie älter als zwei Stunden, erscheint unter „Stand … Uhr“ ein farbiger Hinweis „Seit N Std. nicht aktualisiert“. Das rechnet nur der Browser, es wird nichts abgerufen.
 - **Unwetterwarnungen:** Der Bau holt stündlich die amtlichen DWD-Warnungen für Köln über Bright Sky (`api.brightsky.dev/alerts?lat=50.94&lon=6.96`, offene DWD-Daten). dwd.de selbst sperrt automatische Abrufe per robots.txt, deshalb nicht direkt. Laufende Warnungen stehen farbig nach DWD-Stufe über dem Wetter in „Köln heute“. Am Handy ersetzt ein Warndreieck das Wettersymbol im Kopf. Abgelaufene Warnungen blendet der Browser selbst aus.
 - **Suche:** Die Lupe im Kopf öffnet ein Suchfeld. Gesucht wird über alle Artikel, egal welche Rubrik gewählt ist. Jedes Wort muss vorkommen, Groß- und Kleinschreibung sowie Umlaute sind egal. Das X leert die Suche. Die Suche läuft nur im Browser, und Wischen ist während einer Suche aus.
+
+## Zweiter Zeitplan (seit 20.12.2026)
+
+GitHub lässt Läufe des Stunden-Zeitplans oft aus. Deshalb gibt es jetzt zwei Zeitpläne: um :07 und um :37 jeder Stunde. Fällt einer aus, springt meist der andere ein. Cedrik, 20.12.2026: „Ja, mach den zweiten Zeitplan“. Die geplante Aufgabe auf dem Mac bleibt als Reserve. Sie stößt nur an, wenn der letzte Lauf älter als 50 Minuten ist.

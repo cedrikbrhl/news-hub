@@ -18,3 +18,9 @@ test('page is rebuilt every hour (minute 7, not on the full hour)', () => {
   assert.match(yml, /cron: '7 \* \* \* \*'/);
   assert.ok(!yml.includes("'2 5 * * *'"));
 });
+
+// Cedrik, 20.12.2026: „Ja, mach den zweiten Zeitplan“ – GitHub lässt Stundenläufe oft aus, der zweite springt ein.
+test('a second hourly schedule at minute 37 backs up the first', () => {
+  const yml = file('.github/workflows/daily.yml').toString();
+  assert.match(yml, /cron: '37 \* \* \* \*'/);
+});

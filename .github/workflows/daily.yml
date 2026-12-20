@@ -3,6 +3,7 @@ name: News Hub stündlich
 on:
   schedule:
     - cron: '7 * * * *'   # jede Stunde, 7 Minuten nach (volle Stunden sind bei GitHub oft verspätet)
+    - cron: '37 * * * *'  # zweiter Anstoß zur halben Stunde, falls GitHub den ersten auslässt (Cedrik, 20.12.2026)
   workflow_dispatch:
   push:
     branches: [main]
