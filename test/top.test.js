@@ -91,3 +91,12 @@ test('a WDR highlight (feed field "top") is not mistaken for a Top-Geschichte', 
   const html = page([sec('wdr', 'WDR', [{ ...art('Einzelmeldung über Bienen', 1), top: true }], 'koeln')]);
   assert.ok(!html.includes(' data-top>'));
 });
+
+// Cedrik, 20.12.2026 (Screenshot): „Der strich sieht noch komisch aus“
+test('Top-Geschichten heading has no dangling line and starts where the card text starts', () => {
+  const html = page([]);
+  assert.ok(html.includes('.top .more-head::after{content:none}'));
+  // nur am Desktop: am Handy reichen die Kacheln bis an den Rand, die Überschrift steht dort schon richtig
+  assert.ok(html.includes('.item{padding:1.35rem var(--card-pad) 1.4rem}\n.top .more-head,.top .more-sub{padding-inline:var(--card-pad)}'));
+  assert.match(html, /\.item\{padding:1\.35rem var\(--card-pad\) 1\.4rem\}/);
+});

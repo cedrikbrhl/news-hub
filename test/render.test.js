@@ -336,7 +336,7 @@ test('desktop: more air – larger teaser with more line spacing, more space bet
   const html = page();
   const desk = html.slice(html.indexOf('@media (min-width:760px)'));
   assert.ok(desk.includes('.teaser{font-size:1rem;line-height:1.6;margin-top:.6rem}'));
-  assert.ok(desk.includes('.item{padding:1.35rem .9rem 1.4rem}'));
+  assert.ok(desk.includes(':root{--card-pad:.9rem}\n.item{padding:1.35rem var(--card-pad) 1.4rem}'));
   assert.ok(desk.includes('.meta{margin-bottom:.55rem}'));
   assert.ok(desk.includes('h3{font-size:1.25rem;line-height:1.32}'));
   assert.ok(html.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));
@@ -379,7 +379,8 @@ test('desktop: slightly bigger pictures for the wider column', () => {
 test('phone: more air – more space between entries, under the source line and around the teaser', () => {
   const html = page();
   const phone = html.slice(0, html.indexOf('@media (min-width:760px)'));
-  assert.ok(phone.includes('.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}'));
+  assert.ok(phone.includes(':root{--card-pad:1rem;'));
+  assert.ok(phone.includes('.item{display:block;padding:1.15rem var(--card-pad) 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}'));
   assert.ok(phone.includes('.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;'));
   assert.ok(phone.includes('h3{font:600 1.1rem/1.32 var(--serif);'));
   assert.ok(phone.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));

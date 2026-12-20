@@ -141,7 +141,7 @@ ${bigSel(' .item img')}{aspect-ratio:2/1}
 ${bigSel(' h3')}{font-size:1.55rem}}`;
 
 const CSS = `
-:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
+:root{--card-pad:1rem;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
 --wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--klima:#0E7490;--diewelt:#1E3A5F;--sz:#0F766E;--veg:#4D7C0F;--eatthis:#C2410C;--blocktrainer:#B45309;--btcecho:#0369A1;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -204,7 +204,7 @@ ${FILTER_CSS}
 main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
-.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.item{display:block;padding:1.15rem var(--card-pad) 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.feed li:hover{background:var(--hover)}}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
@@ -241,7 +241,7 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .menu button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media (hover:hover){.opts summary:hover{color:var(--ink)}.menu button:hover{background:var(--hover)}}
 .top{margin-bottom:1.5rem}
-.top .feed-top{border-bottom:1px solid var(--line)}
+.top .feed-top{border-bottom:1px solid var(--line)}.top .more-head::after{content:none}
 .less-box{margin:1rem .4rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
 .less-box p{margin:0 0 .5rem}
 .less-list{color:var(--ink);font-weight:600}
@@ -269,7 +269,9 @@ header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}
 .weekday,.day{grid-column:1}
 .updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}
 .feed{margin:0}
-.item{padding:1.35rem .9rem 1.4rem}
+:root{--card-pad:.9rem}
+.item{padding:1.35rem var(--card-pad) 1.4rem}
+.top .more-head,.top .more-sub{padding-inline:var(--card-pad)}
 .meta{margin-bottom:.55rem}
 .kicker{margin-bottom:.2rem}
 h3{font-size:1.25rem;line-height:1.32}
