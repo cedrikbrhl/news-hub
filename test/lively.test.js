@@ -65,12 +65,18 @@ test('saving adds to the front, saving again removes, list is capped', () => {
 
 test('every article has a bookmark button next to (not inside) its link', () => {
   const html = page();
-  assert.match(html, /<\/a><button class="save" type="button" aria-pressed="false" aria-label="Merken">.*?<\/button><\/li>/);
+  // Aktionszeile unter dem Anreißer (Cedrik, 20.12.2026), nicht mehr oben rechts
+  assert.match(html, /<\/a><div class="act"><button class="save" type="button" aria-pressed="false"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="save-t">Merken<\/span><\/button><\/div><\/li>/);
+  assert.ok(!html.includes('.meta{padding-right'));
 });
 
 test('"Gemerkt" is the last tab, with its own list and an empty hint', () => {
   const html = page();
-  assert.match(html, /<input type="radio" name="f" id="f-umwelt">.*\n<input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt">Gemerkt<\/label>/);
+  // fest am rechten Rand der Rubrikleiste, scrollt nicht mit (Cedrik, 20.12.2026)
+  assert.match(html, /<\/fieldset>\n<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="t">Gemerkt<\/span><span class="n"><\/span><\/label><\/div>/);
+  assert.ok(!/<fieldset class="filter"><legend class="sr">Rubriken[^]*?id="f-gemerkt"[^]*?<\/fieldset>/.test(html.split('<div class="pin">')[0] + '</fieldset>'));
+  assert.ok(html.includes('.cats{display:flex;align-items:center}'));
+  assert.ok(html.includes('.filter+.nav-h,.cats+.nav-h{margin-top:1.6rem}'), 'Abstand vor „Quellen“ in der linken Spalte');
   assert.ok(html.includes('<section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>'));
   assert.ok(html.includes('body:has(#f-gemerkt:checked) .feed-main,body:has(#f-gemerkt:checked) .more,body:has(#f-gemerkt:checked) .end,body:has(#f-gemerkt:checked) .notice{display:none}'));
   assert.ok(html.includes('["alle","koeln","welt","technik","umwelt","gemerkt"]'));

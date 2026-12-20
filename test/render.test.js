@@ -430,7 +430,7 @@ const wideCss = (html) => html.slice(html.indexOf('@media (min-width:1180px)'));
 
 test('left column: headings "Rubriken" and "Quellen", one filter per live source, A to Z with its colour', () => {
   const html = two();
-  assert.match(html, /<nav>\n<h2 class="nav-h" aria-hidden="true">Rubriken<\/h2>\n<fieldset class="filter"><legend class="sr">Rubriken<\/legend>/);
+  assert.match(html, /<nav>\n<h2 class="nav-h" aria-hidden="true">Rubriken<\/h2>\n<div class="cats">\n<fieldset class="filter"><legend class="sr">Rubriken<\/legend>/);
   assert.match(html, /<h2 class="nav-h" aria-hidden="true">Quellen<\/h2>\n<fieldset class="filter by-src"><legend class="sr">Quellen<\/legend>/);
   const k = html.indexOf('id="f-s-ksta"'), z = html.indexOf('id="f-s-zeit"');
   assert.ok(k > 0 && z > k, 'KStA vor Zeit');

@@ -74,7 +74,7 @@ export const liveScript = () => `(function () {
   setInterval(times, 60000);
 
   // Merken
-  var list = document.querySelector('.feed-saved'), tab = document.querySelector('label[for="f-gemerkt"]');
+  var list = document.querySelector('.feed-saved'), tab = document.querySelector('.pin .n');
   var show = function () {
     var saved = get('nh-saved') || [], on = {};
     saved.forEach(function (s) { on[s.u] = 1; });
@@ -82,10 +82,11 @@ export const liveScript = () => `(function () {
     $$('.save').forEach(function (b) {
       var li = b.closest('li'), yes = !!on[href(li)];
       b.setAttribute('aria-pressed', yes ? 'true' : 'false');
-      b.setAttribute('aria-label', yes ? 'Gemerkt, nicht mehr merken' : 'Merken');
+      var t = b.querySelector('.save-t');
+      if (t) t.textContent = yes ? 'Gemerkt' : 'Merken';
     });
     document.body.classList.toggle('has-saved', saved.length > 0);
-    if (tab) tab.textContent = saved.length ? 'Gemerkt ' + saved.length : 'Gemerkt';
+    if (tab) tab.textContent = saved.length ? String(saved.length) : '';
     times();
   };
   document.addEventListener('click', function (e) {

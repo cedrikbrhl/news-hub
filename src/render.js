@@ -98,7 +98,7 @@ function renderItem(a, now, big = []) {
   return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
 <div class="row"><div class="head">${hot}${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
-${teaser}</a><button class="save" type="button" aria-pressed="false" aria-label="Merken">${BOOKMARK}</button></li>`;
+${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button></div></li>`;
 }
 
 const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
@@ -174,14 +174,22 @@ header{padding:.9rem .25rem 1.4rem}
 nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;background:color-mix(in srgb,var(--bg) 88%,transparent);
 border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .filter{display:flex;gap:.25rem;margin:0 -.4rem;padding:0;border:0;min-width:0;overflow-x:auto;scrollbar-width:none}
-.filter input{position:absolute;opacity:0;pointer-events:none}
-.filter label{display:flex;align-items:center;flex:none;min-height:44px;padding:0 .85rem;border-radius:999px;
+.pin input,.filter input{position:absolute;opacity:0;pointer-events:none}
+.pin label,.filter label{display:flex;align-items:center;flex:none;min-height:44px;padding:0 .85rem;border-radius:999px;
 font:600 .95rem/1 var(--sans);color:var(--muted);cursor:pointer}
-.filter label:hover{color:var(--ink)}
-.filter input:checked+label{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-.filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
+.pin label:hover,.filter label:hover{color:var(--ink)}
+.pin input:checked+label,.filter input:checked+label{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+.pin input:focus-visible+label,.filter input:focus-visible+label{outline:3px solid var(--accent);outline-offset:1px}
 ${FILTER_CSS}
 .nav-h,.by-src{display:none}
+.cats{display:flex;align-items:center}
+.cats .filter{flex:1}
+.pin{flex:none;margin-left:.35rem;padding-left:.35rem;border-left:1px solid var(--line)}
+.pin label{gap:.35rem;padding:0 .75rem}
+.pin svg{width:1.1rem;height:1.1rem}
+.pin .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pin .n{font-variant-numeric:tabular-nums}
+.pin .n:empty{display:none}
 .sw{flex:none;width:.5rem;height:.5rem;margin-right:.6rem;border-radius:50%;background:var(--c)}
 .more{margin-top:2.25rem}
 .more-head{display:flex;align-items:center;gap:.75rem;margin:0;font:600 1.15rem/1.2 var(--serif)}
@@ -213,10 +221,10 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .item:visited .veil{background-color:rgb(255 255 255/.55)}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
 .hot{display:inline-flex;margin:0 0 .4rem;padding:.15rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:650 .75rem/1.3 var(--sans)}
-.feed li{position:relative}
-.meta{padding-right:2.2rem}
-.save{position:absolute;top:.5rem;right:.1rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.save svg{width:1.15rem;height:1.15rem}
+.feed li>.item{padding-bottom:.4rem}
+.act{display:flex;justify-content:flex-end;padding:0 .4rem .5rem}
+.save{display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem;padding:0 .65rem;border:0;border-radius:999px;background:none;color:var(--muted);font:600 .8rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.save svg{width:1rem;height:1rem}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
 .save:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
@@ -251,7 +259,8 @@ h3{font-size:1.25rem;line-height:1.32}
 .item .head{grid-column:1}
 .item .pic{grid-column:2;grid-row:2/span 2}
 .item .teaser{grid-column:1}
-.save{top:.75rem;right:.05rem}}
+.feed li>.item{padding-bottom:.5rem}
+.act{padding:0 .3rem .6rem}}
 ${BIG_CSS}
 .side{display:none}
 .side h2{margin:0 0 .9rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
@@ -280,9 +289,13 @@ ${BIG_CSS}
 header{grid-column:2}
 nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;margin:0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .filter{flex-direction:column;gap:.15rem;margin:0;overflow:visible}
-.filter label{min-height:40px}
+.filter label,.pin label{min-height:40px}
+.cats{display:block}
+.pin{margin:.15rem 0 0;padding:0;border:0}
+.pin label{gap:.5rem;padding:0 .85rem}
+.pin .t{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 .nav-h{display:block;margin:0 0 .5rem .85rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
-.filter+.nav-h{margin-top:1.6rem}
+.filter+.nav-h,.cats+.nav-h{margin-top:1.6rem}
 .by-src{display:flex}
 .extra{display:none;flex-direction:column;gap:.15rem}
 #more-src:checked~.extra,.extra:has(input:checked){display:flex}
@@ -402,11 +415,13 @@ ${srcCss}</style>
 </header>
 <nav>
 <h2 class="nav-h" aria-hidden="true">Rubriken</h2>
+<div class="cats">
 <fieldset class="filter"><legend class="sr">Rubriken</legend>
 ${radio('alle', 'Alle', true)}
 ${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
-${radio('gemerkt', 'Gemerkt')}
 </fieldset>
+<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt">${BOOKMARK}<span class="t">Gemerkt</span><span class="n"></span></label></div>
+</div>
 <h2 class="nav-h" aria-hidden="true">Quellen</h2>
 <fieldset class="filter by-src"><legend class="sr">Quellen</legend>
 ${srcRadios(bySrc.filter((s) => s.paper))}
