@@ -305,7 +305,7 @@ test('further articles: the section hides when the active filter has nothing in 
 test('filter bar like a feed app: plain text tabs in one row, a line below, no grey box', () => {
   const html = page();
   assert.ok(html.includes('.filter{display:flex;gap:.25rem;'));
-  assert.ok(!html.includes('grid-template-columns:repeat(4,1fr)'));
+  assert.ok(!/\.filter\{[^}]*grid-template-columns:repeat\(4,1fr\)/.test(html), 'Rubriken in einer Reihe, nicht als Raster');
   assert.ok(html.includes('nav{position:sticky;top:0;z-index:2;margin:0 -1rem;padding:.4rem 1rem;'));
   assert.match(html, /nav\{[^}]*border-bottom:1px solid var\(--line\)/);
 });

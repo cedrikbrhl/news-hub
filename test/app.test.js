@@ -1,24 +1,54 @@
 // Testansicht „App“ (Cedrik, 20.12.2026): Reddit und Apple News mischen, Zusammenfassen und volle Breite bleiben,
-// Leiste unten und App-Anmutung „gerne mal testen“. Die normale Seite bleibt unverändert.
+// Leiste unten und App-Anmutung „gerne mal testen“; danach „Mach das gerne so als Hauptseite!“.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderPage } from '../src/render.js';
 import { liveScript } from '../src/live.js';
+import { barScript } from '../src/bar.js';
+import { testRedirect } from '../src/build.js';
 
 const NOW = new Date('2026-12-19T05:02:00Z');
 const art = (o = {}) => ({ id: '1', title: 'Titel', link: 'https://x.de/a', teaser: 'Anreißer', image: null, paid: null, author: null, date: null, ...o });
 const sec = (o = {}) => ({ key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', lang: 'de', articles: [art()], error: false, ...o });
-const page = (variant) => renderPage({ sections: [sec()], updatedAt: NOW, variant });
+const page = () => renderPage({ sections: [sec()], updatedAt: NOW });
 
-test('the normal page stays as it is: no bottom bar, no app look', () => {
+test('the app look is now the main page, without the test hint', () => {
   const html = page();
-  assert.ok(!html.includes('<nav class="tabbar"') && !html.includes('.tabbar{'));
-  assert.ok(html.includes('<body>\n'));
-  assert.ok(html.includes('<div class="pin">'));
+  assert.ok(html.includes('<body class="app">'));
+  assert.ok(html.includes('<nav class="tabbar"'));
+  assert.ok(!html.includes('testnote') && !html.includes('Testansicht'));
+});
+
+test('the old test address forwards to the main page', () => {
+  const html = testRedirect();
+  assert.match(html, /^<!DOCTYPE html>/);
+  assert.ok(html.includes('<meta http-equiv="refresh" content="0; url=../">'));
+  assert.ok(html.includes('<a href="../">'));
+});
+
+test('bar sits lower: smaller gap above the bottom edge (Cedrik: „ein bisschen weiter runter“)', () => {
+  assert.match(page(), /\.tabbar\{[^}]*bottom:calc\(\.35rem \+ env\(safe-area-inset-bottom\) \* \.45\)/);
+});
+
+// Ursache des Fehlers auf „Köln heute“ und „Quellen“: die Regel für die obere Leiste traf jedes <nav>,
+// also auch die Leiste unten. Die stand dann im Seitenfluss statt fest am Rand.
+test('Köln heute and Quellen leave the bottom bar fixed', () => {
+  const html = page();
+  assert.ok(!/:checked\) nav[,{]/.test(html), 'Regel darf nicht jedes nav treffen');
+  assert.ok(html.includes('body:has(#f-koelnheute:checked) nav:not(.tabbar),body:has(#f-quellen:checked) nav:not(.tabbar){position:static;'));
+});
+
+test('page script: a tab change starts at the top of the page', () => {
+  const js = barScript();
+  assert.ok(js.includes("querySelector('.tabbar')"));
+  assert.ok(js.includes("'change'") && js.includes('scrollTo(0, 0)'));
+  assert.ok(!js.includes('translateY'), 'keine Notlösung per Verschieben mehr');
+  assert.ok(!/fetch|XMLHttpRequest|sendBeacon/.test(js));
+  assert.ok(page().includes(js));
 });
 
 test('test page has a bottom bar: Heute, Gemerkt, Köln heute, Quellen', () => {
-  const html = page('test');
+  const html = page();
   assert.ok(html.includes('<body class="app">'));
   const bar = html.slice(html.indexOf('<nav class="tabbar"'), html.indexOf('</nav>', html.indexOf('<nav class="tabbar"')));
   const fors = [...bar.matchAll(/<label for="f-([a-z-]+)" class="tab[^"]*">/g)].map((m) => m[1]);
@@ -32,7 +62,7 @@ test('test page has a bottom bar: Heute, Gemerkt, Köln heute, Quellen', () => {
 });
 
 test('Köln heute and Quellen are their own pages; the feed steps aside', () => {
-  const html = page('test');
+  const html = page();
   assert.ok(html.includes('body:has(#f-koelnheute:checked) main,body:has(#f-quellen:checked) main{display:none}'));
   assert.ok(html.includes('body:has(#f-koelnheute:checked) .side{display:block}'));
   assert.ok(html.includes('body:has(#f-quellen:checked) .by-src{display:flex}'));
@@ -40,14 +70,13 @@ test('Köln heute and Quellen are their own pages; the feed steps aside', () => 
 });
 
 test('test page: app look with bold headlines without serifs, filled rubric chips, a way back', () => {
-  const html = page('test');
+  const html = page();
   assert.ok(html.includes('.app h3{font:700 '));
   assert.ok(html.includes('.app .filter input:checked+label{background:var(--ink);color:var(--bg)}'));
   assert.ok(html.includes('.app .pin{display:none}'), 'Gemerkt sitzt unten statt oben');
   // am breiten Bildschirm gibt es keine Leiste unten: dort bleiben „Gemerkt“ und die schlichte Seitenleiste
   const wide = html.slice(html.indexOf('@media (max-width:1179px){', html.indexOf('.testnote{')));
   for (const r of ['.app .pin{display:none}', '.app .filter label{', '.app .filter input:checked+label{']) assert.ok(wide.includes(r), r);
-  assert.match(html, /<p class="testnote">Testansicht\. <a href="\.\.\/">Zur normalen Seite<\/a><\/p>/);
 });
 
 test('saved count goes to every count badge, top and bottom', () => {

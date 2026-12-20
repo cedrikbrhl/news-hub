@@ -150,6 +150,21 @@ export async function writeSite(dir, html) {
   await writeFile(`${dir}/index.html`, html);
 }
 
+/** Die frühere Testansicht /test/ ist seit 20.12.2026 die Hauptseite: alte Lesezeichen leiten weiter. */
+export function testRedirect() {
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../">
+<title>News Hub</title>
+</head>
+<body><p>Die Testansicht ist jetzt die Hauptseite: <a href="../">News Hub öffnen</a>.</p></body>
+</html>
+`;
+}
+
 async function main() {
   let previous = {};
   try {
@@ -164,7 +179,7 @@ async function main() {
     return;
   }
   await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
-  await writeSite('dist/test', renderPage({ sections, updatedAt: new Date(), side, variant: 'test' }));
+  await writeSite('dist/test', testRedirect());
   await writeFile('dist/data.json', JSON.stringify(snapshot(sections)));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel${s.stale ? ' (vom letzten Lauf)' : ''}`}`);
 }
