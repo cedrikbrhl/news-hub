@@ -343,7 +343,10 @@ test('desktop: teaser sits next to the picture, directly under the headline (no 
 
 test('hover highlights the whole entry between the dividers', () => {
   const html = page();
-  assert.ok(html.includes('.feed li:has(.item:hover,.item:active){background:var(--hover)}'));
+  // nur mit echter Maus: am Handy blieb der Effekt beim Scrollen hängen (Cedrik, 20.12.2026)
+  assert.ok(html.includes('@media (hover:hover){.feed li:has(.item:hover){background:var(--hover)}}'));
+  assert.ok(!html.includes('.item:active'));
+  assert.ok(html.includes('-webkit-tap-highlight-color:transparent'));
   assert.ok(!html.includes('.item:active,.item:hover{background'));
   assert.ok(!html.includes('.item,.also{border-radius:10px}'));
 });
@@ -364,7 +367,7 @@ test('desktop: slightly bigger pictures for the wider column', () => {
 test('phone: more air – more space between entries, under the source line and around the teaser', () => {
   const html = page();
   const phone = html.slice(0, html.indexOf('@media (min-width:760px)'));
-  assert.ok(phone.includes('.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none}'));
+  assert.ok(phone.includes('.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}'));
   assert.ok(phone.includes('.meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;'));
   assert.ok(phone.includes('h3{font:600 1.1rem/1.32 var(--serif);'));
   assert.ok(phone.includes('.teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}'));

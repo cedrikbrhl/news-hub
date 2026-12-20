@@ -100,6 +100,7 @@ ${DARK}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans)}
+body{overflow-x:clip}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
 header{padding:.9rem .25rem 1.4rem}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}
@@ -117,7 +118,7 @@ header{padding:.9rem .25rem 1.4rem}
 .reload svg{transition:transform .45s ease}
 .reload:active svg{transform:rotate(160deg)}
 @media (prefers-reduced-motion:reduce){.reload svg{transition:none}}
-@media (prefers-reduced-motion:no-preference){@keyframes sw-l{from{opacity:.35;transform:translateX(28px)}}@keyframes sw-r{from{opacity:.35;transform:translateX(-28px)}}main.swipe-l{animation:sw-l .2s ease-out}main.swipe-r{animation:sw-r .2s ease-out}}
+@media (prefers-reduced-motion:no-preference){@keyframes sw-l{from{opacity:0;transform:translateX(12px)}}@keyframes sw-r{from{opacity:0;transform:translateX(-12px)}}main.swipe-l{animation:sw-l .28s cubic-bezier(.2,.7,.2,1)}main.swipe-r{animation:sw-r .28s cubic-bezier(.2,.7,.2,1)}}
 .weekday{font:600 clamp(2.6rem,12vw,3.6rem)/1 var(--serif);letter-spacing:-0.02em;margin:0}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
 .updated{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;color:var(--muted);font-size:.875rem;margin:1rem 0 0}
@@ -143,8 +144,8 @@ ${FILTER_CSS}
 main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
-.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none}
-.feed li:has(.item:hover,.item:active){background:var(--hover)}
+.item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.feed li:has(.item:hover){background:var(--hover)}}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}

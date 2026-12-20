@@ -42,3 +42,13 @@ test('page carries the swipe script on the article list, passive touch listeners
   assert.ok(last.includes("querySelector('main')"));
   assert.match(html, /@media \(prefers-reduced-motion:no-preference\)\{[^\n]*main\.swipe-l\{animation:/);
 });
+
+test('swipe motion is soft: fade with a small slide, eased, and the page cannot shift sideways', () => {
+  const html = renderPage({ sections: [{ key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', lang: 'de', articles: [], error: false }], updatedAt: new Date('2026-12-20T07:00:00Z') });
+  const kf = html.match(/@keyframes sw-l\{from\{([^}]*)\}\}/)[1];
+  assert.ok(kf.includes('opacity:0'));
+  const px = Number(kf.match(/translateX\((\d+)px\)/)[1]);
+  assert.ok(px > 0 && px <= 12, `Weg ${px}px`);
+  assert.match(html, /main\.swipe-l\{animation:sw-l \.28s cubic-bezier\(/);
+  assert.ok(html.includes('body{overflow-x:clip}') || /body\{[^}]*overflow-x:clip/.test(html));
+});
