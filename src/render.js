@@ -104,7 +104,7 @@ function renderItem(a, now, big = []) {
 ${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button><details class="opts"><summary aria-label="Weitere Optionen">${DOTS}</summary><div class="menu"><button class="less" type="button" data-src="${esc(src.key)}" data-name="${esc(src.short ?? src.name)}">Weniger von ${esc(src.short ?? src.name)}</button></div></details></div></li>`;
 }
 
-const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--blocktrainer:#F7A440;--btcecho:#6FB2E6;--hover:rgb(227 231 237/.05);--read:#6A7482;--wx-sun:#F5B83D;--wx-moon:#E8D28A;--wx-cloud:#A7B2C1;--wx-drop:#6AB0F0;--wx-snow:#A8D4F2;--wx-bolt:#F5C04A;color-scheme:dark';
+const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--blocktrainer:#F7A440;--btcecho:#6FB2E6;--hover:rgb(227 231 237/.05);--read:#6A7482;--wx-sun:#F5B83D;--wx-moon:#E8D28A;--wx-cloud:#A7B2C1;--wx-drop:#6AB0F0;--wx-snow:#A8D4F2;--wx-bolt:#F5C04A;--warn-fg:#F5A35C;--sev-minor:#F2C94C;--sev-moderate:#F59A4A;--sev-severe:#F27272;--sev-extreme:#C79BF2;color-scheme:dark';
 const darkRules = (sel) => `${sel}{${DARK_VARS}}
 ${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 ${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
@@ -141,7 +141,7 @@ ${bigSel(' .item img')}{aspect-ratio:2/1}
 ${bigSel(' h3')}{font-size:1.55rem}}`;
 
 const CSS = `
-:root{--card-pad:1rem;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;--wx-sun:#D98E04;--wx-moon:#A8861C;--wx-cloud:#8391A3;--wx-drop:#2B7BC8;--wx-snow:#4A9AD0;--wx-bolt:#D98E04;
+:root{--card-pad:1rem;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;--wx-sun:#D98E04;--wx-moon:#A8861C;--wx-cloud:#8391A3;--wx-drop:#2B7BC8;--wx-snow:#4A9AD0;--wx-bolt:#D98E04;--warn-fg:#B54708;--sev-minor:#B38300;--sev-moderate:#D9620B;--sev-severe:#C62828;--sev-extreme:#7B1FA2;
 --zeit:#4B5563;--ksta:#1F6FB2;--spiegel:#C9480F;--express:#C2185B;--nyt:#8A6420;--polizei:#2E7D5B;
 --wdr:#0E7C86;--stadt:#B42318;--decoder:#6D28D9;--mac:#4338CA;--fuji:#5F7F0E;--taz:#15803D;--utopia:#A16207;--klima:#0E7490;--diewelt:#1E3A5F;--sz:#0F766E;--veg:#4D7C0F;--eatthis:#C2410C;--blocktrainer:#B45309;--btcecho:#0369A1;--hover:rgb(28 36 48/.04);--read:#8D97A4;
 --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -156,16 +156,44 @@ main{touch-action:pan-y pinch-zoom}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
 header{padding:.9rem .25rem 1.4rem}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}
-.brand{display:flex;align-items:center;gap:.6rem;margin:0;font:600 1.05rem/1 var(--serif);letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:.6rem;margin:0;white-space:nowrap;font:600 1.05rem/1 var(--serif);letter-spacing:.01em}
 .mark{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.5rem;background:color-mix(in srgb,var(--ink) 7%,transparent);font:600 1.2rem/1 var(--serif)}
 .tools{display:flex;align-items:center;gap:.4rem}
 .wxchip{display:flex;align-items:center;gap:.3rem;margin-right:.35rem;font:600 .95rem/1 var(--sans);font-variant-numeric:tabular-nums}
 .wxchip svg{width:1.25rem;height:1.25rem;color:var(--muted)}
+.wxchip .warn-i{width:1.1rem;height:1.1rem;color:var(--sev)}
+.sev-minor{--sev:var(--sev-minor)}.sev-moderate{--sev:var(--sev-moderate)}.sev-severe{--sev:var(--sev-severe)}.sev-extreme{--sev:var(--sev-extreme)}
+.warns{display:grid;gap:.6rem;margin:0 0 1.3rem}
+.warns[hidden],.warn[hidden]{display:none}
+.warn{padding:.7rem .85rem;border-left:3px solid var(--sev);border-radius:.6rem;background:color-mix(in srgb,var(--sev) 12%,transparent)}
+.warn-h{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .45rem;margin:0;font-size:.92rem;line-height:1.3}
+.warn-i{width:1.1rem;height:1.1rem;flex:none;color:var(--sev)}
+.warn-t{width:100%;padding-left:1.55rem;color:var(--muted);font-size:.8rem}
+.warn-d{margin:.4rem 0 0;font-size:.85rem;line-height:1.45}
+.stale{width:fit-content;margin:.6rem 0 0;padding:.3rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--warn-fg) 14%,transparent);color:var(--warn-fg);font-size:.875rem;font-weight:600}
+.stale[hidden]{display:none}
+.search{margin:-1rem 0 1.6rem}
+.search[hidden]{display:none}
+.sfield{position:relative}
+.search input::-webkit-search-cancel-button{display:none}
+.search-x{position:absolute;top:50%;right:.35rem;display:grid;place-items:center;width:2.25rem;height:2.25rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);cursor:pointer;transform:translateY(-50%)}
+.search-x[hidden]{display:none}
+.search-x svg{width:1rem;height:1rem}
+.search-x:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.search input{width:100%;min-height:46px;padding:0 3rem 0 1.1rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font:16px/1.2 var(--sans)}
+.search input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hits{margin:.55rem .5rem 0;color:var(--muted);font-size:.875rem}
+.hits:empty{display:none}
+body.searching .feed-main>li:not(.hit),body.searching .feed-more>li:not(.hit){display:none!important}
+body.searching .feed-main>li.hit,body.searching .feed-more>li.hit{display:list-item!important}
+body.searching .more{display:block!important}
+body.searching .top,body.searching .more-head,body.searching .more-sub,body.searching .saved,body.searching .notice{display:none!important}
 .tool{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}
 .tool:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
 .tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tool[hidden]{display:none}
 .tool svg{width:1.2rem;height:1.2rem}
+@media (max-width:430px){.bar{gap:.5rem}.tools{gap:.3rem}.tool{width:2.5rem;height:2.5rem}.wxchip{margin-right:.15rem}}
 .i-sun{display:none}
 .reload svg{transition:transform .45s ease}
 .reload:active svg{transform:rotate(160deg)}
@@ -193,8 +221,6 @@ ${FILTER_CSS}
 .pin label{gap:.35rem;padding:0 .75rem}
 .pin svg{width:1.1rem;height:1.1rem}
 .pin .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pin .n{font-variant-numeric:tabular-nums}
-.pin .n:empty{display:none}
 .sw{flex:none;width:.5rem;height:.5rem;margin-right:.6rem;border-radius:50%;background:var(--c)}
 .more{margin-top:2.25rem}
 .more-head{display:flex;align-items:center;gap:.75rem;margin:0;font:600 1.15rem/1.2 var(--serif)}
@@ -266,8 +292,13 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:3rem}
 @media (min-width:760px){.wrap{max-width:52rem}
 header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}
 .bar{grid-column:1/-1}
+.search{grid-column:1/-1;grid-row:2}
+.weekday{grid-row:3}
+.fresh{grid-column:1;grid-row:5}
+.stale{grid-column:2;grid-row:5;justify-self:end}
 .weekday,.day{grid-column:1}
-.updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}
+.day{grid-column:1;grid-row:4}
+.updated{grid-column:2;grid-row:3/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}
 .feed{margin:0}
 :root{--card-pad:.9rem}
 .item{padding:1.35rem var(--card-pad) 1.4rem}
@@ -366,7 +397,8 @@ function splitEntries(sections) {
 }
 
 const icon = (cls, body) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
-const TOOLS = `<a class="tool reload" href="./" aria-label="Neu laden" title="Neu laden">${icon('', '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>')}</a>`
+const TOOLS = `<button class="tool find" type="button" aria-label="Suchen" aria-expanded="false" title="Suchen">${icon('', '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button>`
+  + `<a class="tool reload" href="./" aria-label="Neu laden" title="Neu laden">${icon('', '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>')}</a>`
   + `<button class="tool theme" type="button" hidden aria-label="Hell oder dunkel" title="Hell oder dunkel">`
   + icon('i-moon', '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')
   + icon('i-sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>')
@@ -402,7 +434,7 @@ const TABS = [
 ];
 const TABBAR = `<nav class="tabbar" aria-label="Bereiche">
 <input type="radio" name="f" id="f-koelnheute"><input type="radio" name="f" id="f-quellen">
-${TABS.map(([id, label, svg]) => `<label for="f-${id}" class="tab tab-${id}">${svg}<span class="tl">${label}</span>${id === 'gemerkt' ? '<span class="n"></span>' : ''}</label>`).join('\n')}
+${TABS.map(([id, label, svg]) => `<label for="f-${id}" class="tab tab-${id}">${svg}<span class="tl">${label}</span></label>`).join('\n')}
 </nav>`;
 const APP_CSS = `
 .app .brand{font:700 1.05rem/1 var(--sans);letter-spacing:-.01em}
@@ -426,8 +458,6 @@ max-width:30rem;margin:0 auto;padding:calc(.3rem + env(safe-area-inset-bottom) *
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.1rem;border-radius:999px;
 color:var(--muted);font:600 .68rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab svg{width:1.35rem;height:1.35rem}
-.tab .n{position:absolute;top:.3rem;left:calc(50% + .45rem);min-width:1.05rem;padding:.12rem .25rem;border-radius:999px;background:var(--accent);color:var(--bg);font:700 .62rem/1 var(--sans);text-align:center}
-.tab .n:empty{display:none}
 body:not(:has(#f-gemerkt:checked,#f-koelnheute:checked,#f-quellen:checked)) .tab-alle,
 body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .tab:focus-visible{outline:3px solid var(--accent)}
@@ -507,10 +537,12 @@ ${srcCss}${APP_CSS}</style>
 <body class="app">
 <div class="wrap">
 <header>
-<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${weatherChip(side?.weather)}${TOOLS}</div></div>
+<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${weatherChip(side?.weather, side?.alerts, updatedAt)}${TOOLS}</div></div>
+<div class="search" hidden><div class="sfield"><input type="search" id="q" placeholder="In allen Artikeln suchen" aria-label="In allen Artikeln suchen" autocomplete="off" enterkeyhint="search"><button class="search-x" type="button" aria-label="Suche leeren" hidden>${icon('', '<path d="M18 6 6 18M6 6l12 12"/>')}</button></div><p class="hits" aria-live="polite"></p></div>
 <h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
+<p class="stale" data-built="${updatedAt.toISOString()}" hidden></p>
 <p class="fresh" hidden></p>
 </header>
 <nav>
@@ -520,7 +552,7 @@ ${srcCss}${APP_CSS}</style>
 ${radio('alle', 'Alle', true)}
 ${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
 </fieldset>
-<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt">${BOOKMARK}<span class="t">Gemerkt</span><span class="n"></span></label></div>
+<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt">${BOOKMARK}<span class="t">Gemerkt</span></label></div>
 </div>
 <h2 class="nav-h" aria-hidden="true">Quellen</h2>
 <fieldset class="filter by-src"><legend class="sr">Quellen</legend>
@@ -540,7 +572,7 @@ ${items}
 <section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>
 <p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
 </main>
-${renderSide(side)}
+${renderSide(side, updatedAt)}
 ${TABBAR}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>

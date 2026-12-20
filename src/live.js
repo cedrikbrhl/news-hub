@@ -45,11 +45,27 @@ export function lessPlan(keys, less, every) {
   });
 }
 
+/** Hinweis, wenn die Seite länger als zwei Stunden nicht neu gebaut wurde; sonst null. */
+export function staleNote(built, now) {
+  var h = (now - built) / 36e5;
+  if (!isFinite(h) || h < 2) return null;
+  return h < 48 ? 'Seit ' + Math.floor(h) + ' Std. nicht aktualisiert' : 'Seit ' + Math.floor(h / 24) + ' Tagen nicht aktualisiert';
+}
+
+/** Suche: jedes Wort muss vorkommen; Groß/klein und Akzente egal (köln = koln). */
+export function matchesQuery(text, q) {
+  var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  var t = norm(text);
+  return norm(q).split(/\s+/).filter(Boolean).every(function (w) { return t.indexOf(w) >= 0; });
+}
+
 export const liveScript = () => `(function () {
   ${nextVisit.toString()}
   ${relTime.toString()}
   ${toggleSaved.toString()}
   ${lessPlan.toString()}
+  ${staleNote.toString()}
+  ${matchesQuery.toString()}
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -85,11 +101,25 @@ export const liveScript = () => `(function () {
       if (isFinite(t)) el.textContent = label(t, now);
     });
   };
-  times();
-  setInterval(times, 60000);
+  // Alter Stand: farbiger Hinweis, wenn der letzte Neubau mehr als zwei Stunden her ist
+  var stale = document.querySelector('.stale');
+  var old = function () {
+    if (!stale) return;
+    var n = staleNote(Date.parse(stale.getAttribute('data-built')), Date.now());
+    stale.textContent = n || '';
+    stale.hidden = !n;
+  };
+  // Abgelaufene Unwetterwarnungen verschwinden auch ohne Neubau
+  var warns = function () {
+    $$('.warn[data-end]').forEach(function (w) { if (Date.parse(w.getAttribute('data-end')) <= Date.now()) w.hidden = true; });
+    $$('.warns').forEach(function (b) { b.hidden = !b.querySelector('.warn:not([hidden])'); });
+  };
+  var tick = function () { times(); old(); warns(); };
+  tick();
+  setInterval(tick, 60000);
 
   // Merken
-  var list = document.querySelector('.feed-saved'), tabs = $$('.pin .n, .tabbar .n');
+  var list = document.querySelector('.feed-saved');
   var show = function () {
     var saved = get('nh-saved') || [], on = {};
     saved.forEach(function (s) { on[s.u] = 1; });
@@ -101,7 +131,6 @@ export const liveScript = () => `(function () {
       if (t) t.textContent = yes ? 'Gemerkt' : 'Merken';
     });
     document.body.classList.toggle('has-saved', saved.length > 0);
-    tabs.forEach(function (n) { n.textContent = saved.length ? String(saved.length) : ''; });
     times();
   };
   document.addEventListener('click', function (e) {
@@ -152,4 +181,37 @@ export const liveScript = () => `(function () {
     $$('details.opts[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
   });
   applyLess();
+
+  // Suche: nur hier im Browser, über alle Artikel unabhängig von der Rubrik
+  var findBtn = document.querySelector('.find'), sbox = document.querySelector('.search');
+  if (findBtn && sbox) {
+    var q = sbox.querySelector('input'), hits = sbox.querySelector('.hits'), x = sbox.querySelector('.search-x');
+    findBtn.hidden = false;
+    var run = function () {
+      var v = q.value.trim(), n = 0;
+      if (x) x.hidden = !q.value;
+      document.body.classList.toggle('searching', !!v);
+      $$('.feed-main > li, .feed-more > li').forEach(function (li) {
+        var on = !!v && matchesQuery(li.textContent, v);
+        li.classList.toggle('hit', on);
+        if (on) n++;
+      });
+      hits.textContent = v ? (n ? n + ' Treffer' : 'Nichts gefunden') : '';
+    };
+    var close = function () {
+      q.value = ''; run(); sbox.hidden = true; findBtn.setAttribute('aria-expanded', 'false');
+    };
+    findBtn.addEventListener('click', function () {
+      if (!sbox.hidden) { close(); return; }
+      sbox.hidden = false;
+      findBtn.setAttribute('aria-expanded', 'true');
+      var all = document.getElementById('f-alle');
+      if (all) all.checked = true;
+      q.focus();
+    });
+    q.addEventListener('input', run);
+    if (x) x.addEventListener('click', function () { q.value = ''; run(); q.focus(); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); findBtn.focus(); } });
+    document.addEventListener('change', function (e) { if (e.target.name === 'f' && q.value) close(); });
+  }
 })();`;

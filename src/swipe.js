@@ -21,7 +21,7 @@ export const swipeScript = (order) => `(function () {
     s = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
   main.addEventListener('touchend', function (e) {
-    if (!s) return;
+    if (!s || document.body.classList.contains('searching')) return;
     var t = e.changedTouches[0], on = document.querySelector('input[name=f]:checked');
     var cur = on ? on.id.slice(2) : null;
     var next = swipeTarget(order, cur, { dx: t.clientX - s.x, dy: t.clientY - s.y, startX: s.x, width: innerWidth });

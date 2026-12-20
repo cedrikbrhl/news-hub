@@ -74,7 +74,7 @@ test('every article has a bookmark button next to (not inside) its link', () => 
 test('"Gemerkt" is the last tab, with its own list and an empty hint', () => {
   const html = page();
   // fest am rechten Rand der Rubrikleiste, scrollt nicht mit (Cedrik, 20.12.2026)
-  assert.match(html, /<\/fieldset>\n<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="t">Gemerkt<\/span><span class="n"><\/span><\/label><\/div>/);
+  assert.match(html, /<\/fieldset>\n<div class="pin"><input type="radio" name="f" id="f-gemerkt"><label for="f-gemerkt" title="Gemerkt"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="t">Gemerkt<\/span><\/label><\/div>/);
   assert.ok(!/<fieldset class="filter"><legend class="sr">Rubriken[^]*?id="f-gemerkt"[^]*?<\/fieldset>/.test(html.split('<div class="pin">')[0] + '</fieldset>'));
   assert.ok(html.includes('.cats{display:flex;align-items:center}'));
   assert.ok(html.includes('.filter+.nav-h,.cats+.nav-h{margin-top:1.6rem}'), 'Abstand vor „Quellen“ in der linken Spalte');

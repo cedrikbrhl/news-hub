@@ -426,7 +426,13 @@ test('desktop header: date on the left, source dots and count on the right, bott
   const desk = html.slice(html.indexOf('@media (min-width:760px)'));
   assert.ok(desk.includes('header{display:grid;grid-template-columns:1fr auto;column-gap:2rem}'));
   assert.ok(desk.includes('.bar{grid-column:1/-1}'));
-  assert.ok(desk.includes('.updated{grid-column:2;grid-row:2/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}'));
+  assert.ok(desk.includes('.updated{grid-column:2;grid-row:3/span 2;align-self:end;align-items:flex-end;margin:0 0 .3rem;text-align:right}'));
+  // Suchfeld bekommt eine eigene Zeile, damit „Stand … Uhr“ nicht hineinrutscht
+  assert.ok(desk.includes('.search{grid-column:1/-1;grid-row:2}'));
+  assert.ok(desk.includes('.weekday{grid-row:3}'));
+  assert.ok(desk.includes('.day{grid-column:1;grid-row:4}'));
+  assert.ok(desk.includes('.fresh{grid-column:1;grid-row:5}'));
+  assert.ok(desk.includes('.stale{grid-column:2;grid-row:5;justify-self:end}'));
 });
 
 const two = () => page([sec({ key: 'zeit', short: 'Zeit' }), sec({ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', articles: [art({ id: '2', link: 'https://x.de/b' })] }),
@@ -457,7 +463,7 @@ test('source filter and headings only in the wide layout; header dots give way t
 test('weather chip in the header bar next to the buttons, hidden where the side column shows the weather', () => {
   const w = { now: { temp: 7, text: 'Leichter Regen', icon: 'rain' }, days: [{ label: 'Heute', text: 'Regen', min: 5, max: 8, rain: 90 }], sun: { rise: '08:31', set: '16:27' } };
   const html = renderPage({ sections: [sec()], updatedAt: NOW, side: { weather: w, air: null, rhine: null } });
-  assert.match(html, /<div class="tools"><span class="wxchip" role="img" aria-label="Köln: Leichter Regen, 7°">.*?7°<\/span><a class="tool reload"/);
+  assert.match(html, /<div class="tools"><span class="wxchip" role="img" aria-label="Köln: Leichter Regen, 7°">.*?7°<\/span><button class="tool find"/);
   assert.ok(wideCss(html).includes('.wxchip{display:none}'));
   assert.ok(!page().includes('class="wxchip"'));
 });

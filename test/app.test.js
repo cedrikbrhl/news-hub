@@ -65,7 +65,7 @@ test('test page has a bottom bar: Heute, Gemerkt, Köln heute, Quellen', () => {
   const fors = [...bar.matchAll(/<label for="f-([a-z-]+)" class="tab[^"]*">/g)].map((m) => m[1]);
   assert.deepEqual(fors, ['alle', 'gemerkt', 'koelnheute', 'quellen']);
   for (const t of ['Heute', 'Gemerkt', 'Köln heute', 'Quellen']) assert.ok(bar.includes(`<span class="tl">${t}</span>`), t);
-  assert.ok(bar.includes('<span class="n"></span>'), 'Zahl der gemerkten');
+  assert.ok(!bar.includes('<span class="n">'), 'keine Zahl: sah aus wie Ungelesenes (Cedrik, 20.12.2026)');
   assert.ok(html.includes('<input type="radio" name="f" id="f-koelnheute">'));
   assert.ok(html.includes('<input type="radio" name="f" id="f-quellen">'));
   // erbt sonst top:0 von der Rubrik-nav und wird bildschirmhoch
@@ -90,6 +90,3 @@ test('test page: app look with bold headlines without serifs, filled rubric chip
   for (const r of ['.app .pin{display:none}', '.app .filter label{', '.app .filter input:checked+label{']) assert.ok(wide.includes(r), r);
 });
 
-test('saved count goes to every count badge, top and bottom', () => {
-  assert.ok(liveScript().includes("$$('.pin .n, .tabbar .n')"));
-});

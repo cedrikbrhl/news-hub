@@ -9,6 +9,8 @@ const PEGEL = 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/K
 export const RHINE_URL = `${PEGEL}.json?includeCurrentMeasurement=true`;
 export const RHINE_DAY_URL = `${PEGEL}/measurements.json?start=P1D`;
 /** Bitcoin-Kurs (Cedrik, 20.12.2026): kostenlose Schnittstelle von CoinGecko, abgefragt im stündlichen Lauf (die Seite selbst ruft niemanden an). */
+// Amtliche Warnungen des Deutschen Wetterdiensts über Bright Sky (offene DWD-Daten); dwd.de selbst sperrt Abrufe per robots.txt.
+export const ALERTS_URL = 'https://api.brightsky.dev/alerts?lat=50.94&lon=6.96';
 export const BTC_URL = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true';
 
 /** WMO-Wettercodes in einfachen Worten. */
@@ -98,9 +100,47 @@ function icon(kind, label, cls = '') {
 }
 
 /** Kleines Wetter für den Seitenkopf am Handy (dort fehlt die Seitenspalte). */
-export function weatherChip(w) {
+const SEVERITY = ['extreme', 'severe', 'moderate', 'minor'];
+
+/** Warnungen aus Bright Sky: nur die deutschen Texte, schlimmste zuerst. */
+export function parseAlerts(j) {
+  const rank = (a) => { const i = SEVERITY.indexOf(a.severity); return i < 0 ? SEVERITY.length : i; };
+  return (j.alerts ?? [])
+    .map((a) => ({ severity: a.severity, event: a.event_de, headline: a.headline_de, text: a.description_de, onset: a.onset, expires: a.expires }))
+    .sort((a, b) => rank(a) - rank(b));
+}
+
+const current = (alerts, now) => (alerts ?? []).filter((a) => !a.expires || new Date(a.expires) > now);
+const WARN = '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>';
+const warnIcon = (sev) => `<svg class="warn-i sev-${esc(sev)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WARN}</svg>`;
+
+export function weatherChip(w, alerts, now = new Date()) {
   if (!w) return '';
-  return `<span class="wxchip" role="img" aria-label="Köln: ${esc(w.now.text)}, ${w.now.temp}°">${icon(w.now.icon)}${w.now.temp}°</span>`;
+  const [warn] = current(alerts, now);
+  return `<span class="wxchip" role="img" aria-label="Köln: ${esc(w.now.text)}, ${w.now.temp}°${warn ? ', Unwetterwarnung' : ''}">${warn ? warnIcon(warn.severity) : icon(w.now.icon)}${w.now.temp}°</span>`;
+}
+
+/** „heute 19:00 Uhr“, „morgen 10:00 Uhr“ oder „Mo., 22.12. 10:00 Uhr“, in Kölner Zeit. */
+function when(iso, now) {
+  const tz = 'Europe/Berlin', d = new Date(iso);
+  const day = (x) => new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(x);
+  const clock = new Intl.DateTimeFormat('de-DE', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(d);
+  if (day(d) === day(now)) return `heute ${clock} Uhr`;
+  if (day(d) === day(new Date(now.getTime() + 864e5))) return `morgen ${clock} Uhr`;
+  return `${new Intl.DateTimeFormat('de-DE', { timeZone: tz, weekday: 'short', day: '2-digit', month: '2-digit' }).format(d)} ${clock} Uhr`;
+}
+
+/** „ORKANARTIGE BÖEN“ in normaler Schreibung, damit die Warnung nicht schreit. */
+const calm = (s) => String(s ?? '').toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+
+/** Unwetterwarnungen für Köln über dem Wetter (Cedrik, 20.12.2026: „Gerne alles umsetzen“). */
+function warnBox(alerts, now) {
+  const list = current(alerts, now);
+  if (!list.length) return '';
+  return `<div class="warns">${list.map((a) => {
+    const span = a.onset && new Date(a.onset) > now ? `ab ${when(a.onset, now)}${a.expires ? ` bis ${when(a.expires, now)}` : ''}` : a.expires ? `bis ${when(a.expires, now)}` : '';
+    return `<div class="warn sev-${esc(a.severity)}" role="note"${a.expires ? ` data-end="${esc(a.expires)}"` : ''}><p class="warn-h">${warnIcon(a.severity)}<b>${esc(calm(a.event))}</b>${span ? `<span class="warn-t">${esc(span)}</span>` : ''}</p>${a.text ? `<p class="warn-d">${esc(a.text)}</p>` : ''}</div>`;
+  }).join('')}</div>\n`;
 }
 
 /** Wetter mit Symbolen statt Worten (Cedrik, 20.12.2026); die Worte bleiben als Beschriftung. */
@@ -131,13 +171,14 @@ function btcRow(b) {
   return `<div class="btc"><dt>Bitcoin</dt><dd><b class="btc-eur">${de(b.eur, 0)} €</b></dd><dd class="fine btc-change">${esc(btcChange(b.change))}</dd></div>`;
 }
 
-export function renderSide(side) {
-  if (!side || (!side.weather && !side.air && !side.rhine && !side.bitcoin)) return '';
-  const credit = [side.weather || side.air ? 'Wetter und Luft: Open-Meteo' : '', side.rhine ? 'Pegel: PEGELONLINE (WSV)' : '', side.bitcoin ? 'Bitcoin: CoinGecko' : ''].filter(Boolean).join('. ');
+export function renderSide(side, now = new Date()) {
+  const warns = warnBox(side?.alerts, now);
+  if (!side || (!side.weather && !side.air && !side.rhine && !side.bitcoin && !warns)) return '';
+  const credit = [warns ? 'Warnungen: Deutscher Wetterdienst über Bright Sky' : '', side.weather || side.air ? 'Wetter und Luft: Open-Meteo' : '', side.rhine ? 'Pegel: PEGELONLINE (WSV)' : '', side.bitcoin ? 'Bitcoin: CoinGecko' : ''].filter(Boolean).join('. ');
   const facts = [side.air && airRow(side.air), side.rhine && rhineRow(side.rhine), side.bitcoin && btcRow(side.bitcoin)].filter(Boolean);
   return `<aside class="side" aria-label="Köln heute">
 <h2>Köln heute</h2>
-${side.weather ? weatherBox(side.weather) : ''}
+${warns}${side.weather ? weatherBox(side.weather) : ''}
 ${facts.length ? `<dl class="facts">${facts.join('')}</dl>` : ''}
 <p class="credit">${esc(credit)}.</p>
 </aside>`;
@@ -158,6 +199,7 @@ export async function loadSide(fetchText, { retryDelay = 5000, now = new Date(),
     air: async () => parseAir(await get(AIR_URL)),
     rhine: async () => parseRhine(await get(RHINE_URL), await get(RHINE_DAY_URL)),
     bitcoin: async () => parseBitcoin(await get(BTC_URL)),
+    alerts: async () => parseAlerts(await get(ALERTS_URL)),
   };
   const side = { at: {} };
   await Promise.all(Object.entries(jobs).map(async ([key, job]) => {

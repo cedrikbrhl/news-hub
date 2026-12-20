@@ -69,3 +69,12 @@ Cedrik am 20.12.2026: „Kannst du in die Seitenleiste noch den aktuellen Bitcoi
 - Die Wetter-Teile heißen `w-sun`, `w-cloud` usw. Die Klassen `i-sun` und `i-moon` gehören dem Knopf für hell/dunkel und werden dort je nach Modus ausgeblendet.
 - Open-Meteo antwortet GitHubs geteilten Servern manchmal mit HTTP 429. Deshalb bekommt jeder Dienst der Seitenspalte einen zweiten Versuch. Klappt auch der nicht, bleibt sein Wert vom letzten Lauf stehen, solange er höchstens vier Stunden alt ist. Der Bau veröffentlicht dafür `side.json` mit Zeitstempeln je Dienst.
 - Weil GitHubs stündlicher Zeitplan oft ausfällt, gibt es eine geplante Aufgabe in der Claude-App auf Cedriks Mac: „News Hub aktualisieren“. Sie läuft von 6:37 bis 23:37 Uhr jede Stunde und stößt den Lauf nur an, wenn der letzte älter als 50 Minuten ist.
+
+## Suche, Unwetterwarnungen und Hinweis auf alten Stand (seit 20.12.2026)
+
+Cedrik, 20.12.2026: „Gerne alles umsetzen. Und die Benachrichtigungszahl bei "Gemerkt" weg, da es aussieht sieht als hätte man etwas ungelesenes“, dazu: „Ein X um die Suche zu leeren wäre noch gut“.
+
+- **Gemerkt ohne Zahl:** Die Zahl am Lesezeichen ist weg, oben links und in der Leiste unten.
+- **Alter Stand:** Die Seite kennt ihre Bauzeit (`data-built`). Ist sie älter als zwei Stunden, erscheint unter „Stand … Uhr“ ein farbiger Hinweis „Seit N Std. nicht aktualisiert“. Das rechnet nur der Browser, es wird nichts abgerufen.
+- **Unwetterwarnungen:** Der Bau holt stündlich die amtlichen DWD-Warnungen für Köln über Bright Sky (`api.brightsky.dev/alerts?lat=50.94&lon=6.96`, offene DWD-Daten). dwd.de selbst sperrt automatische Abrufe per robots.txt, deshalb nicht direkt. Laufende Warnungen stehen farbig nach DWD-Stufe über dem Wetter in „Köln heute“. Am Handy ersetzt ein Warndreieck das Wettersymbol im Kopf. Abgelaufene Warnungen blendet der Browser selbst aus.
+- **Suche:** Die Lupe im Kopf öffnet ein Suchfeld. Gesucht wird über alle Artikel, egal welche Rubrik gewählt ist. Jedes Wort muss vorkommen, Groß- und Kleinschreibung sowie Umlaute sind egal. Das X leert die Suche. Die Suche läuft nur im Browser, und Wischen ist während einer Suche aus.
