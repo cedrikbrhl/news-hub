@@ -352,7 +352,8 @@ test('desktop: teaser sits next to the picture, directly under the headline (no 
 test('hover highlights the whole entry between the dividers', () => {
   const html = page();
   // nur mit echter Maus: am Handy blieb der Effekt beim Scrollen hängen (Cedrik, 20.12.2026)
-  assert.ok(html.includes('@media (hover:hover){.feed li:has(.item:hover){background:var(--hover)}}'));
+  // auch über der Zeile „Merken“ unten in der Kachel (Cedrik, 20.12.2026)
+  assert.ok(html.includes('@media (hover:hover){.feed li:hover{background:var(--hover)}}'));
   assert.ok(!html.includes('.item:active'));
   assert.ok(html.includes('-webkit-tap-highlight-color:transparent'));
   assert.ok(!html.includes('.item:active,.item:hover{background'));

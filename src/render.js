@@ -201,7 +201,7 @@ main{margin-top:.5rem}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
 .item{display:block;padding:1.15rem 1rem 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){.feed li:has(.item:hover){background:var(--hover)}}
+@media (hover:hover){.feed li:hover{background:var(--hover)}}
 .meta{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;font-size:.78rem;line-height:1.3;color:var(--muted);min-width:0}
 .src{flex:none;font-weight:650;color:var(--c,var(--accent))}
 .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:2px;background:currentColor;margin-right:.35rem;vertical-align:.05em}
@@ -390,6 +390,7 @@ const APP_CSS = `
 .tabbar{position:fixed;top:auto;z-index:5;left:.75rem;right:.75rem;bottom:calc(.35rem + env(safe-area-inset-bottom) * .45);display:grid;grid-template-columns:repeat(4,1fr);
 max-width:30rem;margin:0 auto;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
 -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 28px rgb(0 0 0/.14)}
+@media (display-mode:standalone){.tabbar{left:calc(.35rem + env(safe-area-inset-bottom) * .45);right:calc(.35rem + env(safe-area-inset-bottom) * .45);padding:.5rem}}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.1rem;border-radius:999px;
 color:var(--muted);font:600 .68rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab svg{width:1.35rem;height:1.35rem}

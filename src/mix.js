@@ -1,8 +1,12 @@
+/** Quellen, die nur nachrangig zählen (Cedrik, 20.12.2026: „Express nicht als erste Quelle nehmen, die anderen bevorzugen“). */
+export const LAST = new Set(['express']);
+
 /**
  * Eine Liste aus allen Quellen: erst der wichtigste Artikel jeder Quelle, dann jeweils der zweite usw.
  * So bleibt die Gewichtung der Redaktionen erhalten und keine Quelle drängt die anderen nach unten.
  */
 export function mixByRank(sections) {
+  sections = [...sections.filter((s) => !LAST.has(s.key)), ...sections.filter((s) => LAST.has(s.key))];
   const out = [];
   const rounds = Math.max(0, ...sections.map((s) => s.articles.length));
   for (let i = 0; i < rounds; i++) {
@@ -63,7 +67,14 @@ export function mergeStories(items) {
     }
     const w = words(item.title);
     const home = out.find((p) => !p.keys.has(item.source.key) && sharedCount(p.words, w) >= 2);
-    if (home) {
+    if (home && LAST.has(home.entry.source.key) && !LAST.has(item.source.key)) {
+      // Eine bevorzugte Quelle übernimmt die Geschichte; die nachrangige rückt unter „Auch bei“.
+      const old = home.entry;
+      home.entry = { ...item, also: [{ source: old.source, title: old.title, link: old.link, paid: old.paid }, ...old.also], groups: old.groups };
+      if (!home.entry.groups.includes(item.source.group)) home.entry.groups.push(item.source.group);
+      if (!old.tabOnly) delete home.entry.tabOnly;
+      home.keys.add(item.source.key);
+    } else if (home) {
       home.entry.also.push({ source: item.source, title: item.title, link: item.link, paid: item.paid });
       home.keys.add(item.source.key);
       if (!home.entry.groups.includes(item.source.group)) home.entry.groups.push(item.source.group);

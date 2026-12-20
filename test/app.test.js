@@ -30,6 +30,15 @@ test('bar sits lower: smaller gap above the bottom edge (Cedrik: „ein bisschen
   assert.match(page(), /\.tabbar\{[^}]*bottom:calc\(\.35rem \+ env\(safe-area-inset-bottom\) \* \.45\)/);
 });
 
+// Cedrik, 20.12.2026 (Home-Bildschirm): „könnte noch besser an die Rundung angepasst werden“.
+// Gleicher Abstand seitlich und unten, etwas höher: die runden Enden laufen dann fast parallel zu den Bildschirmecken.
+test('home screen app: bar keeps the same gap at the sides as below and is a bit taller', () => {
+  const html = page();
+  const gap = 'calc(.35rem + env(safe-area-inset-bottom) * .45)';
+  assert.ok(html.includes(`@media (display-mode:standalone){.tabbar{left:${gap};right:${gap};padding:.5rem}}`));
+  assert.ok(html.indexOf('@media (display-mode:standalone)') > html.indexOf('.tabbar{position:fixed'), 'nach der Grundregel');
+});
+
 // Ursache des Fehlers auf „Köln heute“ und „Quellen“: die Regel für die obere Leiste traf jedes <nav>,
 // also auch die Leiste unten. Die stand dann im Seitenfluss statt fest am Rand.
 test('Köln heute and Quellen leave the bottom bar fixed', () => {

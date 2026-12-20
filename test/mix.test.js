@@ -145,3 +145,24 @@ test('mergeStories: one comma or a decimal comma is still a normal article', () 
   ]);
   assert.equal(out.length, 1);
 });
+
+// Cedrik, 20.12.2026: „Kannst du Express nicht als erste Quelle nehmen, die anderen bevorzugen?“
+const story = (key, title, group = 'koeln') => ({ title, link: `https://${key}.de/${title.length}`, source: { key, short: key, group } });
+
+test('a shared story is led by another source, Express only joins as "also"', () => {
+  const [one] = mergeStories([story('express', 'Brandserie in Aachen erfasst Weihnachtsmarkt'), story('ksta', 'Brandserie Aachen: Feuer am Weihnachtsmarkt')]);
+  assert.equal(one.source.key, 'ksta');
+  assert.equal(one.title, 'Brandserie Aachen: Feuer am Weihnachtsmarkt');
+  assert.deepEqual(one.also.map((a) => a.source.key), ['express']);
+  assert.equal(one.also[0].title, 'Brandserie in Aachen erfasst Weihnachtsmarkt');
+});
+
+test('Express alone still leads its own story', () => {
+  const [one] = mergeStories([story('express', 'Brandserie in Aachen erfasst Weihnachtsmarkt')]);
+  assert.equal(one.source.key, 'express');
+});
+
+test('Express comes last in each round of the mix', () => {
+  const out = mixByRank([sec('zeit', 'welt', 2), sec('express', 'koeln', 2), sec('nyt', 'welt', 2)]);
+  assert.deepEqual(out.map((x) => x.id), ['zeit1', 'nyt1', 'express1', 'zeit2', 'nyt2', 'express2']);
+});
