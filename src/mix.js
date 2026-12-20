@@ -83,5 +83,7 @@ export function mergeStories(items) {
       out.push({ entry: { ...item, also: [], groups: [item.source.group] }, words: w, keys: new Set([item.source.key]) });
     }
   }
+  // Nachrangige Quellen werden auch unter „Auch bei“ zuletzt genannt.
+  for (const p of out) p.entry.also.sort((x, y) => LAST.has(x.source.key) - LAST.has(y.source.key));
   return out.map((p) => p.entry);
 }

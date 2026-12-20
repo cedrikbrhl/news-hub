@@ -80,7 +80,7 @@ test('mergeStories: a third source of the same story joins the first entry', () 
     it('zeit', 'welt', 'Brauerei Gaffel hebt Kölschpreise an'),
   ]);
   assert.equal(out.length, 1);
-  assert.deepEqual(out[0].also.map((a) => a.source.key), ['express', 'zeit']);
+  assert.deepEqual(out[0].also.map((a) => a.source.key), ['zeit', 'express']); // Express zuletzt (20.12.2026)
   assert.deepEqual(out[0].groups, ['koeln', 'welt']);
 });
 
@@ -165,4 +165,15 @@ test('Express alone still leads its own story', () => {
 test('Express comes last in each round of the mix', () => {
   const out = mixByRank([sec('zeit', 'welt', 2), sec('express', 'koeln', 2), sec('nyt', 'welt', 2)]);
   assert.deepEqual(out.map((x) => x.id), ['zeit1', 'nyt1', 'express1', 'zeit2', 'nyt2', 'express2']);
+});
+
+// Cedrik, 20.12.2026: „nicht als erstes zitieren, weil die Zeitung manchmal sehr populistisch ist“.
+test('Express is named last among the sources of a shared story', () => {
+  const [one] = mergeStories([
+    story('express', 'Brandserie in Aachen erfasst Weihnachtsmarkt'),
+    story('ksta', 'Brandserie Aachen: Feuer am Weihnachtsmarkt'),
+    story('wdr', 'Feuer auf Weihnachtsmarkt in Aachen: Brandserie'),
+  ]);
+  assert.equal(one.source.key, 'ksta');
+  assert.deepEqual(one.also.map((a) => a.source.key), ['wdr', 'express']);
 });
