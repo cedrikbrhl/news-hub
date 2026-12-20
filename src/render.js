@@ -387,10 +387,9 @@ const APP_CSS = `
 .app .filter label{min-height:40px;padding:0 1.05rem;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
 .app .filter input:checked+label{background:var(--ink);color:var(--bg)}
 .app .pin{display:none}
-.tabbar{position:fixed;top:auto;z-index:5;left:.75rem;right:.75rem;bottom:calc(.35rem + env(safe-area-inset-bottom) * .45);display:grid;grid-template-columns:repeat(4,1fr);
-max-width:30rem;margin:0 auto;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
+.tabbar{position:fixed;top:auto;z-index:5;left:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));right:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));bottom:calc(.35rem + env(safe-area-inset-bottom) * .45);display:grid;grid-template-columns:repeat(4,1fr);
+max-width:30rem;margin:0 auto;padding:calc(.3rem + env(safe-area-inset-bottom) * .1);border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
 -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 28px rgb(0 0 0/.14)}
-@media (display-mode:standalone){.tabbar{left:calc(.35rem + env(safe-area-inset-bottom) * .45);right:calc(.35rem + env(safe-area-inset-bottom) * .45);padding:.5rem}}
 .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.1rem;border-radius:999px;
 color:var(--muted);font:600 .68rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tab svg{width:1.35rem;height:1.35rem}

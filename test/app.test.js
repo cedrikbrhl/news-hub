@@ -35,8 +35,10 @@ test('bar sits lower: smaller gap above the bottom edge (Cedrik: „ein bisschen
 test('home screen app: bar keeps the same gap at the sides as below and is a bit taller', () => {
   const html = page();
   const gap = 'calc(.35rem + env(safe-area-inset-bottom) * .45)';
-  assert.ok(html.includes(`@media (display-mode:standalone){.tabbar{left:${gap};right:${gap};padding:.5rem}}`));
-  assert.ok(html.indexOf('@media (display-mode:standalone)') > html.indexOf('.tabbar{position:fixed'), 'nach der Grundregel');
+  // iOS meldet die Home-Bildschirm-App ohne Manifest nicht als „standalone“: Der Sicherheitsrand unten ist nur dort > 0.
+  assert.ok(!html.includes('display-mode:standalone'));
+  assert.match(html, new RegExp('\\.tabbar\\{[^}]*left:max\\(\\.75rem,' + gap.replace(/[().*+]/g, '\\$&') + '\\);right:max\\(\\.75rem,'));
+  assert.match(html, /\.tabbar\{[^}]*padding:calc\(\.3rem \+ env\(safe-area-inset-bottom\) \* \.1\)/);
 });
 
 // Ursache des Fehlers auf „Köln heute“ und „Quellen“: die Regel für die obere Leiste traf jedes <nav>,
