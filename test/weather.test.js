@@ -79,3 +79,14 @@ test('loadSide: keeps the last weather for a few hours when the service stays do
   const noTime = await loadSide(fail, { retryDelay: 0, now, previous: { weather: old } });
   assert.equal(noTime.weather, null);
 });
+
+// Cedrik, 20.12.2026 (Screenshot vom Handy): „Nur die Abstände sind etwas komisch und die Zeilen sehr schmal.“
+test('day rows are taller and the four columns share the width evenly', () => {
+  const page = renderPage({ sections: [], updatedAt: new Date('2026-12-20T15:00:00Z'), side: { weather: W() } });
+  assert.ok(page.includes('.days{width:100%;table-layout:fixed;'), 'fixed columns, no gap in the middle');
+  assert.ok(page.includes('.days th,.days td{padding:.7rem 0;'), 'taller rows');
+  assert.ok(page.includes('.days th{width:26%;'));
+  assert.ok(page.includes('.days .i{width:18%;text-align:center}'));
+  assert.ok(page.includes('.days .r{width:26%;'));
+  assert.ok(page.includes('.days .wxi:not(.drop){width:1.6rem;height:1.6rem}'));
+});

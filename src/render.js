@@ -289,7 +289,7 @@ ${BIG_CSS}
 .side{display:none}
 .side h2{margin:0 0 .9rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .wx{padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.now{display:flex;align-items:center;gap:.7rem;margin:0 0 .9rem}
+.now{display:flex;align-items:center;gap:.8rem;margin:0 0 1.1rem}
 .temp{font:600 2.4rem/1 var(--serif);letter-spacing:-.02em}
 .sub{display:block;margin:.15rem 0 0;color:var(--muted);font-size:.8rem}
 .wxi{width:1.35rem;height:1.35rem;flex:none;vertical-align:middle}
@@ -298,14 +298,15 @@ ${BIG_CSS}
 .wxi .w-sun{color:var(--wx-sun)}.wxi .w-moon{color:var(--wx-moon)}.wxi .w-cloud{color:var(--wx-cloud)}.wxi .w-drop{color:var(--wx-drop)}.wxi .w-snow{color:var(--wx-snow)}.wxi .w-bolt{color:var(--wx-bolt)}
 .wxi .w-sun circle{fill:color-mix(in srgb,var(--wx-sun) 25%,transparent)}
 .now .rain-now{margin:0 0 0 auto;font-size:.85rem;font-variant-numeric:tabular-nums}
-.days{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.3}
-.days th,.days td{padding:.3rem 0;border-top:1px solid var(--line);vertical-align:middle}
-.days th{width:3.2rem;text-align:left;font-weight:600}
-.days .i{width:2rem}
-.days .r{color:var(--muted);font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.days .t{padding-left:.6rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem;line-height:1.3}
+.days th,.days td{padding:.7rem 0;border-top:1px solid var(--line);vertical-align:middle}
+.days th{width:26%;text-align:left;font-weight:600}
+.days .i{width:18%;text-align:center}
+.days .r{width:26%;padding-left:.6rem;color:var(--muted);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days .t{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days .wxi:not(.drop){width:1.6rem;height:1.6rem}
 .lo{color:var(--muted)}
-.sunline{display:flex;gap:1.2rem;margin-top:.6rem;font-variant-numeric:tabular-nums}
+.sunline{display:flex;gap:1.4rem;margin-top:.9rem;font-variant-numeric:tabular-nums}
 .sunline span{display:inline-flex;align-items:center;gap:.35rem}
 .sunline .wxi{width:1.1rem;height:1.1rem}
 .facts{margin:0}
