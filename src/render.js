@@ -358,8 +358,62 @@ const THEME_SCRIPT = `(function () {
   bar();
 })();`;
 
+// Testansicht (Cedrik, 20.12.2026: Leiste unten und Apple-News-Anmutung „gerne mal testen“; volle Breite und
+// Zusammenfassen bleiben). Nur unter /test/, die normale Seite bekommt nichts davon.
+const TABS = [
+  ['alle', 'Heute', icon('', '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>')],
+  ['gemerkt', 'Gemerkt', BOOKMARK],
+  ['koelnheute', 'Köln heute', icon('', '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>')],
+  ['quellen', 'Quellen', icon('', '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>')],
+];
+const TABBAR = `<nav class="tabbar" aria-label="Bereiche">
+<input type="radio" name="f" id="f-koelnheute"><input type="radio" name="f" id="f-quellen">
+${TABS.map(([id, label, svg]) => `<label for="f-${id}" class="tab tab-${id}">${svg}<span class="tl">${label}</span>${id === 'gemerkt' ? '<span class="n"></span>' : ''}</label>`).join('\n')}
+</nav>`;
+const APP_CSS = `
+.testnote{margin:-1.2rem 0 1.4rem;font-size:.8rem;color:var(--muted)}
+.testnote a{color:var(--accent)}
+.app .brand{font:700 1.05rem/1 var(--sans);letter-spacing:-.01em}
+.app .mark{font:700 1.15rem/1 var(--sans)}
+.app .weekday,.app .day{font:800 clamp(2.3rem,10.5vw,3.1rem)/1.04 var(--sans);letter-spacing:-.035em;margin:0}
+.app .day{color:var(--muted)}
+.app h3{font:700 1.12rem/1.26 var(--sans);letter-spacing:-.012em}
+.app .more-head{font:700 1.2rem/1.2 var(--sans)}
+.app .temp,.app .facts b{font-family:var(--sans);font-weight:700}
+.tabbar{display:none}
+.tabbar input{position:absolute;opacity:0;pointer-events:none}
+@media (max-width:1179px){
+.app .wrap{padding-bottom:7rem}
+.app .filter{gap:.45rem}
+.app .filter label{min-height:40px;padding:0 1.05rem;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.app .filter input:checked+label{background:var(--ink);color:var(--bg)}
+.app .pin{display:none}
+.tabbar{position:fixed;top:auto;z-index:5;left:.75rem;right:.75rem;bottom:calc(.6rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);
+max-width:30rem;margin:0 auto;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
+-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 28px rgb(0 0 0/.14)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.1rem;border-radius:999px;
+color:var(--muted);font:600 .68rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tab svg{width:1.35rem;height:1.35rem}
+.tab .n{position:absolute;top:.3rem;left:calc(50% + .45rem);min-width:1.05rem;padding:.12rem .25rem;border-radius:999px;background:var(--accent);color:var(--bg);font:700 .62rem/1 var(--sans);text-align:center}
+.tab .n:empty{display:none}
+body:not(:has(#f-gemerkt:checked,#f-koelnheute:checked,#f-quellen:checked)) .tab-alle,
+body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tab:focus-visible{outline:3px solid var(--accent)}
+body:has(#f-koelnheute:checked) main,body:has(#f-quellen:checked) main{display:none}
+body:has(#f-koelnheute:checked) .side{display:block}
+body:has(#f-koelnheute:checked) .cats,body:has(#f-quellen:checked) .cats{display:none}
+body:has(#f-koelnheute:checked) nav,body:has(#f-quellen:checked) nav{position:static;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(#f-quellen:checked) .by-src{display:flex}
+.app .by-src,.app .extra{flex-direction:column;gap:.1rem;margin:0}
+.app .by-src label{background:none;font-size:1.05rem;min-height:48px;padding:0 .4rem;gap:.7rem}
+body:has(#f-quellen:checked) .extra{display:flex}
+body:has(#f-quellen:checked) .more-src{display:none}
+}
+`;
+
 /** Ganze Seite als HTML-String; ein kleines Skript nur für den Hell/Dunkel-Schalter. */
-export function renderPage({ sections, updatedAt, side }) {
+export function renderPage({ sections, updatedAt, side, variant }) {
+  const app = variant === 'test';
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
@@ -402,13 +456,13 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <title>News Hub – ${esc(weekday)}, ${esc(day)}</title>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>${CSS}
-${srcCss}</style>
+${srcCss}${app ? APP_CSS : ''}</style>
 </head>
-<body>
+<body${app ? ' class="app"' : ''}>
 <div class="wrap">
 <header>
 <div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N</span>News Hub</p><div class="tools">${weatherChip(side?.weather)}${TOOLS}</div></div>
-<h1 class="weekday">${esc(weekday)}</h1>
+${app ? '<p class="testnote">Testansicht. <a href="../">Zur normalen Seite</a></p>\n' : ''}<h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
 <p class="fresh" hidden></p>
@@ -440,7 +494,7 @@ ${items}
 <p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
 </main>
 ${renderSide(side)}
-<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
+${app ? TABBAR + '\n' : ''}<footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
 <script>${THEME_SCRIPT}
 ${swipeScript([...VIEWS, 'gemerkt'])}

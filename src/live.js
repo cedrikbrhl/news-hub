@@ -74,7 +74,7 @@ export const liveScript = () => `(function () {
   setInterval(times, 60000);
 
   // Merken
-  var list = document.querySelector('.feed-saved'), tab = document.querySelector('.pin .n');
+  var list = document.querySelector('.feed-saved'), tabs = $$('.pin .n, .tabbar .n');
   var show = function () {
     var saved = get('nh-saved') || [], on = {};
     saved.forEach(function (s) { on[s.u] = 1; });
@@ -86,7 +86,7 @@ export const liveScript = () => `(function () {
       if (t) t.textContent = yes ? 'Gemerkt' : 'Merken';
     });
     document.body.classList.toggle('has-saved', saved.length > 0);
-    if (tab) tab.textContent = saved.length ? String(saved.length) : '';
+    tabs.forEach(function (n) { n.textContent = saved.length ? String(saved.length) : ''; });
     times();
   };
   document.addEventListener('click', function (e) {

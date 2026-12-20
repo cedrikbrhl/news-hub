@@ -164,6 +164,7 @@ async function main() {
     return;
   }
   await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
+  await writeSite('dist/test', renderPage({ sections, updatedAt: new Date(), side, variant: 'test' }));
   await writeFile('dist/data.json', JSON.stringify(snapshot(sections)));
   for (const s of sections) console.log(`${s.key}: ${s.error ? 'nicht erreichbar' : `${s.articles.length} Artikel${s.stale ? ' (vom letzten Lauf)' : ''}`}`);
 }
