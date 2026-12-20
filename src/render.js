@@ -1,6 +1,7 @@
 import { mixByRank, mixFeed, mergeStories, TOPICS } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
+import { liveScript } from './live.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -54,22 +55,50 @@ const badge = (s) => `<span class="src src-${esc(s.key)}">${esc(s.short)}</span>
 const langOf = (s) => (s.lang && s.lang !== 'de' ? ` lang="${esc(s.lang)}"` : '');
 
 
-function renderItem(a, now) {
+/** Breite Bildversion bei Bildservern mit Größenparameter (KStA/Express, 9to5Mac); sonst unverändert. */
+export function largeImage(url) {
+  if (/^https:\/\/9to5mac\.com\//.test(url)) return url.replace(/\?w=\d+$/, '?w=1000');
+  return /image\.ds\.dumont\.de/.test(url) ? url.replace(/([?&])w=\d+/, '$1w=1000') : url;
+}
+
+/**
+ * Große Bilder im Wechsel, je Reiter gezählt: die erste Meldung mit Bild wird groß,
+ * danach frühestens wieder nach vier normalen Meldungen. Liefert je Eintrag die Reiter, in denen er groß ist.
+ */
+export function bigPlan(entries, views) {
+  const plan = entries.map(() => []);
+  for (const v of views) {
+    let since = null;
+    entries.forEach((e, i) => {
+      const visible = v === 'alle' ? !e.tabOnly : (e.groups ?? [e.source?.group]).includes(v);
+      if (!visible) return;
+      if (e.image && (since === null || since >= 4)) { plan[i].push(v); since = 0; }
+      else if (since !== null) since++;
+    });
+  }
+  return plan;
+}
+
+const BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+
+function renderItem(a, now, big = []) {
   const src = a.source;
   const { kicker, title } = splitKicker(a.title, src.lang);
   const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
   const when = formatWhen(a.date, now);
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
   const paid = paidMark(a.paid);
-  const img = a.image ? `<span class="pic"><img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76"><span class="veil"></span></span>` : '';
+  const img = a.image ? `<span class="pic"><img src="${esc(big.length ? largeImage(a.image) : a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76"><span class="veil"></span></span>` : '';
   const lang = langOf(src);
   const also = a.also ?? [];
   const groups = a.groups ?? [src.group];
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
-  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}><a class="item" href="${esc(a.link)}">
+  const n = new Set([src.key, ...also.map((o) => o.source.key)]).size;
+  const hot = n >= 3 ? `<p class="hot">In ${n} Quellen</p>` : '';
+  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
-<div class="row"><div class="head">${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
-${teaser}</a></li>`;
+<div class="row"><div class="head">${hot}${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
+${teaser}</a><button class="save" type="button" aria-pressed="false" aria-label="Merken">${BOOKMARK}</button></li>`;
 }
 
 const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
@@ -88,7 +117,23 @@ const FILTER_CSS = [
     + ',\nbody:has(#f-alle:checked) .feed li[data-tab],body:has(#f-alle:checked) .more:not(:has(li:not([data-tab]))){display:none}',
   '.feed-main::after{display:block;padding:1rem;color:var(--muted)}',
   ...GROUPS.map(([g, label]) => `body:has(#f-${g}:checked) .feed-main:not(:has([data-g~="${g}"]))::after{content:"Heute keine ${label}-Meldungen."}`),
+  'body:has(#f-gemerkt:checked) .feed-main,body:has(#f-gemerkt:checked) .more,body:has(#f-gemerkt:checked) .end,body:has(#f-gemerkt:checked) .notice{display:none}',
+  '.saved{display:none}body:has(#f-gemerkt:checked) .saved{display:block}.has-saved .saved-empty{display:none}',
 ].join('\n');
+
+const VIEWS = ['alle', ...GROUPS.map(([g]) => g)];
+/** Große Meldung nur im Reiter, für den sie eingeplant ist (siehe bigPlan). */
+const bigSel = (part) => VIEWS.map((v) => `body:has(#f-${v}:checked) .feed-main li[data-big~="${v}"]${part}`).join(',');
+const BIG_CSS = `${bigSel(' .row')}{flex-direction:column-reverse;gap:.8rem}
+${bigSel(' .pic')}{width:100%;margin:.15rem 0 0;border-radius:10px}
+${bigSel(' .item img')}{width:100%;height:auto;aspect-ratio:16/9}
+${bigSel(' h3')}{font-size:1.3rem;line-height:1.28}
+@media (min-width:760px){${bigSel(' .item')}{grid-template-columns:minmax(0,1fr)}
+${bigSel(' .pic')}{grid-column:1;grid-row:2;margin:0 0 .9rem}
+${bigSel(' .head')}{grid-row:3}
+${bigSel(' .teaser')}{grid-row:4}
+${bigSel(' .item img')}{aspect-ratio:2/1}
+${bigSel(' h3')}{font-size:1.55rem}}`;
 
 const CSS = `
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1C2430;--muted:#5B6675;--line:#E1E6EC;--accent:#2F5D8A;
@@ -167,6 +212,19 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}
 .item:visited .veil{background-color:rgb(255 255 255/.55)}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
+.hot{display:inline-flex;margin:0 0 .4rem;padding:.15rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:650 .75rem/1.3 var(--sans)}
+.feed li{position:relative}
+.meta{padding-right:2.2rem}
+.save{position:absolute;top:.5rem;right:.1rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.save svg{width:1.15rem;height:1.15rem}
+.save[aria-pressed=true]{color:var(--accent)}
+.save[aria-pressed=true] svg{fill:currentColor}
+.save:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media (hover:hover){.save:hover{color:var(--ink)}}
+li.new .meta time::before{content:"Neu";display:inline-block;margin-right:.45rem;padding:.05rem .4rem;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:650}
+.fresh{margin:0;color:var(--accent);font-weight:600}
+.fresh[hidden]{display:none}
+.saved-empty{padding:1rem;color:var(--muted)}
 .paid{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.1rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}
 .lock{display:block;width:.7rem;height:.7rem}
 .meta .paid{margin-left:auto}
@@ -192,7 +250,9 @@ h3{font-size:1.25rem;line-height:1.32}
 .item .row{display:contents}
 .item .head{grid-column:1}
 .item .pic{grid-column:2;grid-row:2/span 2}
-.item .teaser{grid-column:1}}
+.item .teaser{grid-column:1}
+.save{top:.75rem;right:.05rem}}
+${BIG_CSS}
 .side{display:none}
 .side h2{margin:0 0 .9rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .wx{padding-bottom:1rem;border-bottom:1px solid var(--line)}
@@ -296,7 +356,8 @@ export function renderPage({ sections, updatedAt, side }) {
   const dots = live.map((s) => `<span class="dot src-${esc(s.key)}" title="${esc(s.name)}"></span>`).join('');
   const bySrc = [...live].sort((a, b) => (a.short ?? a.name).localeCompare(b.short ?? b.name, 'de'));
   const srcCss = bySrc.map(({ key: k }) => `body:has(#f-s-${k}:checked) .feed li:not(:has(.src-${k})),body:has(#f-s-${k}:checked) .more:not(:has(.src-${k})){display:none}`).join('\n');
-  const items = main.map((a) => renderItem(a, updatedAt)).join('\n');
+  const plan = bigPlan(main, VIEWS);
+  const items = main.map((a, i) => renderItem(a, updatedAt, plan[i])).join('\n');
   const moreHtml = more.length
     ? `\n<section class="more">
 <h2 class="more-head">Weitere Artikel</h2>
@@ -337,12 +398,14 @@ ${srcCss}</style>
 <h1 class="weekday">${esc(weekday)}</h1>
 <p class="day">${esc(day)}</p>
 <p class="updated"><span class="dots" aria-hidden="true">${dots}</span>${count} Artikel aus ${live.length} ${live.length === 1 ? 'Quelle' : 'Quellen'}, Stand ${esc(time)} Uhr</p>
+<p class="fresh" hidden></p>
 </header>
 <nav>
 <h2 class="nav-h" aria-hidden="true">Rubriken</h2>
 <fieldset class="filter"><legend class="sr">Rubriken</legend>
 ${radio('alle', 'Alle', true)}
 ${GROUPS.map(([g, label]) => radio(g, label)).join('\n')}
+${radio('gemerkt', 'Gemerkt')}
 </fieldset>
 <h2 class="nav-h" aria-hidden="true">Quellen</h2>
 <fieldset class="filter by-src"><legend class="sr">Quellen</legend>
@@ -358,13 +421,15 @@ ${srcRadios(extra)}
 ${notice}<ol class="feed feed-main">
 ${items}
 </ol>${moreHtml}
+<section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>
 <p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
 </main>
 ${renderSide(side)}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
 <script>${THEME_SCRIPT}
-${swipeScript(['alle', ...GROUPS.map(([g]) => g)])}</script>
+${swipeScript([...VIEWS, 'gemerkt'])}
+${liveScript()}</script>
 </body>
 </html>
 `;

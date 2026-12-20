@@ -36,7 +36,7 @@ test('page carries the swipe script on the article list, passive touch listeners
   const html = renderPage({ sections: [{ key: 'zeit', name: 'Die Zeit', short: 'Zeit', group: 'welt', lang: 'de', articles: [], error: false }], updatedAt: new Date('2026-12-20T07:00:00Z') });
   const last = html.match(/<script>[\s\S]*?<\/script>/g).at(-1);
   assert.ok(last.includes('function swipeTarget('));
-  assert.ok(last.includes('["alle","koeln","welt","technik","umwelt"]'));
+  assert.ok(last.includes('["alle","koeln","welt","technik","umwelt","gemerkt"]'));
   assert.ok(last.includes("'touchstart'") && last.includes("'touchend'"));
   assert.ok(last.includes('passive: true'));
   assert.ok(last.includes("querySelector('main')"));
