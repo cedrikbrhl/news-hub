@@ -31,10 +31,25 @@ export function toggleSaved(list, url, html) {
   return [{ u: url, h: html }].concat(rest).slice(0, 100);
 }
 
+/**
+ * „Weniger davon“: Von jeder Quelle, die seltener erscheinen soll, bleibt jede dritte Einzelmeldung stehen.
+ * keys: je Meldung die Quelle, null bei Geschichten mehrerer Quellen (die bleiben immer). Liefert je Meldung: ausblenden?
+ */
+export function lessPlan(keys, less, every) {
+  every = every || 3;
+  var seen = {};
+  return keys.map(function (k) {
+    if (!k || less.indexOf(k) < 0) return false;
+    seen[k] = (seen[k] || 0) + 1;
+    return (seen[k] - 1) % every !== 0;
+  });
+}
+
 export const liveScript = () => `(function () {
   ${nextVisit.toString()}
   ${relTime.toString()}
   ${toggleSaved.toString()}
+  ${lessPlan.toString()}
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -47,7 +62,7 @@ export const liveScript = () => `(function () {
   put('nh-visit', v.state);
   var fresh = {};
   v.fresh.forEach(function (l) { fresh[l] = 1; });
-  feedLis.forEach(function (li) { if (fresh[href(li)]) li.classList.add('new'); });
+  feedLis.concat($$('.feed-top > li')).forEach(function (li) { if (fresh[href(li)]) li.classList.add('new'); });
   var box = document.querySelector('.fresh');
   if (box && v.fresh.length) { box.textContent = v.fresh.length + ' neu seit deinem letzten Besuch'; box.hidden = false; }
 
@@ -96,8 +111,45 @@ export const liveScript = () => `(function () {
     copy.classList.remove('new');
     copy.removeAttribute('data-big');
     copy.removeAttribute('data-tab');
+    copy.removeAttribute('data-top');
+    copy.classList.remove('less-hide');
     put('nh-saved', toggleSaved(get('nh-saved') || [], href(li), copy.outerHTML));
     show();
   });
   show();
+
+  // Weniger davon: nur in diesem Browser gespeichert
+  var lessBox = document.querySelector('.less-box'), lessList = document.querySelector('.less-list');
+  var lead = function (li) {
+    var b = li.querySelector('.less');
+    return b && li.querySelectorAll('.meta .src').length < 2 ? b.getAttribute('data-src') : null;
+  };
+  var applyLess = function () {
+    var less = get('nh-less') || [], names = [];
+    var lis = $$('.feed-main > li, .feed-more > li');
+    var hide = lessPlan(lis.map(lead), less);
+    lis.forEach(function (li, i) { li.classList.toggle('less-hide', hide[i]); });
+    $$('.less').forEach(function (b) {
+      var k = b.getAttribute('data-src'), n = b.getAttribute('data-name'), on = less.indexOf(k) >= 0;
+      b.textContent = on ? 'Wieder normal: ' + n : 'Weniger von ' + n;
+      if (on && names.indexOf(n) < 0) names.push(n);
+    });
+    if (lessBox) { lessBox.hidden = !less.length; lessList.textContent = names.join(', '); }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.less');
+    if (b) {
+      var less = get('nh-less') || [], k = b.getAttribute('data-src');
+      less = less.indexOf(k) < 0 ? less.concat([k]) : less.filter(function (x) { return x !== k; });
+      put('nh-less', less);
+      var d = b.closest('details');
+      if (d) d.open = false;
+      applyLess();
+      return;
+    }
+    if (e.target.closest && e.target.closest('.less-reset')) { put('nh-less', []); applyLess(); return; }
+    // Ein offenes Menü schließt bei einem Tipp daneben.
+    $$('details.opts[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  applyLess();
 })();`;

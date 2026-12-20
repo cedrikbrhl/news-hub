@@ -92,3 +92,18 @@ export function mergeStories(items) {
   for (const p of out) p.entry.also.sort((x, y) => rank(x.source.key) - rank(y.source.key));
   return out.map((p) => p.entry);
 }
+
+/**
+ * Top-Geschichten (Cedrik, 20.12.2026, nach dem Vorbild von Apple News): Geschichten aus mindestens drei Quellen,
+ * die meisten Quellen zuerst, höchstens fünf. Unter zwei Geschichten gibt es keinen Block. Liefert die Stellen in `entries`.
+ */
+export function topStories(entries, max = 5) {
+  const n = (e) => new Set([e.source.key, ...(e.also ?? []).map((a) => a.source.key)]).size;
+  const picked = entries
+    .map((e, i) => ({ i, n: n(e), ok: !e.tabOnly }))
+    .filter((x) => x.ok && x.n >= 3)
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .slice(0, max)
+    .map((x) => x.i);
+  return picked.length >= 2 ? picked : [];
+}

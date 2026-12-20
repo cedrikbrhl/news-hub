@@ -66,7 +66,8 @@ test('saving adds to the front, saving again removes, list is capped', () => {
 test('every article has a bookmark button next to (not inside) its link', () => {
   const html = page();
   // Aktionszeile unter dem Anreißer (Cedrik, 20.12.2026), nicht mehr oben rechts
-  assert.match(html, /<\/a><div class="act"><button class="save" type="button" aria-pressed="false"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="save-t">Merken<\/span><\/button><\/div><\/li>/);
+  assert.match(html, /<\/a><div class="act"><button class="save" type="button" aria-pressed="false"><svg[^>]*aria-hidden="true">.*?<\/svg><span class="save-t">Merken<\/span><\/button><details class="opts">.*?<\/details><\/div><\/li>/);
+  // Daneben das Menü „Weniger von …“ (Cedrik, 20.12.2026)
   assert.ok(!html.includes('.meta{padding-right'));
 });
 

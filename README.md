@@ -49,3 +49,8 @@ Nachrangige Quellen (`LAST` in `src/mix.js`, 20.12.2026, Cedrik: „Express nich
 ## Reihenfolge der Quellen bei gemeinsamen Geschichten (seit 20.12.2026)
 
 KStA zuerst (immer kostenlos), dann Welt, dann Zeit, dann alle übrigen, Express zuletzt (`rank` in `src/mix.js`). Das gilt für die Hauptquelle und die Zeile „Auch bei“. Die Quellen-Liste bleibt alphabetisch.
+
+## Top-Geschichten und „Weniger davon“ (seit 20.12.2026, nach dem Vorbild von Apple News)
+
+- **Top-Geschichten:** Über dem Feed unter „Alle“ stehen bis zu 5 Geschichten aus mindestens 3 Quellen, die mit den meisten Quellen zuerst (`topStories` in `src/mix.js`, auch aus „Weitere Artikel“). Unter zwei Geschichten gibt es keinen Block. Unter „Alle“ erscheinen sie nicht doppelt (`data-top`), in den anderen Reitern stehen sie an ihrem normalen Platz. Achtung: Das Feld `top` der WDR-Meldungen ist etwas anderes (WDR-Hervorhebung), deshalb heißt die Markierung `inTop`.
+- **Weniger davon:** Jede Kachel hat ein Menü (⋯) mit „Weniger von <Quelle>“. Danach bleibt von dieser Quelle nur jede dritte Einzelmeldung stehen (`lessPlan` in `src/live.js`). Geschichten mehrerer Quellen bleiben immer. Das gilt nur in den Heute-Reitern und wird nur im Browser gespeichert (`nh-less`). Zurück geht es im selben Menü („Wieder normal: …“) oder im Quellen-Tab („Wieder alle normal anzeigen“).

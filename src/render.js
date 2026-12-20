@@ -1,4 +1,4 @@
-import { mixByRank, mixFeed, mergeStories, TOPICS } from './mix.js';
+import { mixByRank, mixFeed, mergeStories, TOPICS, topStories } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
 import { liveScript } from './live.js';
@@ -71,7 +71,7 @@ export function bigPlan(entries, views) {
   for (const v of views) {
     let since = null;
     entries.forEach((e, i) => {
-      const visible = v === 'alle' ? !e.tabOnly : (e.groups ?? [e.source?.group]).includes(v);
+      const visible = v === 'alle' ? !e.tabOnly && !e.inTop : (e.groups ?? [e.source?.group]).includes(v);
       if (!visible) return;
       if (e.image && (since === null || since >= 4)) { plan[i].push(v); since = 0; }
       else if (since !== null) since++;
@@ -81,6 +81,8 @@ export function bigPlan(entries, views) {
 }
 
 const BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+
+const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 
 function renderItem(a, now, big = []) {
   const src = a.source;
@@ -96,10 +98,10 @@ function renderItem(a, now, big = []) {
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
   const n = new Set([src.key, ...also.map((o) => o.source.key)]).size;
   const hot = n >= 3 ? `<p class="hot">In ${n} Quellen</p>` : '';
-  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}><a class="item" href="${esc(a.link)}">
+  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}${a.inTop ? ' data-top' : ''}><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
 <div class="row"><div class="head">${hot}${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
-${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button></div></li>`;
+${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button><details class="opts"><summary aria-label="Weitere Optionen">${DOTS}</summary><div class="menu"><button class="less" type="button" data-src="${esc(src.key)}" data-name="${esc(src.short ?? src.name)}">Weniger von ${esc(src.short ?? src.name)}</button></div></details></div></li>`;
 }
 
 const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;--line:#2A313B;--accent:#8DB4DE;--zeit:#B4BCC8;--ksta:#7DB3E8;--spiegel:#F0895A;--express:#F27BA8;--nyt:#D6B06A;--polizei:#6FCF9F;--wdr:#4FC3CC;--stadt:#F7867B;--decoder:#B69CFF;--mac:#A5A8F5;--fuji:#B5D35C;--taz:#5BC27A;--utopia:#E3B341;--klima:#5CC8DC;--diewelt:#9DB7D5;--sz:#5FC4B8;--veg:#9BCB5A;--eatthis:#F59563;--hover:rgb(227 231 237/.05);--read:#6A7482;color-scheme:dark';
@@ -120,11 +122,13 @@ const FILTER_CSS = [
   ...GROUPS.map(([g, label]) => `body:has(#f-${g}:checked) .feed-main:not(:has([data-g~="${g}"]))::after{content:"Heute keine ${label}-Meldungen."}`),
   'body:has(#f-gemerkt:checked) .feed-main,body:has(#f-gemerkt:checked) .more,body:has(#f-gemerkt:checked) .end,body:has(#f-gemerkt:checked) .notice{display:none}',
   '.saved{display:none}body:has(#f-gemerkt:checked) .saved{display:block}.has-saved .saved-empty{display:none}',
+  'body:not(:has(#f-alle:checked)) .top{display:none}body:has(#f-alle:checked) .feed li[data-top]{display:none}',
+  `body:has(${['alle', ...GROUPS.map(([g]) => g)].map((v) => `#f-${v}:checked`).join(',')}) .feed li.less-hide{display:none}`,
 ].join('\n');
 
 const VIEWS = ['alle', ...GROUPS.map(([g]) => g)];
 /** Große Meldung nur im Reiter, für den sie eingeplant ist (siehe bigPlan). */
-const bigSel = (part) => VIEWS.map((v) => `body:has(#f-${v}:checked) .feed-main li[data-big~="${v}"]${part}`).join(',');
+const bigSel = (part) => [...VIEWS.map((v) => `body:has(#f-${v}:checked) .feed-main li[data-big~="${v}"]${part}`), `.feed-top li[data-big]${part}`].join(',');
 const BIG_CSS = `${bigSel(' .row')}{flex-direction:column-reverse;gap:.8rem}
 ${bigSel(' .pic')}{width:100%;margin:.15rem 0 0;border-radius:10px}
 ${bigSel(' .item img')}{width:100%;height:auto;aspect-ratio:16/9}
@@ -226,6 +230,23 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .act{display:flex;justify-content:flex-end;padding:0 .4rem .5rem}
 .save{display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem;padding:0 .65rem;border:0;border-radius:999px;background:none;color:var(--muted);font:600 .8rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .save svg{width:1rem;height:1rem}
+.opts{position:relative}
+.opts summary{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:999px;color:var(--muted);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.opts summary::-webkit-details-marker{display:none}
+.opts summary svg{width:1.1rem;height:1.1rem}
+.opts summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.opts[open] summary{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.menu{position:absolute;right:0;bottom:calc(100% + .3rem);z-index:6;min-width:12rem;padding:.3rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 24px rgb(0 0 0/.14)}
+.menu button{display:block;width:100%;min-height:2.6rem;padding:0 .8rem;border:0;border-radius:8px;background:none;color:var(--ink);font:500 .9rem/1.2 var(--sans);text-align:left;cursor:pointer}
+.menu button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media (hover:hover){.opts summary:hover{color:var(--ink)}.menu button:hover{background:var(--hover)}}
+.top{margin-bottom:1.5rem}
+.top .feed-top{border-bottom:1px solid var(--line)}
+.less-box{margin:1rem .4rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
+.less-box p{margin:0 0 .5rem}
+.less-list{color:var(--ink);font-weight:600}
+.less-reset{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
+.less-reset:focus-visible{outline:3px solid var(--accent)}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
 .save:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
@@ -421,7 +442,21 @@ export function renderPage({ sections, updatedAt, side }) {
   const dots = live.map((s) => `<span class="dot src-${esc(s.key)}" title="${esc(s.name)}"></span>`).join('');
   const bySrc = [...live].sort((a, b) => (a.short ?? a.name).localeCompare(b.short ?? b.name, 'de'));
   const srcCss = bySrc.map(({ key: k }) => `body:has(#f-s-${k}:checked) .feed li:not(:has(.src-${k})),body:has(#f-s-${k}:checked) .more:not(:has(.src-${k})){display:none}`).join('\n');
+  // Top-Geschichten kommen aus beiden Listen; unter „Alle“ stehen sie dann nur im eigenen Block.
+  const both = [...main, ...more];
+  const top = topStories(both);
+  top.forEach((i) => { both[i] = { ...both[i], inTop: true }; if (i < main.length) main[i] = both[i]; else more[i - main.length] = both[i]; });
   const plan = bigPlan(main, VIEWS);
+  const topHtml = top.length
+    ? `<section class="top">
+<h2 class="more-head">Top-Geschichten</h2>
+<p class="more-sub">Worüber die meisten Quellen berichten</p>
+<ol class="feed feed-top">
+${top.map((i, n) => renderItem({ ...both[i], inTop: false }, updatedAt, n === 0 && both[i].image ? ['alle'] : [])).join('\n')}
+</ol>
+</section>
+`
+    : '';
   const items = main.map((a, i) => renderItem(a, updatedAt, plan[i])).join('\n');
   const moreHtml = more.length
     ? `\n<section class="more">
@@ -484,9 +519,10 @@ ${srcRadios(extra)}
 </div>
 <label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
 ` : ''}</fieldset>
+<div class="less-box" hidden><p>Seltener angezeigt: <span class="less-list"></span></p><button class="less-reset" type="button">Wieder alle normal anzeigen</button></div>
 </nav>
 <main>
-${notice}<ol class="feed feed-main">
+${notice}${topHtml}<ol class="feed feed-main">
 ${items}
 </ol>${moreHtml}
 <section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>
