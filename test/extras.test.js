@@ -145,3 +145,15 @@ test('a picture that fails to load gives way to a quiet placeholder of the same 
   assert.ok(html.includes('.pic.nopic::before{content:"";position:absolute;inset:0;margin:auto;'), 'Bild-Symbol in der Mitte');
   assert.ok(html.includes('.pic.nopic{background:var(--line)}'));
 });
+
+// Cedrik, 21.12.2026: „App frisch laden.“ – löscht den gespeicherten Stand und lädt am Zwischenspeicher vorbei; GitHub wird nicht angestoßen.
+test('a button in the sources view reloads the app fresh, past every cache, keeping saved and seen articles', async () => {
+  const { renderPage } = await import('../src/render.js');
+  const html = renderPage({ sections: [], updatedAt: new Date('2026-12-21T07:00:00Z'), side: null });
+  assert.ok(html.includes('<div class="fresh-box"><button class="hard-reload" type="button">App frisch laden</button><p>Lädt den neuesten Stand der Seite. Gemerktes und Gesehenes bleiben.</p></div>'));
+  assert.ok(html.includes("caches.keys()"), 'gespeicherten Stand löschen');
+  assert.ok(html.includes("r.unregister()"), 'Offline-Helfer abmelden');
+  assert.ok(html.includes("location.replace(location.pathname + '?frisch=' + Date.now())"), 'am Zwischenspeicher vorbei');
+  assert.ok(html.includes("history.replaceState(null, '', location.pathname)"), 'Adresse danach wieder sauber');
+  assert.ok(!/localStorage\.clear/.test(html));
+});

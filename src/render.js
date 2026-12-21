@@ -281,6 +281,10 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .less-list{color:var(--ink);font-weight:600}
 .less-reset{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
 .less-reset:focus-visible{outline:3px solid var(--accent)}
+.fresh-box{margin:1rem .4rem;padding:.2rem 1rem;color:var(--muted);font-size:.85rem}
+.fresh-box p{margin:.5rem 0 0}
+.hard-reload{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
+.hard-reload:focus-visible{outline:3px solid var(--accent)}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
 .save:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
@@ -572,6 +576,7 @@ ${srcRadios(extra)}
 <label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
 ` : ''}</fieldset>
 <div class="less-box" hidden><p>Seltener angezeigt: <span class="less-list"></span></p><button class="less-reset" type="button">Wieder alle normal anzeigen</button></div>
+<div class="fresh-box"><button class="hard-reload" type="button">App frisch laden</button><p>Lädt den neuesten Stand der Seite. Gemerktes und Gesehenes bleiben.</p></div>
 </nav>
 <main>
 ${notice}${topHtml}<ol class="feed feed-main">
@@ -589,7 +594,21 @@ ${THEME_SCRIPT}
 ${swipeScript([...VIEWS, 'gemerkt'])}
 ${liveScript()}
 ${barScript()}
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+// App frisch laden (Cedrik, 21.12.2026): gespeicherten Stand löschen, Offline-Helfer abmelden, am Zwischenspeicher vorbei neu laden.
+// Gemerktes und Gesehenes (localStorage) bleiben. GitHub wird dabei nicht angestoßen.
+if (/[?&]frisch=/.test(location.search)) history.replaceState(null, '', location.pathname);
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.hard-reload');
+  if (!b) return;
+  b.disabled = true; b.textContent = 'Lädt …';
+  var go = function () { location.replace(location.pathname + '?frisch=' + Date.now()); };
+  var jobs = [];
+  if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+  if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+  Promise.all(jobs).then(go, go);
+  setTimeout(go, 3000);
+});</script>
 </body>
 </html>
 `;

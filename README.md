@@ -98,3 +98,7 @@ Cedrik, 21.12.2026: Beiträge, die er „noch nicht gesehen habe“, sollen „m
 ## Platzhalter für Bilder, die nicht laden (seit 21.12.2026)
 
 Cedrik, 21.12.2026: „Kannst du noch ein Fallback Bild einrichten, falls eines nicht lädt?“ Wenn ein Bild nicht lädt, wird es ausgeblendet (`onerror` → Klasse `nopic`). An seiner Stelle zeigt die graue Fläche in gleicher Größe ein kleines Bild-Symbol.
+
+## App frisch laden (seit 21.12.2026)
+
+Cedrik, 21.12.2026: „App frisch laden.“ Der Knopf steht im Bereich „Quellen“ unter der Quellenliste. Er löscht den gespeicherten Offline-Stand, meldet den Offline-Helfer ab und lädt die Seite mit `?frisch=…` am Zwischenspeicher vorbei neu. Danach wird die Adresse wieder bereinigt. Gemerktes, Gesehenes und Einstellungen in localStorage bleiben erhalten. GitHub wird dabei nicht angestoßen: Geladen wird der zuletzt gebaute Stand.
