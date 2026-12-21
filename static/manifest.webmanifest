@@ -7,5 +7,5 @@
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
-  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+  "icons": [{ "src": "apple-touch-icon-dunkel.png", "sizes": "180x180", "type": "image/png" }]
 }

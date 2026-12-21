@@ -105,7 +105,7 @@ test('failed sources are named once above the list', () => {
 
 test('home screen icon; header bar with name, round reload button and theme switch', () => {
   const html = page();
-  assert.ok(html.includes('<link rel="apple-touch-icon" href="apple-touch-icon.png">'));
+  assert.ok(html.includes('<link rel="apple-touch-icon" href="apple-touch-icon-dunkel.png">'));
   assert.match(html, /<div class="bar"><p class="brand"><span class="mark" aria-hidden="true">N<\/span>News Hub<\/p><div class="tools">/);
   assert.match(html, /<a class="tool reload" href="\.\/" aria-label="Neu laden" title="Neu laden"><svg[^>]*aria-hidden="true">/);
   // Ohne Skript bleibt der Schalter versteckt, die Seite folgt dann der Systemeinstellung.

@@ -128,7 +128,7 @@ test('writeSite writes index.html and copies the home screen icon', async () => 
   const dir = await mkdtemp(`${tmpdir()}/zs-`);
   await writeSite(dir, '<!DOCTYPE html>x');
   assert.equal(await readFile(`${dir}/index.html`, 'utf8'), '<!DOCTYPE html>x');
-  assert.ok((await readFile(`${dir}/apple-touch-icon.png`)).length > 100);
+  assert.ok((await readFile(`${dir}/apple-touch-icon-dunkel.png`)).length > 100);
   await rm(dir, { recursive: true });
 });
 

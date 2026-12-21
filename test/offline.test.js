@@ -15,7 +15,7 @@ test('manifest makes the whole News Hub folder one app that opens without browse
   assert.equal(m.start_url, './');
   assert.equal(m.scope, './');
   assert.equal(m.display, 'standalone');
-  assert.ok(m.icons.some((i) => i.src === 'apple-touch-icon.png' && i.sizes === '180x180'));
+  assert.ok(m.icons.some((i) => i.src === 'apple-touch-icon-dunkel.png' && i.sizes === '180x180'));
 });
 
 test('page links the manifest and registers the offline helper', () => {
