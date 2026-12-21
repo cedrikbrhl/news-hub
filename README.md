@@ -94,3 +94,7 @@ Cedrik, 21.12.2026: Beiträge, die er „noch nicht gesehen habe“, sollen „m
 - **Große Kachel:** Die großen Kacheln werden danach neu verteilt.
 - **Kein Springen:** Beim Scrollen wird nie umsortiert. Nach 30 Minuten im Hintergrund lädt die Seite neu.
 - **Speicherung:** Alles liegt nur im Browser (`nh-seen`, `nh-read` in localStorage). Einträge verfallen nach 4 Tagen, es werden höchstens 3000 behalten. Jedes Gerät merkt sich das für sich.
+
+## Platzhalter für Bilder, die nicht laden (seit 21.12.2026)
+
+Cedrik, 21.12.2026: „Kannst du noch ein Fallback Bild einrichten, falls eines nicht lädt?“ Wenn ein Bild nicht lädt, wird es ausgeblendet (`onerror` → Klasse `nopic`). An seiner Stelle zeigt die graue Fläche in gleicher Größe ein kleines Bild-Symbol.

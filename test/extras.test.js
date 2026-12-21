@@ -131,3 +131,17 @@ test('search: a magnifier in the header opens a search field; results ignore tab
 test('swiping does nothing while searching', () => {
   assert.ok(swipeScript(['alle']).includes("document.body.classList.contains('searching')"));
 });
+
+// Cedrik, 21.12.2026: „Kannst du noch ein Fallback Bild einrichten, falls eines nicht lädt? So eine Platzhalter-Grafik?“
+test('a picture that fails to load gives way to a quiet placeholder of the same size', async () => {
+  const { renderPage } = await import('../src/render.js');
+  const html = renderPage({
+    sections: [{ key: 'ksta', name: 'Kölner Stadt-Anzeiger', short: 'KStA', group: 'koeln', paper: true, error: false,
+      articles: [{ title: 'Test', link: 'https://www.ksta.de/a', image: 'https://img.example/x.jpg', date: '2026-12-21T06:00:00Z' }] }],
+    updatedAt: new Date('2026-12-21T07:00:00Z'), side: null,
+  });
+  assert.match(html, /<img src="https:\/\/img\.example\/x\.jpg" alt="" loading="lazy" decoding="async" width="76" height="76" onerror="this\.parentNode\.classList\.add\('nopic'\)">/);
+  assert.ok(html.includes('.pic.nopic img{visibility:hidden}'), 'kein Symbol für kaputtes Bild');
+  assert.ok(html.includes('.pic.nopic::before{content:"";position:absolute;inset:0;margin:auto;'), 'Bild-Symbol in der Mitte');
+  assert.ok(html.includes('.pic.nopic{background:var(--line)}'));
+});

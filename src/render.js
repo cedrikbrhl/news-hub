@@ -92,7 +92,7 @@ function renderItem(a, now, big = []) {
   const when = formatWhen(a.date, now);
   const time = when ? `<time datetime="${esc(a.date)}">${esc(when)}</time>` : '';
   const paid = paidMark(a.paid);
-  const img = a.image ? `<span class="pic"><img src="${esc(big.length ? largeImage(a.image) : a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76"><span class="veil"></span></span>` : '';
+  const img = a.image ? `<span class="pic"><img src="${esc(big.length ? largeImage(a.image) : a.image)}" alt="" loading="lazy" decoding="async" width="76" height="76" onerror="this.parentNode.classList.add('nopic')"><span class="veil"></span></span>` : '';
   const lang = langOf(src);
   const also = a.also ?? [];
   const groups = a.groups ?? [src.group];
@@ -252,6 +252,10 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .item:visited .paid,.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
 .pic{position:relative;flex:none;align-self:start;margin-top:.1rem;border-radius:8px;overflow:hidden;line-height:0}
 .item img{display:block;width:76px;height:76px;object-fit:cover;background:var(--line)}
+/* Platzhalter, wenn ein Bild nicht lädt (Cedrik, 21.12.2026) */
+.pic.nopic{background:var(--line)}
+.pic.nopic img{visibility:hidden}
+.pic.nopic::before{content:"";position:absolute;inset:0;margin:auto;width:30%;max-width:44px;aspect-ratio:1;background:var(--muted);opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.5'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='m3.5 17 5-5 4 4 2.5-2.5 5.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.5'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='m3.5 17 5-5 4 4 2.5-2.5 5.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}
 .item:visited .veil{background-color:rgb(255 255 255/.55)}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
