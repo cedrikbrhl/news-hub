@@ -3,6 +3,7 @@ import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
 import { liveScript } from './live.js';
 import { barScript } from './bar.js';
+import { seenScript } from './seen.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -184,6 +185,9 @@ header{padding:.9rem .25rem 1.4rem}
 .search input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .hits{margin:.55rem .5rem 0;color:var(--muted);font-size:.875rem}
 .hits:empty{display:none}
+/* Ab hier schon gesehen (Cedrik, 21.12.2026) */
+.feed li.seen-sep{display:flex;align-items:center;gap:.8rem;padding:1.2rem 0 .6rem;border:0;color:var(--muted);font-size:.8rem;letter-spacing:.01em;background:none}
+.seen-sep::before,.seen-sep::after{content:"";flex:1;height:1px;background:var(--line)}
 body.searching .feed-main>li:not(.hit),body.searching .feed-more>li:not(.hit){display:none!important}
 body.searching .feed-main>li.hit,body.searching .feed-more>li.hit{display:list-item!important}
 body.searching .more{display:block!important}
@@ -576,7 +580,8 @@ ${renderSide(side, updatedAt)}
 ${TABBAR}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
 </div>
-<script>${THEME_SCRIPT}
+<script>${seenScript(VIEWS)}
+${THEME_SCRIPT}
 ${swipeScript([...VIEWS, 'gemerkt'])}
 ${liveScript()}
 ${barScript()}

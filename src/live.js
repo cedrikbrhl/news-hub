@@ -192,7 +192,7 @@ export const liveScript = () => `(function () {
       if (x) x.hidden = !q.value;
       document.body.classList.toggle('searching', !!v);
       $$('.feed-main > li, .feed-more > li').forEach(function (li) {
-        var on = !!v && matchesQuery(li.textContent, v);
+        var on = !!v && !!href(li) && matchesQuery(li.textContent, v);
         li.classList.toggle('hit', on);
         if (on) n++;
       });

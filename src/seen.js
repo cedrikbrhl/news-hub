@@ -1,0 +1,134 @@
+/**
+ * Ungesehenes zuerst (Cedrik, 21.12.2026): „Beiträge, die ich noch nicht gesehen habe“ sollen „mit der Zeit nach oben
+ * rutschen“. Eine Kachel gilt als gesehen, wenn sie 3 Sekunden größtenteils auf dem Bildschirm war („nimm gerne
+ * 3 oder 5 Sekunden“); geöffnete Artikel gelten als gelesen. Umsortiert wird nur beim Öffnen der Seite, nie beim
+ * Scrollen; nach 30 Minuten Pause lädt die Seite neu. Alles bleibt in diesem Browser (localStorage), nichts wird verschickt.
+ * Die Funktionen sind eigenständig, weil sie als Text ins Seitenskript kopiert werden.
+ */
+import { bigPlan, largeImage } from './render.js';
+
+export const SEEN_MS = 3000;
+
+/** Reihenfolge der Plätze: erst ungesehen (0), dann gesehen (1), dann gelesen (2); innerhalb bleibt die Mischung. */
+export function seenOrder(states) {
+  var out = [];
+  [0, 1, 2].forEach(function (s) { states.forEach(function (x, i) { if (x === s) out.push(i); }); });
+  return out;
+}
+
+/** Vergisst Einträge, die älter als vier Tage sind, und behält höchstens die 3000 neuesten. */
+export function pruneSeen(map, now) {
+  var keep = Object.keys(map || {}).filter(function (k) { return now - map[k] < 4 * 864e5; });
+  keep.sort(function (a, b) { return map[b] - map[a]; });
+  var out = {};
+  keep.slice(0, 3000).forEach(function (k) { out[k] = map[k]; });
+  return out;
+}
+
+/** Reiter, in denen die Trennlinie Sinn ergibt: dort gibt es Ungesehenes und Gesehenes. */
+export function sepViews(rows, views) {
+  return views.filter(function (v) {
+    var mine = rows.filter(function (r) { return v === 'alle' ? !r.tab && !r.top : r.groups.indexOf(v) >= 0; });
+    return mine.some(function (r) { return r.state === 0; }) && mine.some(function (r) { return r.state > 0; });
+  });
+}
+
+export const seenScript = (views) => `(function () {
+  ${seenOrder.toString()}
+  ${pruneSeen.toString()}
+  ${sepViews.toString()}
+  ${bigPlan.toString()}
+  ${largeImage.toString()}
+  var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS};
+  var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var href = function (li) { var a = li.querySelector('.item'); return a ? a.getAttribute('href') : null; };
+  var kids = function (ol) { return ol ? Array.prototype.filter.call(ol.children, function (li) { return href(li); }) : []; };
+  var groups = function (li) { return (li.getAttribute('data-g') || '').split(' ').filter(Boolean); };
+  var now = Date.now();
+  var seen = pruneSeen(get('nh-seen'), now), read = pruneSeen(get('nh-read'), now);
+  var state = function (li) { var h = href(li); return read[h] ? 2 : seen[h] ? 1 : 0; };
+
+  // Einmal beim Öffnen sortieren; während du liest, springt nichts.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var sort = function (ol, line) {
+    var lis = kids(ol), st = lis.map(state), order = seenOrder(st);
+    order.forEach(function (k) { ol.appendChild(lis[k]); });
+    var sorted = order.map(function (k) { return lis[k]; });
+    if (line) {
+      var rows = order.map(function (k) {
+        var li = lis[k];
+        return { state: st[k], groups: groups(li), tab: li.hasAttribute('data-tab'), top: li.hasAttribute('data-top') };
+      });
+      var at = rows.findIndex(function (r) { return r.state > 0; });
+      var where = sepViews(rows, VIEWS);
+      if (at > 0 && where.length) {
+        var sep = document.createElement('li');
+        sep.className = 'seen-sep';
+        sep.textContent = 'Ab hier schon gesehen';
+        sep.setAttribute('data-g', where.filter(function (v) { return v !== 'alle'; }).join(' '));
+        if (where.indexOf('alle') < 0) sep.setAttribute('data-tab', '');
+        ol.insertBefore(sep, sorted[at]);
+      }
+    }
+    return sorted;
+  };
+  var bigger = function (li) {
+    var img = li.querySelector('.pic img');
+    if (img) img.setAttribute('src', largeImage(img.getAttribute('src')));
+  };
+  var main = sort(document.querySelector('.feed-main'), true);
+  sort(document.querySelector('.feed-more'));
+  var top = sort(document.querySelector('.feed-top'));
+  // Die große Kachel bekommt wieder der erste Artikel mit Bild, also der erste ungesehene.
+  var plan = bigPlan(main.map(function (li) {
+    return { image: !!li.querySelector('.pic img'), tabOnly: li.hasAttribute('data-tab'), inTop: li.hasAttribute('data-top'), groups: groups(li) };
+  }), VIEWS);
+  main.forEach(function (li, i) {
+    if (plan[i].length) { li.setAttribute('data-big', plan[i].join(' ')); bigger(li); } else li.removeAttribute('data-big');
+  });
+  top.forEach(function (li) { li.removeAttribute('data-big'); });
+  if (top[0] && top[0].querySelector('.pic img')) { top[0].setAttribute('data-big', 'alle'); bigger(top[0]); }
+
+  // Gelesen = geöffnet
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.item');
+    if (!a) return;
+    read[a.getAttribute('href')] = Date.now();
+    read = pruneSeen(read, Date.now());
+    put('nh-read', read);
+  }, true);
+
+  // Gesehen = 3 Sekunden größtenteils auf dem Bildschirm, nur solange die Seite sichtbar ist
+  var on = [];
+  var mark = function (li) {
+    var h = href(li);
+    if (!h || seen[h]) return;
+    seen[h] = Date.now();
+    seen = pruneSeen(seen, Date.now());
+    put('nh-seen', seen);
+  };
+  var arm = function (li) {
+    if (li._seenT || document.visibilityState !== 'visible') return;
+    li._seenT = setTimeout(function () { li._seenT = 0; mark(li); }, SEEN_MS);
+  };
+  var disarm = function (li) { clearTimeout(li._seenT); li._seenT = 0; };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var li = e.target, i = on.indexOf(li);
+        var yes = e.isIntersecting && (e.intersectionRatio >= 0.6 || e.intersectionRect.height >= innerHeight * 0.5);
+        if (yes) { if (i < 0) on.push(li); arm(li); } else { if (i >= 0) on.splice(i, 1); disarm(li); }
+      });
+    }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] });
+    main.concat(kids(document.querySelector('.feed-more')), top).forEach(function (li) { io.observe(li); });
+  }
+
+  // Nach 30 Minuten Pause gilt die Seite als neu geöffnet: neu laden, dann rutscht Ungesehenes nach oben.
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') { hiddenAt = Date.now(); on.forEach(disarm); return; }
+    if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000) { location.reload(); return; }
+    on.forEach(arm);
+  });
+})();`;

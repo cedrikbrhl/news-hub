@@ -82,3 +82,15 @@ Cedrik, 20.12.2026: „Gerne alles umsetzen. Und die Benachrichtigungszahl bei "
 ## Zweiter Zeitplan (seit 20.12.2026)
 
 GitHub lässt Läufe des Stunden-Zeitplans oft aus. Deshalb gibt es jetzt zwei Zeitpläne: um :07 und um :37 jeder Stunde. Fällt einer aus, springt meist der andere ein. Cedrik, 20.12.2026: „Ja, mach den zweiten Zeitplan“. Die geplante Aufgabe auf dem Mac bleibt als Reserve. Sie stößt nur an, wenn der letzte Lauf älter als 50 Minuten ist.
+
+## Ungesehenes zuerst (seit 21.12.2026)
+
+Cedrik, 21.12.2026: Beiträge, die er „noch nicht gesehen habe“, sollen „mit der Zeit nach oben rutschen“. Zur Dauer: „nimm gerne 3 oder 5 Sekunden“.
+
+- **Gesehen:** Eine Kachel war 3 Sekunden lang größtenteils auf dem Bildschirm (`src/seen.js`, `SEEN_MS`). Das zählt nur, solange die Seite sichtbar ist.
+- **Gelesen:** Der Artikel wurde angetippt.
+- **Reihenfolge beim Öffnen:** erst ungesehen, dann gesehen, dann gelesen. Innerhalb jeder Gruppe bleibt die gewohnte Mischung.
+- **Trennlinie:** „Ab hier schon gesehen“ erscheint nur in Rubriken, die beides enthalten.
+- **Große Kachel:** Die großen Kacheln werden danach neu verteilt.
+- **Kein Springen:** Beim Scrollen wird nie umsortiert. Nach 30 Minuten im Hintergrund lädt die Seite neu.
+- **Speicherung:** Alles liegt nur im Browser (`nh-seen`, `nh-read` in localStorage). Einträge verfallen nach 4 Tagen, es werden höchstens 3000 behalten. Jedes Gerät merkt sich das für sich.
