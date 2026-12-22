@@ -147,10 +147,14 @@ test('a picture that fails to load gives way to a quiet placeholder of the same 
 });
 
 // Cedrik, 21.12.2026: „App frisch laden.“ – löscht den gespeicherten Stand und lädt am Zwischenspeicher vorbei; GitHub wird nicht angestoßen.
-test('a button in the sources view reloads the app fresh, past every cache, keeping saved and seen articles', async () => {
+// Cedrik, 22.12.2026: „App frisch laden ist hier oben ein bisschen Prominent, oder? Brauchen wir den refresh Button oben dann eigentlich überhaupt noch?“
+// Darum kein eigener Kasten mehr: der Kreispfeil oben lädt selbst frisch.
+test('the round reload button at the top reloads the app fresh, past every cache, keeping saved and seen articles', async () => {
   const { renderPage } = await import('../src/render.js');
   const html = renderPage({ sections: [], updatedAt: new Date('2026-12-21T07:00:00Z'), side: null });
-  assert.ok(html.includes('<div class="fresh-box"><button class="hard-reload" type="button">App frisch laden</button><p>Lädt den neuesten Stand der Seite. Gemerktes und Gesehenes bleiben.</p></div>'));
+  assert.ok(!html.includes('fresh-box'), 'kein eigener Kasten mehr');
+  assert.match(html, /<a class="tool reload hard-reload" href="\.\/" aria-label="App frisch laden" title="App frisch laden">/);
+  assert.ok(html.includes('e.preventDefault()'));
   assert.ok(html.includes("caches.keys()"), 'gespeicherten Stand löschen');
   assert.ok(html.includes("r.unregister()"), 'Offline-Helfer abmelden');
   assert.ok(html.includes("location.replace(location.pathname + '?frisch=' + Date.now())"), 'am Zwischenspeicher vorbei');

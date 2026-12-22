@@ -281,10 +281,8 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .less-list{color:var(--ink);font-weight:600}
 .less-reset{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
 .less-reset:focus-visible{outline:3px solid var(--accent)}
-.fresh-box{margin:1rem .4rem;padding:.2rem 1rem;color:var(--muted);font-size:.85rem}
-.fresh-box p{margin:.5rem 0 0}
-.hard-reload{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
-.hard-reload:focus-visible{outline:3px solid var(--accent)}
+.reload[aria-busy="true"] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
 .save:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
@@ -410,7 +408,7 @@ function splitEntries(sections) {
 
 const icon = (cls, body) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const TOOLS = `<button class="tool find" type="button" aria-label="Suchen" aria-expanded="false" title="Suchen">${icon('', '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button>`
-  + `<a class="tool reload" href="./" aria-label="Neu laden" title="Neu laden">${icon('', '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>')}</a>`
+  + `<a class="tool reload hard-reload" href="./" aria-label="App frisch laden" title="App frisch laden">${icon('', '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>')}</a>`
   + `<button class="tool theme" type="button" hidden aria-label="Hell oder dunkel" title="Hell oder dunkel">`
   + icon('i-moon', '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')
   + icon('i-sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>')
@@ -576,7 +574,6 @@ ${srcRadios(extra)}
 <label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
 ` : ''}</fieldset>
 <div class="less-box" hidden><p>Seltener angezeigt: <span class="less-list"></span></p><button class="less-reset" type="button">Wieder alle normal anzeigen</button></div>
-<div class="fresh-box"><button class="hard-reload" type="button">App frisch laden</button><p>Lädt den neuesten Stand der Seite. Gemerktes und Gesehenes bleiben.</p></div>
 </nav>
 <main>
 ${notice}${topHtml}<ol class="feed feed-main">
@@ -601,7 +598,8 @@ if (/[?&]frisch=/.test(location.search)) history.replaceState(null, '', location
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.hard-reload');
   if (!b) return;
-  b.disabled = true; b.textContent = 'Lädt …';
+  e.preventDefault();
+  b.setAttribute('aria-busy', 'true');
   var go = function () { location.replace(location.pathname + '?frisch=' + Date.now()); };
   var jobs = [];
   if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));

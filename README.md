@@ -101,7 +101,7 @@ Cedrik, 21.12.2026: „Kannst du noch ein Fallback Bild einrichten, falls eines 
 
 ## App frisch laden (seit 21.12.2026)
 
-Cedrik, 21.12.2026: „App frisch laden.“ Der Knopf steht im Bereich „Quellen“ unter der Quellenliste. Er löscht den gespeicherten Offline-Stand, meldet den Offline-Helfer ab und lädt die Seite mit `?frisch=…` am Zwischenspeicher vorbei neu. Danach wird die Adresse wieder bereinigt. Gemerktes, Gesehenes und Einstellungen in localStorage bleiben erhalten. GitHub wird dabei nicht angestoßen: Geladen wird der zuletzt gebaute Stand.
+Cedrik, 21.12.2026: „App frisch laden.“ Seit 22.12.2026 ist das der runde Kreispfeil oben (Cedrik: „App frisch laden ist hier oben ein bisschen Prominent, oder? Brauchen wir den refresh Button oben dann eigentlich überhaupt noch?“); der eigene Kasten ist entfallen. Der Kreispfeil löscht den gespeicherten Offline-Stand, meldet den Offline-Helfer ab und lädt die Seite mit `?frisch=…` am Zwischenspeicher vorbei neu. Danach wird die Adresse wieder bereinigt. Gemerktes, Gesehenes und Einstellungen in localStorage bleiben erhalten. GitHub wird dabei nicht angestoßen: Geladen wird der zuletzt gebaute Stand.
 
 ## Kette statt Zeitplan (seit 22.12.2026)
 
