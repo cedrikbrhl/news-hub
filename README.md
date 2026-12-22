@@ -106,3 +106,19 @@ Cedrik, 21.12.2026: „App frisch laden.“ Seit 22.12.2026 ist das der runde Kr
 ## Kette statt Zeitplan (seit 22.12.2026)
 
 Cedrik, 22.12.2026: „Können wir den Feed nicht irgendwie laufend aktuell halten?“ GitHubs Zeitplan ließ in der Nacht zum 22.12. nach 02:18 Uhr alle Läufe aus. Seitdem gibt es im Workflow den Schritt `next`: Er wartet 54 Minuten und startet dann selbst den nächsten Lauf (`gh workflow run` mit dem eingebauten GitHub-Schlüssel des Laufs, kein eigener Schlüssel nötig). Das ergibt etwa einen Lauf pro Stunde, rund um die Uhr, ohne den Mac. Durch `concurrency` bricht jeder neue Lauf (Push, Zeitplan, Hand) den wartenden alten ab, darum gibt es immer nur eine Kette. Reißt sie doch ab, startet der nächste geplante Lauf sie neu. Das Repo ist öffentlich, die Wartezeit kostet also nichts.
+
+## Abgleich zwischen Geräten (seit 22.12.2026)
+
+Cedrik, 22.12.2026: „Kann man die Daten zwischen Mac und iPhone hier auch per Git Repository synchronisieren?“ Zum Schutz: „Mir reicht, dass meine Daten privat sind“. Die Seite bleibt also ohne Sperre offen.
+
+- Gemerktes, Gelesenes, Gesehenes und „Weniger von …“ werden mit `daten.json` im privaten Repository `cedrikbrhl/news-hub-daten` abgeglichen (`src/sync.js`). Merken und „Weniger von …“ bekommen je Eintrag einen Zeitstempel (`nh-marks`), damit die jüngste Änderung gewinnt. Entfernungen werden 60 Tage behalten.
+- Abgeglichen wird beim Öffnen, beim Verlassen und Zurückkehren und während des Lesens höchstens einmal pro Minute, wenn sich etwas geändert hat.
+- Das ist das einzige Skript der Seite, das etwas verschickt, und nur an `api.github.com`. Ohne Schlüssel tut es nichts.
+
+### Einrichten (einmal)
+
+1. Auf GitHub einen fein abgestuften Token anlegen: https://github.com/settings/personal-access-tokens/new
+   - Repository access: Only select repositories → `news-hub-daten`
+   - Permissions → Repository → Contents: Read and write
+2. Im News Hub unter „Quellen“ (am Desktop links unter der Quellenliste) „Abgleich“ öffnen und einfügen.
+3. Weitere Geräte: dort „Schlüssel kopieren“ und auf dem anderen Gerät einfügen. Am iPhone hat die App auf dem Home-Bildschirm einen eigenen Speicher; der Schlüssel muss dort eingegeben werden, nicht in Safari.

@@ -4,6 +4,7 @@ import { swipeScript } from './swipe.js';
 import { liveScript } from './live.js';
 import { barScript } from './bar.js';
 import { seenScript } from './seen.js';
+import { syncScript } from './sync.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -282,6 +283,18 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .less-reset{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
 .less-reset:focus-visible{outline:3px solid var(--accent)}
 .reload[aria-busy="true"] svg{animation:spin 1s linear infinite}
+/* Abgleich zwischen Geräten (Cedrik, 22.12.2026): nur unter „Quellen“ und am Desktop unten in der Seitenleiste */
+.sync-box{display:none;margin:1.4rem .4rem 1rem;color:var(--muted);font-size:.85rem}
+body:has(#f-quellen:checked) .sync-box{display:block}
+.sync-box summary{cursor:pointer;font:600 .85rem/2.5rem var(--sans);color:var(--muted);list-style:none}
+.sync-box summary::-webkit-details-marker{display:none}
+.sync-sum{margin-left:.35rem;font-weight:500;opacity:.8}
+.sync-state{margin:.2rem 0 .7rem;line-height:1.45}
+.sync-form,.sync-on{display:flex;flex-wrap:wrap;gap:.5rem}
+.sync-form[hidden],.sync-on[hidden]{display:none}
+.sync-form input{flex:1 1 10rem;min-width:0;min-height:2.5rem;padding:0 .8rem;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:400 .9rem var(--sans)}
+.sync-box button{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
+.sync-box button:focus-visible,.sync-form input:focus-visible,.sync-box summary:focus-visible{outline:3px solid var(--accent)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
@@ -372,6 +385,7 @@ nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;pos
 .nav-h{display:block;margin:0 0 .5rem .85rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .filter+.nav-h,.cats+.nav-h{margin-top:1.6rem}
 .by-src{display:flex}
+.sync-box{display:block;margin:1.6rem 0 0 .85rem}
 .extra{display:none;flex-direction:column;gap:.15rem}
 #more-src:checked~.extra,.extra:has(input:checked){display:flex}
 .toggle{position:absolute;opacity:0;pointer-events:none}
@@ -574,6 +588,11 @@ ${srcRadios(extra)}
 <label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
 ` : ''}</fieldset>
 <div class="less-box" hidden><p>Seltener angezeigt: <span class="less-list"></span></p><button class="less-reset" type="button">Wieder alle normal anzeigen</button></div>
+<details class="sync-box"><summary>Abgleich <span class="sync-sum">aus</span></summary>
+<p class="sync-state"></p>
+<form class="sync-form"><input type="password" name="t" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Schlüssel"><button type="submit">Verbinden</button></form>
+<div class="sync-on" hidden><button type="button" class="sync-copy">Schlüssel kopieren</button><button type="button" class="sync-off">Trennen</button></div>
+</details>
 </nav>
 <main>
 ${notice}${topHtml}<ol class="feed feed-main">
@@ -607,6 +626,7 @@ document.addEventListener('click', function (e) {
   Promise.all(jobs).then(go, go);
   setTimeout(go, 3000);
 });</script>
+<script id="sync">${syncScript()}</script>
 </body>
 </html>
 `;

@@ -134,5 +134,6 @@ test('page script handles new marks, relative times and saving, and stays privat
   const html = page();
   for (const s of ['function nextVisit(', 'function relTime(', 'function toggleSaved(', "'nh-visit'", "'nh-saved'"]) assert.ok(html.includes(s), s);
   assert.ok(html.includes('<p class="fresh" hidden></p>'));
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(html.split('<script>').slice(1).join('')));
+  // Seit 22.12.2026 verschickt nur das Abgleich-Skript etwas, und nur an das private GitHub-Repository (test/sync.test.js).
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(html.split('<script').slice(1).filter((s) => !s.startsWith(' id="sync"')).join('')));
 });

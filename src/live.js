@@ -68,6 +68,8 @@ export const liveScript = () => `(function () {
   ${matchesQuery.toString()}
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // Zeitstempel für den Abgleich zwischen Geräten (src/sync.js): wer zuletzt geändert hat, gewinnt
+  var mark = function (k, on) { var m = get('nh-marks') || {}; m[k] = { t: Date.now(), on: on }; put('nh-marks', m); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var href = function (li) { var a = li.querySelector('.item'); return a ? a.getAttribute('href') : null; };
   var feedLis = $$('.feed-main > li, .feed-more > li');
@@ -142,7 +144,9 @@ export const liveScript = () => `(function () {
     copy.removeAttribute('data-tab');
     copy.removeAttribute('data-top');
     copy.classList.remove('less-hide');
-    put('nh-saved', toggleSaved(get('nh-saved') || [], href(li), copy.outerHTML));
+    var next = toggleSaved(get('nh-saved') || [], href(li), copy.outerHTML);
+    put('nh-saved', next);
+    mark('s|' + href(li), next.some(function (s) { return s.u === href(li); }));
     show();
   });
   show();
@@ -171,16 +175,22 @@ export const liveScript = () => `(function () {
       var less = get('nh-less') || [], k = b.getAttribute('data-src');
       less = less.indexOf(k) < 0 ? less.concat([k]) : less.filter(function (x) { return x !== k; });
       put('nh-less', less);
+      mark('l|' + k, less.indexOf(k) >= 0);
       var d = b.closest('details');
       if (d) d.open = false;
       applyLess();
       return;
     }
-    if (e.target.closest && e.target.closest('.less-reset')) { put('nh-less', []); applyLess(); return; }
+    if (e.target.closest && e.target.closest('.less-reset')) {
+      (get('nh-less') || []).forEach(function (s) { mark('l|' + s, false); });
+      put('nh-less', []); applyLess(); return;
+    }
     // Ein offenes Menü schließt bei einem Tipp daneben.
     $$('details.opts[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
   });
   applyLess();
+  // Nach einem Abgleich mit dem anderen Gerät neu zeichnen
+  document.addEventListener('nh-synced', function () { show(); applyLess(); });
 
   // Suche: nur hier im Browser, über alle Artikel unabhängig von der Rubrik
   var findBtn = document.querySelector('.find'), sbox = document.querySelector('.search');
