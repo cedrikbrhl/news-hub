@@ -157,6 +157,7 @@ main{touch-action:pan-y pinch-zoom}
 .teaser,.kicker{overflow-wrap:anywhere}
 .wrap{max-width:42rem;margin:0 auto;padding:0 1rem 4rem}
 header{padding:.9rem .25rem 1.4rem}
+@media (max-width:759px){header{padding-top:calc(.9rem + 16px + env(safe-area-inset-top))}}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 2rem}
 .brand{display:flex;align-items:center;gap:.6rem;margin:0;white-space:nowrap;font:600 1.05rem/1 var(--serif);letter-spacing:.01em}
 .mark{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.5rem;background:color-mix(in srgb,var(--ink) 7%,transparent);font:600 1.2rem/1 var(--serif)}

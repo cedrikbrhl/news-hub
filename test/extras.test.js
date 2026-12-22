@@ -161,3 +161,11 @@ test('the round reload button at the top reloads the app fresh, past every cache
   assert.ok(html.includes("history.replaceState(null, '', location.pathname)"), 'Adresse danach wieder sauber');
   assert.ok(!/localStorage\.clear/.test(html));
 });
+
+// Cedrik, 22.12.2026: „Auf Mobile kommt der Blur oben zu früh und verwischt den Headbereich, obwohl man ganz oben ist.
+// Das hatten wir bei der Trainings-App auch schon“ – dort half: Inhalt 16 px tiefer, unter die Unschärfe, die iOS oben anlegt.
+test('on phones the header starts below the blur iOS lays over the top edge', async () => {
+  const { renderPage } = await import('../src/render.js');
+  const html = renderPage({ sections: [], updatedAt: new Date('2026-12-22T08:00:00Z'), side: null });
+  assert.ok(html.includes('@media (max-width:759px){header{padding-top:calc(.9rem + 16px + env(safe-area-inset-top))}}'));
+});
