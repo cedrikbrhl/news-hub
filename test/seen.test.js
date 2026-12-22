@@ -75,3 +75,83 @@ test('the line shows only in tabs that have both unseen and seen articles', () =
   assert.deepEqual(sepViews(rows.filter((r) => r.state === 0), VIEWS), []);
   assert.deepEqual(sepViews([], VIEWS), []);
 });
+
+// Cedrik, 22.12.2026: Der Abgleich soll sofort wirken. Kleine nachgebaute Seite, in der das echte Skript läuft.
+import vm from 'node:vm';
+
+function page(store, links, { openedAt = 1e12 } = {}) {
+  const on = {}, clock = { now: openedAt };
+  class List { constructor() { this.s = new Set(); } add(c) { this.s.add(c); } remove(c) { this.s.delete(c); } contains(c) { return this.s.has(c); } toggle(c, f) { if (f) this.s.add(c); else this.s.delete(c); } }
+  const node = (link) => {
+    const attrs = { 'data-g': 'welt' };
+    const li = {
+      link, classList: new List(), parent: null,
+      querySelector: (s) => (s === '.item' && link ? { getAttribute: () => link } : null),
+      getAttribute: (k) => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v; }, removeAttribute: (k) => { delete attrs[k]; }, hasAttribute: (k) => k in attrs,
+      remove() { const p = this.parent; if (p) p.children.splice(p.children.indexOf(this), 1); this.parent = null; },
+    };
+    return li;
+  };
+  const list = (ls) => {
+    const ol = { children: [], querySelector: () => ol.children.find((li) => !li.link) ?? null, appendChild(li) { li.remove(); li.parent = ol; ol.children.push(li); }, insertBefore(li, ref) { li.remove(); li.parent = ol; ol.children.splice(ol.children.indexOf(ref), 0, li); } };
+    ls.forEach((l) => ol.appendChild(node(l)));
+    return ol;
+  };
+  const main = list(links), empty = list([]);
+  const ctx = {
+    Date: class extends Date { static now() { return clock.now; } }, JSON, scrollY: 0, innerHeight: 800, history: {}, location: {}, setTimeout, clearTimeout, window: {},
+    localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
+    addEventListener: (t, f) => { (on[t] ||= []).push(f); },
+    document: {
+      visibilityState: 'visible', createElement: () => node(null), addEventListener: (t, f) => { (on[t] ||= []).push(f); },
+      querySelector: (s) => (s === '.feed-main' ? main : empty), querySelectorAll: () => main.children.filter((li) => li.link),
+    },
+  };
+  vm.runInNewContext(seenScript(['alle', 'welt']), ctx);
+  const fire = (t, e = {}) => (on[t] || []).forEach((f) => f(e));
+  return {
+    order: () => main.children.map((li) => li.link ?? '—'), clock, ctx, fire,
+    grey: () => main.children.filter((li) => li.classList.contains('is-read')).map((li) => li.link),
+    open: (link) => fire('click', { target: { closest: () => ({ getAttribute: () => link, closest: () => null }) } }),
+  };
+}
+const T0 = 1e12;
+
+test('what the other device has seen sinks right after the sync, and what it has read turns grey', () => {
+  const store = {};
+  const p = page(store, ['a', 'b', 'c']);
+  assert.deepEqual(p.order(), ['a', 'b', 'c']);
+  store['nh-seen'] = JSON.stringify({ a: T0 - 1000 });
+  store['nh-read'] = JSON.stringify({ b: T0 - 2000 });
+  p.clock.now += 700;
+  p.fire('nh-synced');
+  assert.deepEqual(p.order(), ['c', '—', 'a', 'b']);
+  assert.deepEqual(p.grey(), ['b']);
+});
+
+test('after scrolling or a few seconds nothing jumps any more, but read articles still turn grey', () => {
+  for (const wait of ['scroll', 'zeit']) {
+    const store = {};
+    const p = page(store, ['a', 'b', 'c']);
+    if (wait === 'scroll') { p.ctx.scrollY = 200; p.fire('scroll'); p.ctx.scrollY = 0; } else p.clock.now += 6000;
+    store['nh-read'] = JSON.stringify({ a: T0 - 1000 });
+    p.fire('nh-synced');
+    assert.deepEqual(p.order(), ['a', 'b', 'c'], wait);
+    assert.deepEqual(p.grey(), ['a'], wait);
+  }
+});
+
+test('opening an article here keeps what the sync brought from the other device', () => {
+  const store = {};
+  const p = page(store, ['a', 'b']);
+  store['nh-read'] = JSON.stringify({ fern: T0 - 1000 });
+  p.open('a');
+  assert.deepEqual(Object.keys(JSON.parse(store['nh-read'])).sort(), ['a', 'fern']);
+});
+
+test('read articles look the same whether they were opened here or on the other device', () => {
+  const html = renderPage({ sections: [], updatedAt: new Date('2026-12-22T06:00:00Z'), side: null });
+  assert.ok(html.includes('.is-read .item .paid,.is-read .item h3,.is-read .item .kicker,.is-read .item .teaser,.is-read .item .src,.is-read .item .by,.is-read .item time{color:var(--read)}'));
+  assert.ok(html.includes('.is-read .item .veil{background-color:rgb(255 255 255/.55)}'));
+  assert.ok(html.includes('.is-read .item .veil{background-color:rgb(20 24 30/.55)}'));
+});

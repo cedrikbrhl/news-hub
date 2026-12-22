@@ -157,6 +157,9 @@ test('the round reload button at the top reloads the app fresh, past every cache
   assert.ok(html.includes('e.preventDefault()'));
   assert.ok(html.includes("caches.keys()"), 'gespeicherten Stand löschen');
   assert.ok(html.includes("r.unregister()"), 'Offline-Helfer abmelden');
+  // Bücherregal und Turm-Training liegen unter derselben Adresse; deren Speicher bleibt (22.12.2026)
+  assert.ok(html.includes("k.indexOf('news-hub') === 0"), 'nur den eigenen Speicher');
+  assert.ok(!html.includes('getRegistrations'), 'nur den eigenen Offline-Helfer');
   assert.ok(html.includes("location.replace(location.pathname + '?frisch=' + Date.now())"), 'am Zwischenspeicher vorbei');
   assert.ok(html.includes("history.replaceState(null, '', location.pathname)"), 'Adresse danach wieder sauber');
   assert.ok(!/localStorage\.clear/.test(html));

@@ -110,6 +110,7 @@ const DARK_VARS = '--bg:#14181E;--surface:#14181E;--ink:#E3E7ED;--muted:#9AA4B2;
 const darkRules = (sel) => `${sel}{${DARK_VARS}}
 ${sel} .veil{background-color:rgb(255 255 255/.55);mix-blend-mode:multiply}
 ${sel} .item:visited .veil{background-color:rgb(20 24 30/.55)}
+${sel} .is-read .item .veil{background-color:rgb(20 24 30/.55)}
 ${sel} .i-moon{display:none}${sel} .i-sun{display:block}`;
 /** Dunkel, wenn das System dunkel ist und nicht „hell“ gewählt wurde, oder wenn „dunkel“ gewählt wurde. */
 const DARK = `@media (prefers-color-scheme:dark){${darkRules(':root:not([data-theme=light])')}}
@@ -252,6 +253,8 @@ main{margin-top:.5rem}
 h3{font:600 1.1rem/1.32 var(--serif);margin:0;overflow-wrap:break-word;text-wrap:pretty}
 h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
 .item:visited .paid,.item:visited h3,.item:visited .kicker,.item:visited .teaser,.item:visited .src,.item:visited .by,.item:visited time{color:var(--read)}
+/* auf dem anderen Gerät gelesen (Abgleich) */
+.is-read .item .paid,.is-read .item h3,.is-read .item .kicker,.is-read .item .teaser,.is-read .item .src,.is-read .item .by,.is-read .item time{color:var(--read)}
 .pic{position:relative;flex:none;align-self:start;margin-top:.1rem;border-radius:8px;overflow:hidden;line-height:0}
 .item img{display:block;width:76px;height:76px;object-fit:cover;background:var(--line)}
 /* Platzhalter, wenn ein Bild nicht lädt (Cedrik, 21.12.2026) */
@@ -260,6 +263,7 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .pic.nopic::before{content:"";position:absolute;inset:0;margin:auto;width:30%;max-width:44px;aspect-ratio:1;background:var(--muted);opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.5'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='m3.5 17 5-5 4 4 2.5-2.5 5.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='2.5'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='m3.5 17 5-5 4 4 2.5-2.5 5.5 5.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .veil{position:absolute;inset:0;background-color:rgb(0 0 0/.55);mix-blend-mode:screen;pointer-events:none}
 .item:visited .veil{background-color:rgb(255 255 255/.55)}
+.is-read .item .veil{background-color:rgb(255 255 255/.55)}
 .teaser{margin:.55rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
 .hot{display:inline-flex;margin:0 0 .4rem;padding:.15rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:650 .75rem/1.3 var(--sans)}
 .feed li>.item{padding-bottom:.4rem}
@@ -635,7 +639,7 @@ ${liveScript()}
 ${barScript()}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // App frisch laden (Cedrik, 21.12.2026): gespeicherten Stand löschen, Offline-Helfer abmelden, am Zwischenspeicher vorbei neu laden.
-// Gemerktes und Gesehenes (localStorage) bleiben. GitHub wird dabei nicht angestoßen.
+// Nur Eigenes: Bücherregal und Turm-Training liegen unter derselben Adresse. Gemerktes und Gesehenes (localStorage) bleiben. GitHub wird dabei nicht angestoßen.
 if (/[?&]frisch=/.test(location.search)) history.replaceState(null, '', location.pathname);
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.hard-reload');
@@ -644,8 +648,8 @@ document.addEventListener('click', function (e) {
   b.setAttribute('aria-busy', 'true');
   var go = function () { location.replace(location.pathname + '?frisch=' + Date.now()); };
   var jobs = [];
-  if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
-  if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+  if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('news-hub') === 0; }).map(function (k) { return caches.delete(k); })); }));
+  if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(function (r) { return r && r.unregister(); }));
   Promise.all(jobs).then(go, go);
   setTimeout(go, 3000);
 });</script>

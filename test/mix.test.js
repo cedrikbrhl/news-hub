@@ -199,3 +199,43 @@ test('sources Cedrik did not rank come after Zeit and before Express', () => {
   assert.equal(one.source.key, 'zeit');
   assert.deepEqual(one.also.map((a) => a.source.key), ['spiegel', 'express']);
 });
+
+// Falsche und fehlende Zusammenfassungen vom 22.12.2026 (Überschriften und Anreißer aus dem echten Stand, gekürzt).
+const real = (key, title, teaser) => ({ ...story(key, title), teaser });
+const pairs = (out) => out.filter((e) => e.also.length).map((e) => [e.source.key, ...e.also.map((a) => a.source.key)].sort().join('+'));
+
+test('everyday words like „soll“, „Frau“, „kommt“ or a year do not make two articles one story', () => {
+  const out = mergeStories([
+    real('ksta', 'Nach 56 Jahren Ehe: Kölner Rentner soll seiner Frau die Kehle durchtrennt haben', 'Vor dem Kölner Landgericht muss sich ein 83-Jähriger wegen Totschlags verantworten. Er soll seine Ehefrau in Rodenkirchen getötet haben.'),
+    real('sz', 'Kommissarische UN-Generalsekretärin: Sie soll als erste Frau an der Spitze der Vereinten Nationen stehen', 'Catherine Pollard arbeitet seit mehr als drei Jahrzehnten für die UN. Wer ist die Kandidatin, auf die sich der Sicherheitsrat für eine Übergangsphase einigen konnte?'),
+    real('btcecho', 'Altcoin-Season 2027: Kommt nach dem Crash endlich die Wende?', 'Altcoins halten sich besser als Bitcoin und in Stablecoins parkt viel Kapital. Kommt 2027 die nächste Altseason?'),
+    real('utopia', 'Änderung bei Müllentsorgung ab 2027: In diesen Landkreisen kommt die Gelbe Tonne', 'In sechs Landkreisen wird 2027 die gelbe Tonne eingeführt. Dabei gibt es geringfügige Unterschiede.'),
+  ]);
+  assert.deepEqual(pairs(out), []);
+});
+
+test('a shared place alone (Sachsen-Anhalt) is one hint, not two', () => {
+  const out = mergeStories([
+    real('sz', 'Newsblog zu Sachsen-Anhalt: Sternsinger meiden Magdeburger Staatskanzlei', 'Grund ist die Regierungsübernahme der AfD. Völkischer Nationalismus und Christentum seien nicht vereinbar, erklärt das Bistum Magdeburg.'),
+    real('klima', 'Energiepaket ohne Impulse, Sachsen-Anhalt ohne Windinvestoren und Mieterstrom ohne sichere Vergütung', 'Kalenderwoche 51: Die Regierung sollte an einer sozial gerechten Wärmewende arbeiten.'),
+  ]);
+  assert.deepEqual(pairs(out), []);
+});
+
+test('the same story with different headlines is found through short names and the teaser', () => {
+  const out = mergeStories([
+    real('sz', 'Bundespolitik: Merz erteilt Bund-Länder-Arbeitsgruppe zur AfD eine Absage', 'Zwölf von 16 Bundesländern haben die Bundesregierung aufgefordert, eine Bund-Länder-Arbeitsgruppe zur AfD einzurichten. Kanzler Merz sagt nun: Die wird es nicht geben.'),
+    real('ksta', '„Wird es nicht geben“: Merz stellt sich gegen AfD-Kommission', 'Im Streit um die Prüfung eines AfD-Verbotsantrags legt sich der Kanzler mit der großen Mehrheit der Ministerpräsidenten der Länder an. Ihren Vorschlag dazu blockt er ab.'),
+    real('spiegel', 'Friedrich Merz: CDU-Kanzler lehnt Bund-Länder-Arbeitsgruppe zu AfD-Verbot ab', 'Im Streit über die Prüfung eines AfD-Verbotsantrags legt sich Friedrich Merz mit der großen Mehrheit der Ministerpräsidenten der Länder an. Ihren Vorschlag blockt er ab.'),
+    real('diewelt', 'Wie die katholische Kirche Ulrich Siegmund zum Märtyrer macht', 'Das Bistum Magdeburg schickt seine Sternsinger nicht zur Staatskanzlei von AfD-Ministerpräsident Ulrich Siegmund. Das ist maximal unchristlich.'),
+  ]);
+  assert.deepEqual(pairs(out), ['ksta+spiegel+sz']);
+});
+
+test('the same people in the headline are not enough when the teasers tell different stories', () => {
+  const out = mergeStories([
+    real('sz', 'Merz und Trump telefonieren wegen Zöllen', 'Die Autoindustrie hofft auf eine Einigung mit Washington bis Ostern.'),
+    real('spiegel', 'Merz über Trump: »Ich lese seine Bücher nicht«', 'Beim Bürgerdialog in Hannover spricht der Kanzler über Literatur, Schlaf und Fernsehen.'),
+  ]);
+  assert.deepEqual(pairs(out), []);
+});

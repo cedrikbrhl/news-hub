@@ -83,6 +83,15 @@ Cedrik, 20.12.2026: „Gerne alles umsetzen. Und die Benachrichtigungszahl bei "
 
 GitHub lässt Läufe des Stunden-Zeitplans oft aus. Deshalb gibt es jetzt zwei Zeitpläne: um :07 und um :37 jeder Stunde. Fällt einer aus, springt meist der andere ein. Cedrik, 20.12.2026: „Ja, mach den zweiten Zeitplan“. Die geplante Aufgabe auf dem Mac bleibt als Reserve. Sie stößt nur an, wenn der letzte Lauf älter als 50 Minuten ist.
 
+## Gleiche Geschichten erkennen (neu seit 22.12.2026)
+
+Vorher reichten zwei gemeinsame Wörter der Überschrift; so hing ein Kölner Kriminalfall an der UN-Generalsekretärin („soll“, „Frau“). Jetzt (`mergeStories` in `src/mix.js`):
+
+- Allerweltswörter, Monate und Zahlen zählen nicht, Doppelnamen wie „Sachsen-Anhalt“ nur einmal, Abkürzungen wie „AfD“ zählen mit.
+- Wörter, die heute in mehr als sechs Meldungen stehen, zählen weniger.
+- Die Anreißer müssen es bestätigen. Fehlt einer, entscheidet allein die Überschrift.
+- Echte Fälle vom 22.12.2026 stehen als Tests in `test/mix.test.js`.
+
 ## Ungesehenes zuerst (seit 21.12.2026)
 
 Cedrik, 21.12.2026: Beiträge, die er „noch nicht gesehen habe“, sollen „mit der Zeit nach oben rutschen“. Zur Dauer: „nimm gerne 3 oder 5 Sekunden“.
@@ -93,7 +102,8 @@ Cedrik, 21.12.2026: Beiträge, die er „noch nicht gesehen habe“, sollen „m
 - **Trennlinie:** „Ab hier schon gesehen“ erscheint nur in Rubriken, die beides enthalten.
 - **Große Kachel:** Die großen Kacheln werden danach neu verteilt.
 - **Kein Springen:** Beim Scrollen wird nie umsortiert. Nach 30 Minuten im Hintergrund lädt die Seite neu.
-- **Speicherung:** Alles liegt nur im Browser (`nh-seen`, `nh-read` in localStorage). Einträge verfallen nach 4 Tagen, es werden höchstens 3000 behalten. Jedes Gerät merkt sich das für sich.
+- **Mit Abgleich (seit 22.12.2026):** Kommt der Stand vom anderen Gerät in den ersten 5 Sekunden (`SETTLE_MS`) und hast du noch nicht gescrollt oder getippt, wird sofort neu sortiert. Was erst seit dem Öffnen auf dem Bildschirm war, bleibt dabei oben. Auf dem anderen Gerät Gelesenes wird grau (Klasse `is-read`).
+- **Speicherung:** Alles liegt nur im Browser (`nh-seen`, `nh-read` in localStorage). Einträge verfallen nach 4 Tagen, es werden höchstens 3000 behalten. Ohne Abgleich merkt sich das jedes Gerät für sich.
 
 ## Platzhalter für Bilder, die nicht laden (seit 21.12.2026)
 
@@ -101,7 +111,7 @@ Cedrik, 21.12.2026: „Kannst du noch ein Fallback Bild einrichten, falls eines 
 
 ## App frisch laden (seit 21.12.2026)
 
-Cedrik, 21.12.2026: „App frisch laden.“ Seit 22.12.2026 ist das der runde Kreispfeil oben (Cedrik: „App frisch laden ist hier oben ein bisschen Prominent, oder? Brauchen wir den refresh Button oben dann eigentlich überhaupt noch?“); der eigene Kasten ist entfallen. Der Kreispfeil löscht den gespeicherten Offline-Stand, meldet den Offline-Helfer ab und lädt die Seite mit `?frisch=…` am Zwischenspeicher vorbei neu. Danach wird die Adresse wieder bereinigt. Gemerktes, Gesehenes und Einstellungen in localStorage bleiben erhalten. GitHub wird dabei nicht angestoßen: Geladen wird der zuletzt gebaute Stand.
+Cedrik, 21.12.2026: „App frisch laden.“ Seit 22.12.2026 ist das der runde Kreispfeil oben (Cedrik: „App frisch laden ist hier oben ein bisschen Prominent, oder? Brauchen wir den refresh Button oben dann eigentlich überhaupt noch?“); der eigene Kasten ist entfallen. Der Kreispfeil löscht den gespeicherten Offline-Stand des News Hub (nur Speicher mit `news-hub`; Bücherregal und Turm-Training liegen unter derselben Adresse und bleiben unberührt), meldet den eigenen Offline-Helfer ab und lädt die Seite mit `?frisch=…` am Zwischenspeicher vorbei neu. Danach wird die Adresse wieder bereinigt. Gemerktes, Gesehenes und Einstellungen in localStorage bleiben erhalten. GitHub wird dabei nicht angestoßen: Geladen wird der zuletzt gebaute Stand.
 
 ## Kette statt Zeitplan (seit 22.12.2026)
 

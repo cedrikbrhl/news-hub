@@ -125,7 +125,7 @@ export const liveScript = () => `(function () {
   var show = function () {
     var saved = get('nh-saved') || [], on = {};
     saved.forEach(function (s) { on[s.u] = 1; });
-    if (list) list.innerHTML = saved.map(function (s) { return s.h; }).join('');
+    if (list) { list.innerHTML = saved.map(function (s) { return s.h; }).join(''); document.dispatchEvent(new Event('nh-list')); }
     $$('.save').forEach(function (b) {
       var li = b.closest('li'), yes = !!on[href(li)];
       b.setAttribute('aria-pressed', yes ? 'true' : 'false');
@@ -144,6 +144,7 @@ export const liveScript = () => `(function () {
     copy.removeAttribute('data-tab');
     copy.removeAttribute('data-top');
     copy.classList.remove('less-hide');
+    copy.classList.remove('is-read');
     var next = toggleSaved(get('nh-saved') || [], href(li), copy.outerHTML);
     put('nh-saved', next);
     mark('s|' + href(li), next.some(function (s) { return s.u === href(li); }));

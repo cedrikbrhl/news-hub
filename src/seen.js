@@ -2,12 +2,15 @@
  * Ungesehenes zuerst (Cedrik, 21.12.2026): „Beiträge, die ich noch nicht gesehen habe“ sollen „mit der Zeit nach oben
  * rutschen“. Eine Kachel gilt als gesehen, wenn sie 3 Sekunden größtenteils auf dem Bildschirm war („nimm gerne
  * 3 oder 5 Sekunden“); geöffnete Artikel gelten als gelesen. Umsortiert wird nur beim Öffnen der Seite, nie beim
- * Scrollen; nach 30 Minuten Pause lädt die Seite neu. Alles bleibt in diesem Browser (localStorage), nichts wird verschickt.
+ * Scrollen; nach 30 Minuten Pause lädt die Seite neu. Kommt kurz nach dem Öffnen der Abgleich vom anderen Gerät
+ * (src/sync.js, 22.12.2026), wird noch einmal sortiert, solange du nicht gescrollt oder getippt hast. Alles bleibt in diesem Browser (localStorage), nichts wird verschickt.
  * Die Funktionen sind eigenständig, weil sie als Text ins Seitenskript kopiert werden.
  */
 import { bigPlan, largeImage } from './render.js';
 
 export const SEEN_MS = 3000;
+/** So lange nach dem Öffnen darf der Abgleich noch umsortieren. */
+export const SETTLE_MS = 5000;
 
 /** Reihenfolge der Plätze: erst ungesehen (0), dann gesehen (1), dann gelesen (2); innerhalb bleibt die Mischung. */
 export function seenOrder(states) {
@@ -39,7 +42,7 @@ export const seenScript = (views) => `(function () {
   ${sepViews.toString()}
   ${bigPlan.toString()}
   ${largeImage.toString()}
-  var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS};
+  var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS}, SETTLE_MS = ${SETTLE_MS};
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var href = function (li) { var a = li.querySelector('.item'); return a ? a.getAttribute('href') : null; };
@@ -47,12 +50,23 @@ export const seenScript = (views) => `(function () {
   var groups = function (li) { return (li.getAttribute('data-g') || '').split(' ').filter(Boolean); };
   var now = Date.now();
   var seen = pruneSeen(get('nh-seen'), now), read = pruneSeen(get('nh-read'), now);
-  var state = function (li) { var h = href(li); return read[h] ? 2 : seen[h] ? 1 : 0; };
+  // Was erst seit dem Öffnen hier auf dem Bildschirm war, zählt beim Sortieren noch nicht: Es soll nicht wegspringen.
+  var state = function (li) { var h = href(li); return read[h] < now ? 2 : seen[h] < now ? 1 : 0; };
+  // Der Abgleich ändert den Speicher; vor jedem eigenen Eintrag den neuesten Stand holen, sonst ginge der fremde verloren.
+  var load = function () { seen = pruneSeen(get('nh-seen') || seen, Date.now()); read = pruneSeen(get('nh-read') || read, Date.now()); };
+  // Grau auch für Artikel, die auf dem anderen Gerät geöffnet wurden (der Browser kennt nur die eigenen)
+  var paint = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.feed > li'), function (li) { li.classList.toggle('is-read', !!read[href(li)]); });
+  };
 
   // Einmal beim Öffnen sortieren; während du liest, springt nichts.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var sort = function (ol, line) {
-    var lis = kids(ol), st = lis.map(state), order = seenOrder(st);
+    if (!ol) return [];
+    var old = ol.querySelector ? ol.querySelector('.seen-sep') : null;
+    if (old) old.remove();
+    // immer von der ursprünglichen Mischung ausgehen
+    var lis = ol._mix || (ol._mix = kids(ol)), st = lis.map(state), order = seenOrder(st);
     order.forEach(function (k) { ol.appendChild(lis[k]); });
     var sorted = order.map(function (k) { return lis[k]; });
     if (line) {
@@ -77,32 +91,52 @@ export const seenScript = (views) => `(function () {
     var img = li.querySelector('.pic img');
     if (img) img.setAttribute('src', largeImage(img.getAttribute('src')));
   };
-  var main = sort(document.querySelector('.feed-main'), true);
-  sort(document.querySelector('.feed-more'));
-  var top = sort(document.querySelector('.feed-top'));
-  // Die große Kachel bekommt wieder der erste Artikel mit Bild, also der erste ungesehene.
-  var plan = bigPlan(main.map(function (li) {
-    return { image: !!li.querySelector('.pic img'), tabOnly: li.hasAttribute('data-tab'), inTop: li.hasAttribute('data-top'), groups: groups(li) };
-  }), VIEWS);
-  main.forEach(function (li, i) {
-    if (plan[i].length) { li.setAttribute('data-big', plan[i].join(' ')); bigger(li); } else li.removeAttribute('data-big');
+  var main, more, top;
+  var arrange = function () {
+    main = sort(document.querySelector('.feed-main'), true);
+    more = sort(document.querySelector('.feed-more'));
+    top = sort(document.querySelector('.feed-top'));
+    // Die große Kachel bekommt wieder der erste Artikel mit Bild, also der erste ungesehene.
+    var plan = bigPlan(main.map(function (li) {
+      return { image: !!li.querySelector('.pic img'), tabOnly: li.hasAttribute('data-tab'), inTop: li.hasAttribute('data-top'), groups: groups(li) };
+    }), VIEWS);
+    main.forEach(function (li, i) {
+      if (plan[i].length) { li.setAttribute('data-big', plan[i].join(' ')); bigger(li); } else li.removeAttribute('data-big');
+    });
+    top.forEach(function (li) { li.removeAttribute('data-big'); });
+    if (top[0] && top[0].querySelector('.pic img')) { top[0].setAttribute('data-big', 'alle'); bigger(top[0]); }
+  };
+  arrange();
+  paint();
+
+  // Abgleich mit dem anderen Gerät: sofort grau färben; neu sortieren nur direkt nach dem Öffnen und wenn du noch nichts getan hast
+  var moved = false;
+  var move = function () { moved = true; };
+  addEventListener('scroll', function () { if (scrollY > 10) moved = true; }, { passive: true });
+  ['pointerdown', 'keydown'].forEach(function (t) { addEventListener(t, move, { passive: true }); });
+  document.addEventListener('nh-synced', function () {
+    load();
+    if (!moved && Date.now() - now < SETTLE_MS) arrange();
+    paint();
   });
-  top.forEach(function (li) { li.removeAttribute('data-big'); });
-  if (top[0] && top[0].querySelector('.pic img')) { top[0].setAttribute('data-big', 'alle'); bigger(top[0]); }
+  document.addEventListener('nh-list', paint);
 
   // Gelesen = geöffnet
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.item');
     if (!a) return;
+    load();
     read[a.getAttribute('href')] = Date.now();
     read = pruneSeen(read, Date.now());
     put('nh-read', read);
+    paint();
   }, true);
 
   // Gesehen = 3 Sekunden größtenteils auf dem Bildschirm, nur solange die Seite sichtbar ist
   var on = [];
   var mark = function (li) {
     var h = href(li);
+    load();
     if (!h || seen[h]) return;
     seen[h] = Date.now();
     seen = pruneSeen(seen, Date.now());
@@ -121,7 +155,7 @@ export const seenScript = (views) => `(function () {
         if (yes) { if (i < 0) on.push(li); arm(li); } else { if (i >= 0) on.splice(i, 1); disarm(li); }
       });
     }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] });
-    main.concat(kids(document.querySelector('.feed-more')), top).forEach(function (li) { io.observe(li); });
+    main.concat(more, top).forEach(function (li) { io.observe(li); });
   }
 
   // Nach 30 Minuten Pause gilt die Seite als neu geöffnet: neu laden, dann rutscht Ungesehenes nach oben.
