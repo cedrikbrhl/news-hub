@@ -73,16 +73,19 @@ export const syncScript = () => `(function () {
   var box = document.querySelector('.sync-box');
   if (!box) return;
   var sum = box.querySelector('.sync-sum'), state = box.querySelector('.sync-state'), form = box.querySelector('.sync-form'),
-    onRow = box.querySelector('.sync-on'), copyBtn = box.querySelector('.sync-copy'), offBtn = box.querySelector('.sync-off');
+    onRow = box.querySelector('.sync-on'), copyBtn = box.querySelector('.sync-copy'), offBtn = box.querySelector('.sync-off'),
+    sheet = box.querySelector('.sync-sheet'), openBtn = box.querySelector('.sync-open'), closeBtn = box.querySelector('.sync-x');
   var two = function (n) { return (n < 10 ? '0' : '') + n; };
-  var show = function (msg, short) {
+  // kind: off, on, busy, error – die Zeile zeigt es ruhig, das Fenster erklärt es
+  var show = function (msg, short, kind) {
     var has = !!token();
     form.hidden = has; onRow.hidden = !has;
     state.textContent = msg;
-    sum.textContent = short || (has ? 'an' : 'aus');
+    sum.textContent = short || (has ? 'Abgleich an' : 'Abgleich aus');
+    box.setAttribute('data-state', kind || (has ? 'on' : 'off'));
   };
   var idle = function () {
-    show(token() ? 'Verbunden.' : 'Nicht verbunden. Mit Schlüssel gleicht die App Gemerktes, Gelesenes, Gesehenes und „Weniger von …“ über dein privates GitHub-Repository ab.');
+    show(token() ? 'Verbunden.' : 'Nicht verbunden. Füge den Schlüssel von GitHub ein.');
   };
 
   var call = function (tok, opts) {
@@ -98,6 +101,7 @@ export const syncScript = () => `(function () {
     tries = tries || 0;
     if (!tok || busy) return;
     busy = true;
+    box.setAttribute('data-state', 'busy');
     call(tok).then(function (res) {
       if (res.status === 404) return { data: null, sha: null };
       if (res.status === 401 || res.status === 403) throw 'auth';
@@ -120,22 +124,34 @@ export const syncScript = () => `(function () {
       busy = false;
       if (x === 'again' && tries < 3) { sync(tries + 1); return; }
       var d = new Date();
-      show('Abgeglichen um ' + two(d.getHours()) + ':' + two(d.getMinutes()) + ' Uhr.', 'an');
+      var hm = two(d.getHours()) + ':' + two(d.getMinutes());
+      show('Abgeglichen um ' + hm + ' Uhr.', 'Abgeglichen um ' + hm, 'on');
     }, function (e) {
       busy = false;
-      if (e === 'auth') show('Der Schlüssel passt nicht oder darf nicht schreiben. Bitte trennen und neu eingeben.', 'Fehler');
-      else if (e === 'other') show('GitHub antwortet gerade nicht. Die App versucht es später nochmal.', 'später');
-      else show('Offline. Die App gleicht ab, sobald wieder Netz da ist.', 'offline');
+      if (e === 'auth') show('Der Schlüssel passt nicht oder darf nicht schreiben. Bitte trennen und neu eingeben.', 'Abgleich gestört', 'error');
+      else if (e === 'other') show('GitHub antwortet gerade nicht. Die App versucht es später nochmal.', 'Abgleich später', 'off');
+      else show('Offline. Die App gleicht ab, sobald wieder Netz da ist.', 'Offline', 'off');
     });
   };
 
+  if (sheet && sheet.showModal) {
+    // Fokus aufs Fenster selbst, damit beim Öffnen kein Fokusring am Schließen-Knopf hängt
+    openBtn.addEventListener('click', function () { sheet.showModal(); sheet.focus(); });
+    closeBtn.addEventListener('click', function () { sheet.close(); });
+    // Tipp neben das Fenster schließt es
+    sheet.addEventListener('click', function (e) {
+      if (e.target !== sheet) return;
+      var r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+    });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var t = form.querySelector('input').value.trim();
     if (!t) return;
     try { localStorage.setItem('nh-token', t); } catch (err) {}
     form.reset();
-    show('Gleicht ab …');
+    show('Gleicht ab …', 'Gleicht ab …', 'busy');
     sync();
   });
   offBtn.addEventListener('click', function () {

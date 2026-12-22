@@ -285,17 +285,35 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .less-reset:focus-visible{outline:3px solid var(--accent)}
 .reload[aria-busy="true"] svg{animation:spin 1s linear infinite}
 /* Abgleich zwischen Geräten (Cedrik, 22.12.2026): nur unter „Quellen“ und am Desktop unten in der Seitenleiste */
-.sync-box{display:none;margin:1.4rem .4rem 1rem;color:var(--muted);font-size:.85rem}
+.sync-box{display:none;margin:1.6rem .4rem 1rem}
 body:has(#f-quellen:checked) .sync-box{display:block}
-.sync-box summary{cursor:pointer;font:600 .85rem/2.5rem var(--sans);color:var(--muted);list-style:none}
-.sync-box summary::-webkit-details-marker{display:none}
-.sync-sum{margin-left:.35rem;font-weight:500;opacity:.8}
-.sync-state{margin:.2rem 0 .7rem;line-height:1.45}
-.sync-form,.sync-on{display:flex;flex-wrap:wrap;gap:.5rem}
+.sync-open{display:inline-flex;align-items:center;gap:.5rem;min-height:2.6rem;padding:0 .2rem;border:0;background:none;color:var(--muted);font:500 .85rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sync-open .cloud{flex:none;position:relative}
+.sync-box[data-state="off"] .cloud{opacity:.55}
+.sync-box[data-state="on"] .cloud{color:var(--accent)}
+.sync-box[data-state="busy"] .cloud{animation:sync-breathe 1.4s ease-in-out infinite}
+.sync-box[data-state="error"] .sync-sum::before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.4rem;border-radius:50%;background:var(--sev-severe);vertical-align:.08em}
+@keyframes sync-breathe{50%{opacity:.35}}
+.sync-sheet{margin:auto auto 0;width:100%;max-width:100%;max-height:85vh;padding:1.4rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgb(0 0 0/.18)}
+.sync-sheet:focus{outline:none}
+.sync-sheet[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}
+.sync-sheet::backdrop{background:rgb(10 14 20/.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes sheet-up{from{transform:translateY(100%)}}
+@media (min-width:760px){.sync-sheet{margin:auto;max-width:26rem;padding:1.6rem 1.5rem;border-radius:18px;box-shadow:0 20px 60px rgb(0 0 0/.22)}.sync-sheet[open]{animation:sheet-in .2s ease-out}}
+@keyframes sheet-in{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.sync-sheet[open],.sync-box[data-state="busy"] .cloud{animation:none}}
+.sync-sheet h2{margin:0 2.5rem .6rem 0;font:700 1.2rem/1.2 var(--sans)}
+.sync-x{position:absolute;top:1rem;right:1rem;display:grid;place-items:center;width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);cursor:pointer}
+.sync-what{margin:0 0 .9rem;color:var(--muted);font-size:.9rem;line-height:1.45}
+.sync-state{margin:0 0 1rem;font:600 .9rem/1.4 var(--sans)}
+.sync-state:empty{display:none}
+.sync-form,.sync-on{display:flex;flex-wrap:wrap;gap:.6rem}
 .sync-form[hidden],.sync-on[hidden]{display:none}
-.sync-form input{flex:1 1 10rem;min-width:0;min-height:2.5rem;padding:0 .8rem;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:400 .9rem var(--sans)}
-.sync-box button{min-height:2.5rem;padding:0 .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
-.sync-box button:focus-visible,.sync-form input:focus-visible,.sync-box summary:focus-visible{outline:3px solid var(--accent)}
+.sync-form input{flex:1 1 10rem;min-width:0;min-height:2.75rem;padding:0 .9rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:400 1rem var(--sans)}
+.sync-form button,.sync-on button{min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 .9rem/1 var(--sans);cursor:pointer}
+.sync-form button{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sync-on .sync-off{color:var(--sev-severe)}
+.sync-open:focus-visible,.sync-sheet button:focus-visible,.sync-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .save[aria-pressed=true]{color:var(--accent)}
 .save[aria-pressed=true] svg{fill:currentColor}
@@ -386,7 +404,7 @@ nav{grid-column:1;justify-self:start;width:10rem;grid-row:2;align-self:start;pos
 .nav-h{display:block;margin:0 0 .5rem .85rem;font:600 .8rem/1.2 var(--sans);color:var(--muted)}
 .filter+.nav-h,.cats+.nav-h{margin-top:1.6rem}
 .by-src{display:flex}
-.sync-box{display:block;margin:1.6rem 0 0 .85rem}
+.sync-box{display:block;margin:1.2rem 0 0 .65rem}
 .extra{display:none;flex-direction:column;gap:.15rem}
 #more-src:checked~.extra,.extra:has(input:checked){display:flex}
 .toggle{position:absolute;opacity:0;pointer-events:none}
@@ -589,11 +607,15 @@ ${srcRadios(extra)}
 <label for="more-src" class="more-src"><span class="m">Mehr anzeigen</span><span class="l">Weniger anzeigen</span></label>
 ` : ''}</fieldset>
 <div class="less-box" hidden><p>Seltener angezeigt: <span class="less-list"></span></p><button class="less-reset" type="button">Wieder alle normal anzeigen</button></div>
-<details class="sync-box"><summary>Abgleich <span class="sync-sum">aus</span></summary>
+<div class="sync-box" data-state="off"><button type="button" class="sync-open" aria-haspopup="dialog"><svg class="cloud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .5-8.6A6 6 0 0 0 6.2 9.4 4.6 4.6 0 0 0 7 18.5z"/></svg><span class="sync-sum">Abgleich aus</span></button>
+<dialog class="sync-sheet" aria-labelledby="sync-h" tabindex="-1">
+<button type="button" class="sync-x" aria-label="Schließen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<h2 id="sync-h">Abgleich</h2>
+<p class="sync-what">Gemerktes, Gelesenes, Gesehenes und „Weniger von …“ gleichen sich über dein privates GitHub-Repository zwischen deinen Geräten ab.</p>
 <p class="sync-state"></p>
 <form class="sync-form"><input type="password" name="t" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Schlüssel"><button type="submit">Verbinden</button></form>
 <div class="sync-on" hidden><button type="button" class="sync-copy">Schlüssel kopieren</button><button type="button" class="sync-off">Trennen</button></div>
-</details>
+</dialog></div>
 </nav>
 <main>
 ${notice}${topHtml}<ol class="feed feed-main">

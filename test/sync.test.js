@@ -67,11 +67,19 @@ test('the sync script only talks to the private data repository on GitHub, with 
   assert.ok(js.includes('60000'), 'höchstens einmal pro Minute während des Lesens');
 });
 
-test('the page shows the sync settings under Quellen and on the desktop sidebar; other scripts stay offline', () => {
+// Cedrik, 22.12.2026: Darstellung „gefällt mir in Mobile und Desktop noch nicht so“ → „Ja, so bauen“:
+// eine ruhige Statuszeile mit Wolke; ein Tipp öffnet ein Fenster (Handy: von unten, Desktop: mittig).
+test('the page shows a quiet sync status line that opens a sheet; other scripts stay offline', () => {
   const html = renderPage({ sections: [], updatedAt: new Date(now), side: null });
-  assert.match(html, /<details class="sync-box"><summary>Abgleich <span class="sync-sum">aus<\/span><\/summary>/);
+  assert.ok(!html.includes('<details class="sync-box">'));
+  assert.match(html, /<div class="sync-box" data-state="off"><button type="button" class="sync-open" aria-haspopup="dialog"><svg[^>]*class="cloud"[\s\S]*?<span class="sync-sum">Abgleich aus<\/span><\/button>/);
+  assert.match(html, /<dialog class="sync-sheet" aria-labelledby="sync-h" tabindex="-1">[\s\S]*<h2 id="sync-h">Abgleich<\/h2>[\s\S]*<p class="sync-state"><\/p>[\s\S]*<\/dialog><\/div>/);
   assert.ok(html.includes('<input type="password" name="t" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Schlüssel">'));
+  assert.ok(html.includes('<button type="button" class="sync-x" aria-label="Schließen">'));
   assert.ok(html.includes('body:has(#f-quellen:checked) .sync-box{display:block}'));
+  // Handy: Fenster unten angedockt; Desktop: in der Mitte
+  assert.ok(html.includes('.sync-sheet{margin:auto auto 0;'));
+  assert.ok(html.includes('@media (min-width:760px){.sync-sheet{margin:auto;'));
   assert.ok(html.includes('<script id="sync">'));
   const others = html.split('<script').slice(1).filter((s) => !s.startsWith(' id="sync"')).join('');
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(others));
@@ -90,7 +98,8 @@ import vm from 'node:vm';
 function device(server, store) {
   const el = () => ({ hidden: false, textContent: '', addEventListener() {}, querySelector: () => ({ value: '' }), reset() {} });
   const parts = {};
-  const box = { querySelector: (s) => (parts[s] ||= el()) };
+  const box = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, querySelector: (s) => (parts[s] ||= el()) };
+  parts.box = box;
   const ls = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
   const ctx = {
     localStorage: ls, TextEncoder, TextDecoder, btoa, atob, Date, JSON, Event: class { constructor(t) { this.type = t; } },
@@ -134,6 +143,8 @@ test('two devices end up with the same saved articles through the private reposi
   assert.deepEqual(Object.keys(JSON.parse(mac['nh-seen'])), ['c']);
   assert.equal(gh.puts(), 2, 'der dritte Abgleich hatte nichts Neues und schreibt nicht');
   assert.match(state['.sync-state'].textContent, /^Abgeglichen um \d\d:\d\d Uhr\.$/);
+  assert.match(state['.sync-sum'].textContent, /^Abgeglichen um \d\d:\d\d$/);
+  assert.equal(state.box.attrs['data-state'], 'on');
 });
 
 test('without a key nothing is sent', async () => {
@@ -147,4 +158,6 @@ test('a wrong key says so', async () => {
   const st = device(async () => ({ ok: false, status: 401 }), { 'nh-token': 'falsch' });
   await settle();
   assert.match(st['.sync-state'].textContent, /Schlüssel passt nicht/);
+  assert.equal(st['.sync-sum'].textContent, 'Abgleich gestört');
+  assert.equal(st.box.attrs['data-state'], 'error');
 });
