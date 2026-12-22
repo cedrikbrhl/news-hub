@@ -52,3 +52,17 @@ jobs:
       - run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
+  next:
+    # Kette (Cedrik, 22.12.2026: „laufend aktuell halten“): GitHubs Zeitplan lässt oft stundenlang Läufe aus.
+    # Darum wartet jeder Lauf 54 Minuten und startet dann selbst den nächsten. Ein neuer Lauf bricht den
+    # wartenden alten ab (concurrency oben), so gibt es immer nur eine Kette. Läuft auch nach einem Fehler weiter.
+    needs: deploy
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: sleep 3240
+      - run: gh workflow run daily.yml --repo "${{ github.repository }}" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
