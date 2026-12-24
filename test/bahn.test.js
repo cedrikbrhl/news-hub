@@ -47,3 +47,6 @@ test('nothing of a page sticks out into its neighbour, and four sources leave ro
   assert.match(html, /\.bahn>\*\{[^}]*overflow-x:clip/);
   assert.ok(html.includes('.meta:has(.src~.src~.src~.src){flex-wrap:wrap;'));
 });
+test('hidden texts of the previews stay inside the track, or the iPhone can zoom out (24.12.2026: page 1056 px instead of 402)', () => {
+  assert.match(html, /\n\.bahn\{display:flex;position:relative;/);
+});

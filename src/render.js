@@ -241,8 +241,9 @@ main{margin-top:.5rem}
 .seite{display:none}
 .seite .saved{display:block}
 .seite-leer{padding:1rem;margin:0;color:var(--muted)}
+/* position:relative hält die unsichtbaren Vorlesetexte (.sr) der Vorschauen in der Bahn. Sonst wird die Seite auf dem iPhone breiter als der Bildschirm und lässt sich herauszoomen. */
 @media (max-width:1179px){
-.bahn{display:flex;align-items:flex-start;margin:.5rem -1rem 0;min-height:100vh;min-height:100dvh;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.bahn{display:flex;position:relative;align-items:flex-start;margin:.5rem -1rem 0;min-height:100vh;min-height:100dvh;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .bahn::-webkit-scrollbar{display:none}
 .bahn>*{flex:none;width:100%;margin:0;padding:0 1rem;overflow-x:clip;scroll-snap-align:start;scroll-snap-stop:always}
 .bahn>main{touch-action:pan-x pan-y pinch-zoom}
