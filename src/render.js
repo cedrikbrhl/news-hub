@@ -1,6 +1,7 @@
 import { mixByRank, mixFeed, mergeStories, TOPICS, topStories } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
+import { bahnScript } from './bahn.js';
 import { liveScript } from './live.js';
 import { barScript } from './bar.js';
 import { seenScript } from './seen.js';
@@ -125,13 +126,13 @@ const FILTER_CSS = [
   ...GROUPS.map(([g, label]) => `body:has(#f-${g}:checked) .feed-main:not(:has([data-g~="${g}"]))::after{content:"Heute keine ${label}-Meldungen."}`),
   'body:has(#f-gemerkt:checked) .feed-main,body:has(#f-gemerkt:checked) .more,body:has(#f-gemerkt:checked) .end,body:has(#f-gemerkt:checked) .notice{display:none}',
   '.saved{display:none}body:has(#f-gemerkt:checked) .saved{display:block}.has-saved .saved-empty{display:none}',
-  'body:not(:has(#f-alle:checked)) .top{display:none}body:has(#f-alle:checked) .feed li[data-top]{display:none}',
+  'body:not(:has(#f-alle:checked)) main .top{display:none}body:has(#f-alle:checked) .feed li[data-top]{display:none}',
   `body:has(${['alle', ...GROUPS.map(([g]) => g)].map((v) => `#f-${v}:checked`).join(',')}) .feed li.less-hide{display:none}`,
 ].join('\n');
 
 const VIEWS = ['alle', ...GROUPS.map(([g]) => g)];
 /** Große Meldung nur im Reiter, für den sie eingeplant ist (siehe bigPlan). */
-const bigSel = (part) => [...VIEWS.map((v) => `body:has(#f-${v}:checked) .feed-main li[data-big~="${v}"]${part}`), `.feed-top li[data-big]${part}`].join(',');
+const bigSel = (part) => [...VIEWS.map((v) => `body:has(#f-${v}:checked) .feed-main li[data-big~="${v}"]${part}`), `.feed-top li[data-big]${part}`, `.feed-kopie li[data-big]${part}`].join(',');
 const BIG_CSS = `${bigSel(' .row')}{flex-direction:column-reverse;gap:.8rem}
 ${bigSel(' .pic')}{width:100%;margin:.15rem 0 0;border-radius:10px}
 ${bigSel(' .item img')}{width:100%;height:auto;aspect-ratio:16/9}
@@ -235,6 +236,20 @@ ${FILTER_CSS}
 .more-sub{color:var(--muted);font-size:.85rem;margin:.2rem 0 .4rem}
 .end{color:var(--muted);font-size:.9rem;text-align:center;margin:2.5rem 0 0}
 main{margin-top:.5rem}
+/* Rubriken nebeneinander, gerollt wie auf dem iPhone üblich (src/bahn.js) */
+.bahn{display:contents}
+.seite{display:none}
+.seite .saved{display:block}
+.seite-leer{padding:1rem;margin:0;color:var(--muted)}
+@media (max-width:1179px){
+.bahn{display:flex;align-items:flex-start;margin:.5rem -1rem 0;min-height:100vh;min-height:100dvh;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.bahn::-webkit-scrollbar{display:none}
+.bahn>*{flex:none;width:100%;margin:0;padding:0 1rem;scroll-snap-align:start;scroll-snap-stop:always}
+.bahn>main{touch-action:pan-x pan-y pinch-zoom}
+/* Chrome: ohne contain bleibt nach dem Wischen das senkrechte Rollen stehen. iPhone (Safari 27.3): mit contain oder transform rastet die Bahn 13 px vor dem Ziel ein. Beides gemessen am 24.12.2026. */
+.bahn>.seite{display:block;align-self:stretch;contain:strict}
+@supports (-webkit-touch-callout:none){.bahn>.seite{align-self:flex-start;height:0;contain:none}}
+.bahn>.seite.da,.bahn.allein>.seite,body.searching .seite{display:none}}
 .feed{list-style:none;margin:0 -1rem;padding:0}
 .feed li{border-bottom:1px solid var(--line)}
 .item{display:block;padding:1.15rem var(--card-pad) 1.25rem;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -281,7 +296,7 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .menu button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media (hover:hover){.opts summary:hover{color:var(--ink)}.menu button:hover{background:var(--hover)}}
 .top{margin-bottom:1.5rem}
-.top .feed-top{border-bottom:1px solid var(--line)}.top .more-head::after{content:none}
+.top :is(.feed-top,.feed-kopie){border-bottom:1px solid var(--line)}.top .more-head::after{content:none}
 .less-box{margin:1rem .4rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
 .less-box p{margin:0 0 .5rem}
 .less-list{color:var(--ink);font-weight:600}
@@ -300,9 +315,13 @@ body:has(#f-quellen:checked) .sync-box{display:block}
 @keyframes sync-breathe{50%{opacity:.35}}
 .sync-sheet{margin:auto auto 0;width:100%;max-width:100%;max-height:85vh;padding:1.4rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgb(0 0 0/.18)}
 .sync-sheet:focus{outline:none}
-.sync-sheet[open]{animation:sheet-up .32s cubic-bezier(.2,.8,.2,1)}
+.sync-sheet[open]::backdrop{animation:sheet-dim .46s cubic-bezier(.24,.23,.16,1)}
+@keyframes sheet-dim{from{opacity:0}}
+@media (max-width:759px){.sync-sheet{overscroll-behavior:contain;will-change:transform}.sync-sheet::before{content:"";position:absolute;top:.5rem;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--line)}
+/* Schon zu, das Bild gleitet nur noch hinaus (src/blatt.js) */
+.sync-sheet.geht{display:block;position:fixed;inset:auto 0 0;z-index:20;pointer-events:none}
+.sync-veil{position:fixed;inset:0;z-index:19;background:rgb(10 14 20/.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);pointer-events:none}}
 .sync-sheet::backdrop{background:rgb(10 14 20/.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-@keyframes sheet-up{from{transform:translateY(100%)}}
 @media (min-width:760px){.sync-sheet{margin:auto;max-width:26rem;padding:1.6rem 1.5rem;border-radius:18px;box-shadow:0 20px 60px rgb(0 0 0/.22)}.sync-sheet[open]{animation:sheet-in .2s ease-out}}
 @keyframes sheet-in{from{opacity:0;transform:scale(.97)}}
 @media (prefers-reduced-motion:reduce){.sync-sheet[open],.sync-box[data-state="busy"] .cloud{animation:none}}
@@ -498,6 +517,9 @@ const APP_CSS = `
 .app .filter{gap:.45rem}
 .app .filter label{min-height:40px;padding:0 1.05rem;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
 .app .filter input:checked+label{background:var(--ink);color:var(--bg)}
+.app .filter label{transition:background .25s,color .25s}
+.app .wischt .filter input:checked+label:not(.vorn){background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.app .wischt .filter label.vorn{background:var(--ink);color:var(--bg)}
 .app .pin{display:none}
 .tabbar{position:fixed;top:auto;z-index:5;left:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));right:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));bottom:calc(.35rem + env(safe-area-inset-bottom) * .45);display:grid;grid-template-columns:repeat(4,1fr);
 max-width:30rem;margin:0 auto;padding:calc(.3rem + env(safe-area-inset-bottom) * .1);border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
@@ -509,6 +531,7 @@ body:not(:has(#f-gemerkt:checked,#f-koelnheute:checked,#f-quellen:checked)) .tab
 body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .tab:focus-visible{outline:3px solid var(--accent)}
 body:has(#f-koelnheute:checked) main,body:has(#f-quellen:checked) main{display:none}
+body:has(#f-koelnheute:checked) .bahn,body:has(#f-quellen:checked) .bahn{display:none}
 body:has(#f-koelnheute:checked) .side{display:block}
 body:has(#f-koelnheute:checked) .cats,body:has(#f-quellen:checked) .cats{display:none}
 body:has(#f-koelnheute:checked) nav:not(.tabbar),body:has(#f-quellen:checked) nav:not(.tabbar){position:static;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -621,13 +644,13 @@ ${srcRadios(extra)}
 <div class="sync-on" hidden><button type="button" class="sync-copy">Schlüssel kopieren</button><button type="button" class="sync-off">Trennen</button></div>
 </dialog></div>
 </nav>
-<main>
+<div class="bahn"><main>
 ${notice}${topHtml}<ol class="feed feed-main">
 ${items}
 </ol>${moreHtml}
 <section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>
 <p class="end">Das war alles. Die Seite holt jede Stunde neue Artikel.</p>
-</main>
+</main></div>
 ${renderSide(side, updatedAt)}
 ${TABBAR}
 <footer>Überschriften und Anreißer aus den öffentlichen Feeds der Zeitungen, Portale, der Stadt Köln und der Polizei Köln.</footer>
@@ -636,6 +659,7 @@ ${TABBAR}
 ${THEME_SCRIPT}
 ${swipeScript([...VIEWS, 'gemerkt'])}
 ${liveScript()}
+${bahnScript([...VIEWS, 'gemerkt'])}
 ${barScript()}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // App frisch laden (Cedrik, 21.12.2026): gespeicherten Stand löschen, Offline-Helfer abmelden, am Zwischenspeicher vorbei neu laden.

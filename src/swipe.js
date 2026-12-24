@@ -1,5 +1,5 @@
 /**
- * Wischen zwischen den Rubriken am Handy.
+ * Wischen zwischen den Rubriken auf breiten Bildschirmen mit Finger (ab 1180 px, z. B. iPad quer). Darunter macht das src/bahn.js.
  * swipeTarget ist eigenständig, weil es als Text ins Seitenskript kopiert wird.
  * Nach links wischen = nächste Rubrik, nach rechts = vorige; kein Umlauf an den Enden.
  * Kurze oder eher senkrechte Bewegungen (Scrollen) und Wischer vom Bildschirmrand (iOS „zurück“) zählen nicht.
@@ -21,7 +21,7 @@ export const swipeScript = (order) => `(function () {
     s = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
   main.addEventListener('touchend', function (e) {
-    if (!s || document.body.classList.contains('searching')) return;
+    if (!s || document.body.classList.contains('searching') || getComputedStyle(main.parentNode).display === 'flex') return; // dort rollt die Bahn (src/bahn.js)
     var t = e.changedTouches[0], on = document.querySelector('input[name=f]:checked');
     var cur = on ? on.id.slice(2) : null;
     var next = swipeTarget(order, cur, { dx: t.clientX - s.x, dy: t.clientY - s.y, startX: s.x, width: innerWidth });

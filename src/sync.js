@@ -8,7 +8,12 @@
  * Merken und „Weniger von …“ hinterlassen je Eintrag einen Zeitstempel (nh-marks: 's|<url>' bzw. 'l|<quelle>'),
  * damit eine Entfernung auf dem einen Gerät eine ältere Speicherung auf dem anderen schlägt.
  */
+import { readFileSync } from 'node:fs';
 import { pruneSeen } from './seen.js';
+
+/** src/blatt.js als Text fürs Seitenskript, ohne Kommentare. Dieselbe Datei liegt in Duo und Bücherregal. */
+const BLATT = readFileSync(new URL('./blatt.js', import.meta.url), 'utf8')
+  .replace(/\/\*\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/^export /gm, '').replace(/\n\s*\n+/g, '\n');
 
 export const SYNC_REPO = 'cedrikbrhl/news-hub-daten';
 
@@ -136,13 +141,34 @@ export const syncScript = () => `(function () {
 
   if (sheet && sheet.showModal) {
     // Fokus aufs Fenster selbst, damit beim Öffnen kein Fokusring am Schließen-Knopf hängt
-    openBtn.addEventListener('click', function () { sheet.showModal(); sheet.focus(); });
-    closeBtn.addEventListener('click', function () { sheet.close(); });
+    // Am Handy kommt es von unten, geht weich zu und lässt sich herunterziehen (24.12.2026)
+    var vonUnten = (function () {${BLATT}
+return vonUnten; })();
+    var fenster = vonUnten(sheet, { schliesse: function () { zu(); }, gilt: function () { return matchMedia('(max-width:759px)').matches; } });
+    var veil = null;
+    var zu = function () {
+      if (!sheet.open) return;
+      var ort = fenster.ort();
+      sheet.close();
+      if (veil) veil.remove();
+      if (matchMedia('(max-width:759px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        veil = document.createElement('div'); veil.className = 'sync-veil'; document.body.appendChild(veil);
+        veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 460, easing: 'cubic-bezier(.24,.23,.16,1)', fill: 'forwards' });
+      }
+      sheet.classList.add('geht');
+      fenster.zu(function () { sheet.classList.remove('geht'); if (veil) { veil.remove(); veil = null; } }, ort);
+    };
+    openBtn.addEventListener('click', function () {
+      sheet.classList.remove('geht'); if (veil) { veil.remove(); veil = null; }
+      sheet.showModal(); sheet.focus(); fenster.auf();
+    });
+    closeBtn.addEventListener('click', zu);
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); zu(); });
     // Tipp neben das Fenster schließt es
     sheet.addEventListener('click', function (e) {
       if (e.target !== sheet) return;
       var r = sheet.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) zu();
     });
   }
   form.addEventListener('submit', function (e) {
