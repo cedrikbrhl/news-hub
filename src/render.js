@@ -244,7 +244,7 @@ main{margin-top:.5rem}
 @media (max-width:1179px){
 .bahn{display:flex;align-items:flex-start;margin:.5rem -1rem 0;min-height:100vh;min-height:100dvh;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .bahn::-webkit-scrollbar{display:none}
-.bahn>*{flex:none;width:100%;margin:0;padding:0 1rem;scroll-snap-align:start;scroll-snap-stop:always}
+.bahn>*{flex:none;width:100%;margin:0;padding:0 1rem;overflow-x:clip;scroll-snap-align:start;scroll-snap-stop:always}
 .bahn>main{touch-action:pan-x pan-y pinch-zoom}
 /* Chrome: ohne contain bleibt nach dem Wischen das senkrechte Rollen stehen. iPhone (Safari 27.3): mit contain oder transform rastet die Bahn 13 px vor dem Ziel ein. Beides gemessen am 24.12.2026. */
 .bahn>.seite{display:block;align-self:stretch;contain:strict}
@@ -350,6 +350,8 @@ li.new .meta time::before{content:"Neu";display:inline-block;margin-right:.45rem
 .lock{display:block;width:.7rem;height:.7rem}
 .meta .paid{margin-left:auto}
 .meta .paid+time{margin-left:0}
+/* Vier Quellen: Die Uhrzeit rückt in die nächste Zeile, statt aus dem Bild zu ragen (24.12.2026) */
+.meta:has(.src~.src~.src~.src){flex-wrap:wrap;row-gap:.2rem}
 .notice{color:var(--muted);font-size:.875rem;margin:0 .25rem .75rem}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

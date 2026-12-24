@@ -43,3 +43,7 @@ test('previews are contained in Chrome, but never on the iPhone (Safari 27.3 wou
   assert.ok(html.includes('.bahn>.seite{display:block;align-self:stretch;contain:strict}'));
   assert.ok(html.includes('@supports (-webkit-touch-callout:none){.bahn>.seite{align-self:flex-start;height:0;contain:none}}'));
 });
+test('nothing of a page sticks out into its neighbour, and four sources leave room for the time', () => {
+  assert.match(html, /\.bahn>\*\{[^}]*overflow-x:clip/);
+  assert.ok(html.includes('.meta:has(.src~.src~.src~.src){flex-wrap:wrap;'));
+});
