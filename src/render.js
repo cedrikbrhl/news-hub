@@ -1,4 +1,4 @@
-import { mixByRank, mixFeed, mergeStories, TOPICS, topStories } from './mix.js';
+import { mixByRank, mixFeed, mergeStories, rank, TOPICS, topStories } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
 import { bahnScript } from './bahn.js';
@@ -6,6 +6,7 @@ import { liveScript } from './live.js';
 import { barScript } from './bar.js';
 import { seenScript } from './seen.js';
 import { syncScript } from './sync.js';
+import { backScript } from './back.js';
 
 const esc = (s) =>
   String(s ?? '')
@@ -87,7 +88,7 @@ const BOOKMARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
 
-function renderItem(a, now, big = []) {
+function renderItem(a, now, big = [], attrs = '') {
   const src = a.source;
   const { kicker, title } = splitKicker(a.title, src.lang);
   const by = a.author ? `<span class="by">${esc(a.author)}</span>` : '';
@@ -101,7 +102,7 @@ function renderItem(a, now, big = []) {
   const teaser = a.teaser ? `<p class="teaser"${lang}>${esc(a.teaser)}</p>` : '';
   const n = new Set([src.key, ...also.map((o) => o.source.key)]).size;
   const hot = n >= 3 ? `<p class="hot">In ${n} Quellen</p>` : '';
-  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}${a.inTop ? ' data-top' : ''}><a class="item" href="${esc(a.link)}">
+  return `<li data-g="${esc(groups.join(' '))}"${a.tabOnly ? ' data-tab' : ''}${big.length ? ` data-big="${big.join(' ')}"` : ''}${a.inTop ? ' data-top' : ''}${attrs}><a class="item" href="${esc(a.link)}">
 <p class="meta">${[src, ...also.map((o) => o.source)].map(badge).join('')}${by}${paid}${time}</p>
 <div class="row"><div class="head">${hot}${kicker ? `<p class="kicker"${lang}>${esc(kicker)}</p>` : ''}<h3${lang}>${esc(title)}</h3></div>${img}</div>
 ${teaser}</a><div class="act"><button class="save" type="button" aria-pressed="false">${BOOKMARK}<span class="save-t">Merken</span></button><details class="opts"><summary aria-label="Weitere Optionen">${DOTS}</summary><div class="menu"><button class="less" type="button" data-src="${esc(src.key)}" data-name="${esc(src.short ?? src.name)}">Weniger von ${esc(src.short ?? src.name)}</button></div></details></div></li>`;
@@ -126,7 +127,7 @@ const FILTER_CSS = [
   ...GROUPS.map(([g, label]) => `body:has(#f-${g}:checked) .feed-main:not(:has([data-g~="${g}"]))::after{content:"Heute keine ${label}-Meldungen."}`),
   'body:has(#f-gemerkt:checked) .feed-main,body:has(#f-gemerkt:checked) .more,body:has(#f-gemerkt:checked) .end,body:has(#f-gemerkt:checked) .notice{display:none}',
   '.saved{display:none}body:has(#f-gemerkt:checked) .saved{display:block}.has-saved .saved-empty{display:none}',
-  'body:not(:has(#f-alle:checked)) main .top{display:none}body:has(#f-alle:checked) .feed li[data-top]{display:none}',
+  'body:not(:has(#f-alle:checked)) main :is(.top,.eil){display:none}body:has(#f-alle:checked) .feed li[data-top]{display:none}',
   `body:has(${['alle', ...GROUPS.map(([g]) => g)].map((v) => `#f-${v}:checked`).join(',')}) .feed li.less-hide{display:none}`,
 ].join('\n');
 
@@ -195,7 +196,7 @@ header{padding:.9rem .25rem 1.4rem}
 body.searching .feed-main>li:not(.hit),body.searching .feed-more>li:not(.hit){display:none!important}
 body.searching .feed-main>li.hit,body.searching .feed-more>li.hit{display:list-item!important}
 body.searching .more{display:block!important}
-body.searching .top,body.searching .more-head,body.searching .more-sub,body.searching .saved,body.searching .notice{display:none!important}
+body.searching .eil,body.searching .top,body.searching .more-head,body.searching .more-sub,body.searching .saved,body.searching .notice{display:none!important}
 .tool{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);cursor:pointer}
 .tool:hover{background:color-mix(in srgb,var(--ink) 11%,transparent)}
 .tool:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -297,6 +298,13 @@ h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 4 4;-webkit-hyphen
 .menu button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media (hover:hover){.opts summary:hover{color:var(--ink)}.menu button:hover{background:var(--hover)}}
 .top{margin-bottom:1.5rem}
+/* Eilmeldung (Cedrik, 25.12.2026): „ganz oben und markiert“ */
+.eil{margin:0 0 1.75rem;padding-top:1rem;border-radius:16px;background:color-mix(in srgb,var(--sev-severe) 11%,transparent)}
+.eil-h{display:flex;width:fit-content;align-items:center;gap:.35rem;margin:0 var(--card-pad);padding:.32rem .75rem .32rem .55rem;border-radius:999px;background:var(--sev-severe);color:var(--bg);font:700 .85rem/1.2 var(--sans)}
+.eil-h svg{width:.95rem;height:.95rem}
+.eil .feed{margin:0}
+.eil .feed li:last-child{border-bottom:0}
+.eil .item{padding-top:.8rem}
 .top :is(.feed-top,.feed-kopie){border-bottom:1px solid var(--line)}.top .more-head::after{content:none}
 .less-box{margin:1rem .4rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
 .less-box p{margin:0 0 .5rem}
@@ -455,14 +463,44 @@ const stamp = (a) => (a.date ? Date.parse(a.date) : 0);
  * Oben die nach Wichtigkeit gemischte Liste, darunter „Weitere Artikel“ (neueste zuerst, höchstens 40).
  * Doppelte Geschichten werden über beide Teile hinweg zusammengefasst; der obere Eintrag gewinnt.
  */
-function splitEntries(sections) {
+function splitEntries(sections, breaking) {
+  // Dieselbe Seite wie die Eilmeldung (oft ein Liveblog) steht nur einmal da
+  const page = (link) => link.replace(/#.*$/, '');
+  const urgent = new Set(breaking.map((b) => page(b.link)));
+  const rest = (list) => (list ?? []).filter((a) => !urgent.has(page(a.link)));
+  sections = sections.map((s) => ({ ...s, articles: rest(s.articles), more: rest(s.more) }));
   const main = mixFeed(sections);
   const more = mixByRank(sections.map((s) => ({ ...s, articles: s.more ?? [] })))
     .sort((a, b) => stamp(b) - stamp(a))
     .slice(0, MORE_MAX)
     .map((a) => ({ ...a, isMore: true, ...(TOPICS.includes(a.source.group) && { tabOnly: true }) }));
-  const all = mergeStories([...main, ...more]);
-  return { main: all.filter((e) => !e.isMore), more: all.filter((e) => e.isMore) };
+  const own = new Set(breaking.map((b) => b.link));
+  const all = mergeStories([...main, ...more, ...breaking.map((b) => ({ ...b, source: SZ, eil: true }))])
+    .map((e) => (e.eil === true ? { ...e, eil: e } : e));
+  const news = all.filter((e) => !e.isMore), alone = (e) => own.has(e.link);
+  return {
+    main: [...news.filter(alone), ...news.filter((e) => !alone(e))],
+    more: all.filter((e) => e.isMore),
+    byLink: new Map(sections.flatMap((s) => [...s.articles, ...s.more]).map((a) => [a.link, a])),
+  };
+}
+
+const SZ = { key: 'sz', short: 'SZ', group: 'welt', lang: 'de' };
+/** So lange bleibt eine Eilmeldung oben. */
+export const BREAKING_MS = 6 * 3600e3;
+/**
+ * Was im Eilmeldungs-Block steht: normalerweise die Meldung der SZ. Hat eine bevorzugte Zeitung die Geschichte frei lesbar und
+ * ebenso frisch (höchstens eine Stunde älter), gilt Cedriks Reihenfolge: KStA, Welt, Zeit (20.12.2026).
+ */
+function urgentItem(entry, byLink) {
+  const eil = entry.eil, sources = [entry, ...(entry.also ?? [])].map((x) => x.source);
+  const [best] = [entry, ...(entry.also ?? [])]
+    .map((x) => ({ ...byLink.get(x.link), source: x.source }))
+    .filter((a) => a.link && a.paid === false && a.date && Date.parse(a.date) >= Date.parse(eil.date) - 3600e3 && rank(a.source.key) < rank(SZ.key))
+    .sort((a, b) => rank(a.source.key) - rank(b.source.key));
+  const pick = best ?? { ...eil, source: SZ };
+  const others = [...new Map([...sources, SZ].map((s) => [s.key, s])).values()].filter((s) => s.key !== pick.source.key);
+  return { ...pick, also: others.map((source) => ({ source })), groups: entry.groups };
 }
 
 const icon = (cls, body) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -547,11 +585,11 @@ body:has(#f-quellen:checked) .more-src{display:none}
 `;
 
 /** Ganze Seite als HTML-String; ein kleines Skript nur für den Hell/Dunkel-Schalter. */
-export function renderPage({ sections, updatedAt, side }) {
+export function renderPage({ sections, updatedAt, side, breaking = [] }) {
   const { weekday, day, time } = dateParts(updatedAt);
   const failed = sections.filter((s) => s.error).map((s) => s.short ?? s.name);
   const notice = failed.length ? `<p class="notice">Gerade nicht erreichbar: ${esc(failed.join(', '))}.</p>\n` : '';
-  const { main, more } = splitEntries(sections);
+  const { main, more, byLink } = splitEntries(sections, breaking);
   const count = main.length + more.length;
   const live = sections.filter((s) => !s.error && (s.articles.length || s.more?.length));
   const dots = live.map((s) => `<span class="dot src-${esc(s.key)}" title="${esc(s.name)}"></span>`).join('');
@@ -561,6 +599,18 @@ export function renderPage({ sections, updatedAt, side }) {
   const both = [...main, ...more];
   const top = topStories(both);
   top.forEach((i) => { both[i] = { ...both[i], inTop: true }; if (i < main.length) main[i] = both[i]; else more[i - main.length] = both[i]; });
+  // Eilmeldungen ebenso: unter „Alle“ nur im Block ganz oben
+  const urgent = both.filter((e) => e.eil).sort((a, b) => Date.parse(b.eil.date) - Date.parse(a.eil.date));
+  [main, more].forEach((list) => list.forEach((e, i) => { if (e.eil) list[i] = { ...e, inTop: true }; }));
+  const eilHtml = urgent.length
+    ? `<section class="eil">
+<h2 class="eil-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9.5-12h-6.3z"/></svg>${urgent.length > 1 ? 'Eilmeldungen' : 'Eilmeldung'}</h2>
+<ol class="feed feed-eil">
+${urgent.map((e) => renderItem(urgentItem(e, byLink), updatedAt, [], ` data-end="${new Date(Date.parse(e.eil.date) + BREAKING_MS).toISOString()}"`)).join('\n')}
+</ol>
+</section>
+`
+    : '';
   const plan = bigPlan(main, VIEWS);
   const topHtml = top.length
     ? `<section class="top">
@@ -603,7 +653,7 @@ ${more.map((a) => renderItem(a, updatedAt)).join('\n')}
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <title>News Hub – ${esc(weekday)}, ${esc(day)}</title>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>${CSS}
 ${srcCss}${APP_CSS}</style>
 </head>
@@ -648,7 +698,7 @@ ${srcRadios(extra)}
 </dialog></div>
 </nav>
 <div class="bahn"><main>
-${notice}${topHtml}<ol class="feed feed-main">
+${eilHtml}${notice}${topHtml}<ol class="feed feed-main">
 ${items}
 </ol>${moreHtml}
 <section class="saved"><ol class="feed feed-saved"></ol><p class="saved-empty">Noch nichts gemerkt. Tippe bei einer Meldung auf das Lesezeichen, dann findest du sie hier wieder.</p></section>
@@ -664,6 +714,7 @@ ${swipeScript([...VIEWS, 'gemerkt'])}
 ${liveScript()}
 ${bahnScript([...VIEWS, 'gemerkt'])}
 ${barScript()}
+${backScript()}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 // App frisch laden (Cedrik, 21.12.2026): gespeicherten Stand löschen, Offline-Helfer abmelden, am Zwischenspeicher vorbei neu laden.
 // Nur Eigenes: Bücherregal und Turm-Training liegen unter derselben Adresse. Gemerktes und Gesehenes (localStorage) bleiben. GitHub wird dabei nicht angestoßen.

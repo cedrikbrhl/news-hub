@@ -7,6 +7,7 @@
  * Die Funktionen sind eigenständig, weil sie als Text ins Seitenskript kopiert werden.
  */
 import { bigPlan, largeImage } from './render.js';
+import { backSpot } from './back.js';
 
 export const SEEN_MS = 3000;
 /** So lange nach dem Öffnen darf der Abgleich noch umsortieren. */
@@ -42,14 +43,19 @@ export const seenScript = (views) => `(function () {
   ${sepViews.toString()}
   ${bigPlan.toString()}
   ${largeImage.toString()}
+  ${backSpot.toString()}
   var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS}, SETTLE_MS = ${SETTLE_MS};
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var href = function (li) { var a = li.querySelector('.item'); return a ? a.getAttribute('href') : null; };
   var kids = function (ol) { return ol ? Array.prototype.filter.call(ol.children, function (li) { return href(li); }) : []; };
   var groups = function (li) { return (li.getAttribute('data-g') || '').split(' ').filter(Boolean); };
-  var now = Date.now();
-  var seen = pruneSeen(get('nh-seen'), now), read = pruneSeen(get('nh-read'), now);
+  // Zurück vom Artikel und neu geladen (src/back.js): Reihenfolge und Reiter wie vorher
+  var back = null;
+  try { back = backSpot(sessionStorage.getItem('nh-spot'), Date.now()); } catch (e) {}
+  var now = window.nhOpened = back ? back.o : Date.now();
+  if (back && document.getElementById(back.v)) document.getElementById(back.v).checked = true;
+  var seen = pruneSeen(get('nh-seen'), Date.now()), read = pruneSeen(get('nh-read'), Date.now());
   // Was erst seit dem Öffnen hier auf dem Bildschirm war, zählt beim Sortieren noch nicht: Es soll nicht wegspringen.
   var state = function (li) { var h = href(li); return read[h] < now ? 2 : seen[h] < now ? 1 : 0; };
   // Der Abgleich ändert den Speicher; vor jedem eigenen Eintrag den neuesten Stand holen, sonst ginge der fremde verloren.
@@ -60,7 +66,6 @@ export const seenScript = (views) => `(function () {
   };
 
   // Einmal beim Öffnen sortieren; während du liest, springt nichts.
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var sort = function (ol, line) {
     if (!ol) return [];
     var old = ol.querySelector ? ol.querySelector('.seen-sep') : null;
@@ -110,7 +115,7 @@ export const seenScript = (views) => `(function () {
   paint();
 
   // Abgleich mit dem anderen Gerät: sofort grau färben; neu sortieren nur direkt nach dem Öffnen und wenn du noch nichts getan hast
-  var moved = false;
+  var moved = !!back;
   var move = function () { moved = true; };
   addEventListener('scroll', function () { if (scrollY > 10) moved = true; }, { passive: true });
   ['pointerdown', 'keydown'].forEach(function (t) { addEventListener(t, move, { passive: true }); });
@@ -155,7 +160,7 @@ export const seenScript = (views) => `(function () {
         if (yes) { if (i < 0) on.push(li); arm(li); } else { if (i >= 0) on.splice(i, 1); disarm(li); }
       });
     }, { threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] });
-    main.concat(more, top).forEach(function (li) { io.observe(li); });
+    main.concat(more, top, kids(document.querySelector('.feed-eil'))).forEach(function (li) { io.observe(li); });
   }
 
   // Nach 30 Minuten Pause gilt die Seite als neu geöffnet: neu laden, dann rutscht Ungesehenes nach oben.

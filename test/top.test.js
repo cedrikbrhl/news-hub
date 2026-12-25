@@ -51,7 +51,7 @@ test('page shows a "Top-Geschichten" block above the feed, only under "Alle"', (
   assert.match(html, /<section class="top">\s*<h2 class="more-head">Top-Geschichten<\/h2>/);
   assert.ok(html.indexOf('class="feed feed-top"') < html.indexOf('class="feed feed-main"'));
   assert.equal((html.match(/<ol class="feed feed-top">[\s\S]*?<\/ol>/)[0].match(/<li /g) || []).length, 2);
-  assert.ok(html.includes('body:not(:has(#f-alle:checked)) main .top{display:none}')); // nur in der echten Liste, die Vorschau (src/bahn.js) zeigt ihn
+  assert.ok(html.includes('body:not(:has(#f-alle:checked)) main :is(.top,.eil){display:none}')); // nur in der echten Liste, die Vorschau (src/bahn.js) zeigt ihn
 });
 
 test('top stories are not shown twice under "Alle", but stay in their place in the other tabs', () => {

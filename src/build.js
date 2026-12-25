@@ -2,13 +2,17 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseFeed, dedupe, skipAds, paidFromPage, isFootball } from './feeds.js';
 import { homeOrder, pickByOrder, ownFirst } from './order.js';
-import { renderPage } from './render.js';
+import { BREAKING_MS, renderPage } from './render.js';
 import { loadSide } from './side.js';
 
 const PER_SOURCE = 8;
 const DAY = 24 * 3600e3;
 /** Ältere Artikel (z. B. Dauer-Werbung für alte Spiegel+-Texte) fliegen raus. */
 const MAX_AGE = 3 * DAY;
+
+/** Eilmeldungen (Cedrik, 25.12.2026): Die SZ-Redaktion wählt sie aus, etwa eine am Tag. Sechs Stunden lang ganz oben, höchstens zwei. */
+const BREAKING_FEED = 'https://rss.sueddeutsche.de/rss/Eilmeldungen';
+export { BREAKING_MS };
 
 /** Reihenfolge = Reihenfolge beim Mischen: erst Nachrichten (Welt und Köln im Wechsel), dann Technik und Umwelt im Wechsel. */
 export const SOURCES = [
@@ -100,6 +104,21 @@ async function loadSource(src, fetchText, now) {
   return { articles: picked.slice(0, limit), more: picked.slice(limit) };
 }
 
+/** Eilmeldungen der letzten sechs Stunden, neueste zuerst. Fällt der Feed aus, gibt es einfach keinen Block. */
+export async function loadBreaking(fetchText, now = new Date()) {
+  try {
+    const age = (a) => now - new Date(a.date);
+    const list = skipAds(dedupe(parseFeed(await fetchText(BREAKING_FEED))))
+      .filter((a) => a.date && age(a) > -600e3 && age(a) < BREAKING_MS && !isFootball(a))
+      .sort((a, b) => age(a) - age(b))
+      .slice(0, 2);
+    return (await withPaidFromArticles(list, fetchText)).map((a) => ({ ...a, author: null }));
+  } catch (err) {
+    console.warn(`Eilmeldungen: ${err.message}`);
+    return [];
+  }
+}
+
 const meta = ({ key, name, short, group, lang, paper }) => ({ key, name, short, group, lang: lang ?? 'de', paper: !!paper });
 
 /** Lädt alle Quellen; eine kaputte Quelle wird zum Hinweis statt zum Abbruch. */
@@ -186,13 +205,13 @@ async function main() {
     console.warn(`Letzte Seitenspalte nicht lesbar: ${err.message}`);
   }
   const now = new Date();
-  const [sections, side] = await Promise.all([buildSections(fetchText, now, { previous }), loadSide(fetchText, { now, previous: previousSide })]);
+  const [sections, side, breaking] = await Promise.all([buildSections(fetchText, now, { previous }), loadSide(fetchText, { now, previous: previousSide }), loadBreaking(fetchText, now)]);
   if (allFailed(sections)) {
     console.error('Keine Zeitung erreichbar – Seite wird nicht ersetzt.');
     process.exitCode = 1;
     return;
   }
-  await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side }));
+  await writeSite('dist', renderPage({ sections, updatedAt: new Date(), side, breaking }));
   await writeSite('dist/test', testRedirect());
   await writeFile('dist/data.json', JSON.stringify(snapshot(sections)));
   await writeFile('dist/side.json', JSON.stringify(side));

@@ -39,7 +39,6 @@ test('sorting happens once on opening, never while scrolling; a return after 30 
   assert.ok(js.includes("sort(document.querySelector('.feed-more'))"));
   assert.ok(js.includes("sort(document.querySelector('.feed-top'))"));
   assert.ok(js.includes('Date.now() - hiddenAt > 30 * 60 * 1000) { location.reload();'));
-  assert.ok(js.includes("history.scrollRestoration = 'manual'"), 'nach dem Umsortieren oben anfangen');
   // nichts wird verschickt
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js));
 });
@@ -79,7 +78,7 @@ test('the line shows only in tabs that have both unseen and seen articles', () =
 // Cedrik, 22.12.2026: Der Abgleich soll sofort wirken. Kleine nachgebaute Seite, in der das echte Skript läuft.
 import vm from 'node:vm';
 
-function page(store, links, { openedAt = 1e12 } = {}) {
+function page(store, links, { openedAt = 1e12, session = {} } = {}) {
   const on = {}, clock = { now: openedAt };
   class List { constructor() { this.s = new Set(); } add(c) { this.s.add(c); } remove(c) { this.s.delete(c); } contains(c) { return this.s.has(c); } toggle(c, f) { if (f) this.s.add(c); else this.s.delete(c); } }
   const node = (link) => {
@@ -100,13 +99,15 @@ function page(store, links, { openedAt = 1e12 } = {}) {
   const main = list(links), empty = list([]);
   const ctx = {
     Date: class extends Date { static now() { return clock.now; } }, JSON, scrollY: 0, innerHeight: 800, history: {}, location: {}, setTimeout, clearTimeout, window: {},
+    sessionStorage: { getItem: (k) => session[k] ?? null },
     localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     addEventListener: (t, f) => { (on[t] ||= []).push(f); },
     document: {
-      visibilityState: 'visible', createElement: () => node(null), addEventListener: (t, f) => { (on[t] ||= []).push(f); },
+      visibilityState: 'visible', getElementById: (id) => (id === 'f-welt' ? ctx.welt : null), createElement: () => node(null), addEventListener: (t, f) => { (on[t] ||= []).push(f); },
       querySelector: (s) => (s === '.feed-main' ? main : empty), querySelectorAll: () => main.children.filter((li) => li.link),
     },
   };
+  ctx.welt = { checked: false };
   vm.runInNewContext(seenScript(['alle', 'welt']), ctx);
   const fire = (t, e = {}) => (on[t] || []).forEach((f) => f(e));
   return {
@@ -154,4 +155,18 @@ test('read articles look the same whether they were opened here or on the other 
   assert.ok(html.includes('.is-read .item .paid,.is-read .item h3,.is-read .item .kicker,.is-read .item .teaser,.is-read .item .src,.is-read .item .by,.is-read .item time{color:var(--read)}'));
   assert.ok(html.includes('.is-read .item .veil{background-color:rgb(255 255 255/.55)}'));
   assert.ok(html.includes('.is-read .item .veil{background-color:rgb(20 24 30/.55)}'));
+});
+
+// Cedrik, 25.12.2026: zurück vom Artikel, die Seite musste neu laden
+test('coming back from an article keeps order and tab, even though it now counts as read', () => {
+  const store = { 'nh-read': JSON.stringify({ a: T0 - 60e3 }), 'nh-seen': JSON.stringify({ b: T0 - 90e3 }) };
+  const spot = { t: T0 - 60e3, o: T0 - 300e3, v: 'f-welt', h: 'a', l: 'feed-main', top: 0, y: 0 };
+  const p = page(store, ['a', 'b', 'c'], { session: { 'nh-spot': JSON.stringify(spot) } });
+  assert.deepEqual(p.order(), ['a', 'b', 'c'], 'nichts rutscht nach unten');
+  assert.deepEqual(p.grey(), ['a']);
+  assert.equal(p.ctx.welt.checked, true);
+  assert.equal(p.ctx.window.nhOpened, T0 - 300e3);
+  store['nh-seen'] = JSON.stringify({ c: T0 - 400e3 });
+  p.fire('nh-synced');
+  assert.deepEqual(p.order(), ['a', 'b', 'c'], 'auch der Abgleich sortiert dann nicht um');
 });

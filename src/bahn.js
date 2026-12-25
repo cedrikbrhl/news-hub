@@ -50,7 +50,7 @@ export const bahnScript = (order) => `(function () {
     var neu = document.createElement('ol'), n = 0;
     neu.className = 'feed feed-kopie';
     Array.prototype.some.call(ol ? ol.children : [], function (li) {
-      if (li.classList.contains('less-hide')) return false;
+      if (li.classList.contains('less-hide') || li.hidden) return false;
       if (platz && !inView(v, (li.getAttribute('data-g') || '').split(' '), li.hasAttribute('data-tab'), li.hasAttribute('data-top'))) return false;
       neu.appendChild(kopie(li, v, erste + n));
       return ++n >= MAX - erste;
@@ -74,7 +74,8 @@ export const bahnScript = (order) => `(function () {
       if (x) { dazu(abschnitt(x, v, false, 0)); if (!n) teile[0].appendChild(x.querySelector('.saved-empty').cloneNode(true)); }
     } else {
       x = main.querySelector('.notice'); if (x) teile.push(x.cloneNode(true));
-      x = main.querySelector('.top'); if (x && v === 'alle') dazu(abschnitt(x, v, false, 0));
+      x = main.querySelector('.eil'); if (x && v === 'alle' && !x.hidden) dazu(abschnitt(x, v, false, 0));
+      x = main.querySelector('.top'); if (x && v === 'alle') dazu(abschnitt(x, v, false, n));
       dazu(liste(main.querySelector('.feed-main'), v, true, n));
       if (!n) { x = document.createElement('p'); x.className = 'seite-leer'; x.textContent = 'Heute keine ' + label(v).textContent + '-Meldungen.'; teile.push(x); }
       x = main.querySelector('.more');

@@ -45,6 +45,9 @@ export function lessPlan(keys, less, every) {
   });
 }
 
+/** Ist die Zeit um? Für Unwetterwarnungen und Eilmeldungen. */
+export function gone(end, now) { return Date.parse(end) <= now; }
+
 /** Hinweis, wenn die Seite länger als zwei Stunden nicht neu gebaut wurde; sonst null. */
 export function staleNote(built, now) {
   var h = (now - built) / 36e5;
@@ -65,6 +68,7 @@ export const liveScript = () => `(function () {
   ${toggleSaved.toString()}
   ${lessPlan.toString()}
   ${staleNote.toString()}
+  ${gone.toString()}
   ${matchesQuery.toString()}
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -111,10 +115,12 @@ export const liveScript = () => `(function () {
     stale.textContent = n || '';
     stale.hidden = !n;
   };
-  // Abgelaufene Unwetterwarnungen verschwinden auch ohne Neubau
+  // Abgelaufene Unwetterwarnungen und Eilmeldungen verschwinden auch ohne Neubau
   var warns = function () {
-    $$('.warn[data-end]').forEach(function (w) { if (Date.parse(w.getAttribute('data-end')) <= Date.now()) w.hidden = true; });
+    $$('.warn[data-end]').forEach(function (w) { if (gone(w.getAttribute('data-end'), Date.now())) w.hidden = true; });
     $$('.warns').forEach(function (b) { b.hidden = !b.querySelector('.warn:not([hidden])'); });
+    $$('.feed-eil > li[data-end]').forEach(function (li) { if (gone(li.getAttribute('data-end'), Date.now())) li.hidden = true; });
+    $$('main > .eil').forEach(function (b) { b.hidden = !b.querySelector('li:not([hidden])'); });
   };
   var tick = function () { times(); old(); warns(); };
   tick();
@@ -143,6 +149,7 @@ export const liveScript = () => `(function () {
     copy.removeAttribute('data-big');
     copy.removeAttribute('data-tab');
     copy.removeAttribute('data-top');
+    copy.removeAttribute('data-end');
     copy.classList.remove('less-hide');
     copy.classList.remove('is-read');
     var next = toggleSaved(get('nh-saved') || [], href(li), copy.outerHTML);

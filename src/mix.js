@@ -94,6 +94,7 @@ function sameStory(a, b, weight) {
  * Dieselbe Geschichte aus mehreren Quellen wird ein Eintrag: Er bleibt an der Stelle des ersten Auftretens,
  * die weiteren Quellen hängen als `also` daran. Gleich heißt: Die Überschriften teilen markante Wörter, und die
  * Anreißer bestätigen es (22.12.2026; vorher reichten zwei beliebige Wörter der Überschrift).
+ * Eine Eilmeldung (`eil`) darf sich auch an eine Geschichte derselben Quelle hängen; der Eintrag trägt sie dann als `eil`.
  */
 export function mergeStories(items) {
   const out = [];
@@ -108,12 +109,16 @@ export function mergeStories(items) {
       continue;
     }
     const me = info.get(item);
-    const home = out.find((p) => !p.keys.has(item.source.key) && p.parts.some((x) => sameStory(x, me, weight)));
+    const home = out.find((p) => (item.eil || !p.keys.has(item.source.key)) && p.parts.some((x) => sameStory(x, me, weight)));
     if (home) home.parts.push(me);
+    if (home && item.eil && !home.entry.eil) {
+      home.entry.eil = item;
+      if (home.keys.has(item.source.key)) continue;
+    }
     if (home && rank(item.source.key) < rank(home.entry.source.key)) {
       // Die bevorzugte Quelle übernimmt die Geschichte; die bisherige rückt unter „Auch bei“.
       const old = home.entry;
-      home.entry = { ...item, also: [{ source: old.source, title: old.title, link: old.link, paid: old.paid }, ...old.also], groups: old.groups };
+      home.entry = { ...item, ...(old.eil && { eil: old.eil }), also: [{ source: old.source, title: old.title, link: old.link, paid: old.paid }, ...old.also], groups: old.groups };
       if (!home.entry.groups.includes(item.source.group)) home.entry.groups.push(item.source.group);
       if (!old.tabOnly) delete home.entry.tabOnly;
       home.keys.add(item.source.key);
@@ -138,7 +143,7 @@ export function mergeStories(items) {
 export function topStories(entries, max = 5) {
   const n = (e) => new Set([e.source.key, ...(e.also ?? []).map((a) => a.source.key)]).size;
   const picked = entries
-    .map((e, i) => ({ i, n: n(e), ok: !e.tabOnly }))
+    .map((e, i) => ({ i, n: n(e), ok: !e.tabOnly && !e.eil }))
     .filter((x) => x.ok && x.n >= 3)
     .sort((a, b) => b.n - a.n || a.i - b.i)
     .slice(0, max)
