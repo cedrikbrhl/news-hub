@@ -578,9 +578,9 @@ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callou
 .tabbar:not(.zieht) .tab:active svg{transform:scale(.9)}
 .tab .f{fill:var(--voll,none)}.tab .cut{stroke:var(--aus,currentColor)}.tab .loch{fill:var(--aus,none);stroke:var(--aus,currentColor)}
 .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tabbar::before{content:"";grid-area:1/1;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);transform:translateX(calc(var(--i,0) * 100%));transition:transform .38s cubic-bezier(.3,1.2,.4,1)}
+.tabbar::before{content:"";grid-area:1/1;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);translate:calc(var(--i,0) * 100%);transition:transform .15s,translate .38s cubic-bezier(.3,1.2,.4,1)}
 /* Durchwischen (src/leiste.js): Die Fläche folgt dem Finger und hebt sich etwas ab */
-.tabbar.zieht::before{transform:translateX(calc(var(--i,0) * 100%)) scale(1.06,1.1);transition:transform .12s ease-out}
+.tabbar.zieht::before{transform:scale(1.06,1.1);transition:transform .15s ease-out}
 body:has(#f-gemerkt:checked) .tabbar{--i:1}
 body:has(#f-koelnheute:checked) .tabbar{--i:2}
 body:has(#f-quellen:checked) .tabbar{--i:3}

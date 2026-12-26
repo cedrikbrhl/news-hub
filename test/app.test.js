@@ -95,7 +95,7 @@ test('test page: app look with bold headlines without serifs, filled rubric chip
 test('bottom bar shows icons only, the names stay readable for VoiceOver', () => {
   const html = page();
   assert.match(html, /\.tl\{[^}]*clip-path:inset\(50%\)/);
-  assert.match(html, /\.tabbar::before\{[^}]*translateX\(calc\(var\(--i,0\) \* 100%\)\)/);
+  assert.match(html, /\.tabbar::before\{[^}]*translate:calc\(var\(--i,0\) \* 100%\)/);
   assert.ok(html.includes('body:has(#f-quellen:checked) .tabbar{--i:3}'));
   for (let n = 1; n <= 4; n++) assert.ok(html.includes(`.tab:nth-of-type(${n}){grid-column:${n}}`)); // sonst weichen sie der Fläche aus
   // Ohne Beschriftung in der Leiste sagt die Seite selbst, wo man ist.
