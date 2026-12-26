@@ -541,10 +541,10 @@ const THEME_SCRIPT = `(function () {
 // App-Anmutung mit Leiste unten (Cedrik, 20.12.2026: erst „gerne mal testen“, dann „Mach das gerne so als Hauptseite!“;
 // volle Breite und Zusammenfassen bleiben). Seit 26.12.2026 nur Symbole; der Name steht unsichtbar für VoiceOver dabei.
 const TABS = [
-  ['alle', 'Heute', icon('', '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>')],
-  ['gemerkt', 'Gemerkt', BOOKMARK],
-  ['koelnheute', 'Köln heute', icon('', '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>')],
-  ['quellen', 'Quellen', icon('', '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/>')],
+  ['alle', 'Heute', icon('', '<path class="f" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a2 2 0 0 1-2 2"/><path class="cut" d="M8 8h5M8 12h5M8 16h3"/>')],
+  ['gemerkt', 'Gemerkt', BOOKMARK.replace('<path', '<path class="f"')],
+  ['koelnheute', 'Köln heute', icon('', '<path class="f" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle class="loch" cx="12" cy="10" r="2.3"/>')],
+  ['quellen', 'Quellen', icon('', '<path d="M10 5.5h11M10 12h11M10 18.5h11"/><circle class="f" cx="4.5" cy="5.5" r="1.6"/><circle class="f" cx="4.5" cy="12" r="1.6"/><circle class="f" cx="4.5" cy="18.5" r="1.6"/>')],
 ];
 const TABBAR = `<nav class="tabbar" aria-label="Bereiche">
 <input type="radio" name="f" id="f-koelnheute"><input type="radio" name="f" id="f-quellen">
@@ -576,6 +576,7 @@ max-width:30rem;margin:0 auto;padding:calc(.3rem + env(safe-area-inset-bottom) *
 .tab svg{width:1.65rem;height:1.65rem;transition:transform .15s}.tab svg *{stroke-width:1.8}
 .tab:nth-of-type(1){grid-column:1}.tab:nth-of-type(2){grid-column:2}.tab:nth-of-type(3){grid-column:3}.tab:nth-of-type(4){grid-column:4}
 .tab:active svg{transform:scale(.9)}
+.tab .f{fill:var(--voll,none)}.tab .cut{stroke:var(--aus,currentColor)}.tab .loch{fill:var(--aus,none);stroke:var(--aus,currentColor)}
 .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tabbar::before{content:"";grid-area:1/1;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);transform:translateX(calc(var(--i,0) * 100%));transition:transform .38s cubic-bezier(.3,1.2,.4,1)}
 body:has(#f-gemerkt:checked) .tabbar{--i:1}
@@ -585,7 +586,7 @@ body:has(#f-gemerkt:checked) main::before{content:"Gemerkt";display:block;margin
 body:has(#f-quellen:checked) .by-src::before{content:"Quellen";margin:0 0 .5rem;font:700 1.2rem/1.2 var(--sans)}
 @media (prefers-reduced-motion:reduce){.tabbar::before{transition:none}}
 body:not(:has(#f-gemerkt:checked,#f-koelnheute:checked,#f-quellen:checked)) .tab-alle,
-body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink)}
+body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink);--voll:currentColor;--aus:var(--bg)}
 .tab:focus-visible{outline:3px solid var(--accent)}
 body:has(#f-koelnheute:checked) main,body:has(#f-quellen:checked) main{display:none}
 body:has(#f-koelnheute:checked) .bahn,body:has(#f-quellen:checked) .bahn{display:none}

@@ -102,3 +102,13 @@ test('bottom bar shows icons only, the names stay readable for VoiceOver', () =>
   assert.match(html, /#f-gemerkt:checked\) main::before\{content:"Gemerkt"/);
   assert.match(html, /#f-quellen:checked\) \.by-src::before\{content:"Quellen"/);
 });
+
+// Cedrik, 26.12.2026: „eindeutig … und gut aussehen im ausgewählten und abgewählten Zustand“
+test('every bottom bar icon has a filled selected state', () => {
+  const bar = page().match(/<nav class="tabbar"[\s\S]*?<\/nav>/)[0];
+  const tabs = bar.match(/<label[\s\S]*?<\/label>/g);
+  assert.equal(tabs.length, 4);
+  for (const t of tabs) assert.match(t, /class="f"/);
+  assert.match(page(), /\.tab-quellen\{color:var\(--ink\);--voll:currentColor/);
+  assert.match(page(), /\.tab \.f\{fill:var\(--voll,none\)\}/);
+});
