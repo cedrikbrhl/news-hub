@@ -539,7 +539,7 @@ const THEME_SCRIPT = `(function () {
 })();`;
 
 // App-Anmutung mit Leiste unten (Cedrik, 20.12.2026: erst „gerne mal testen“, dann „Mach das gerne so als Hauptseite!“;
-// volle Breite und Zusammenfassen bleiben).
+// volle Breite und Zusammenfassen bleiben). Seit 26.12.2026 nur Symbole; der Name steht unsichtbar für VoiceOver dabei.
 const TABS = [
   ['alle', 'Heute', icon('', '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/>')],
   ['gemerkt', 'Gemerkt', BOOKMARK],
@@ -572,11 +572,20 @@ const APP_CSS = `
 .tabbar{position:fixed;top:auto;z-index:5;left:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));right:max(.75rem,calc(.35rem + env(safe-area-inset-bottom) * .45));bottom:calc(.35rem + env(safe-area-inset-bottom) * .45);display:grid;grid-template-columns:repeat(4,1fr);
 max-width:30rem;margin:0 auto;padding:calc(.3rem + env(safe-area-inset-bottom) * .1);border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
 -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 28px rgb(0 0 0/.14)}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.1rem;border-radius:999px;
-color:var(--muted);font:600 .68rem/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tab svg{width:1.35rem;height:1.35rem}
+.tab{position:relative;grid-row:1;display:grid;place-items:center;min-height:3.1rem;border-radius:999px;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.tab svg{width:1.65rem;height:1.65rem;transition:transform .15s}.tab svg *{stroke-width:1.8}
+.tab:nth-of-type(1){grid-column:1}.tab:nth-of-type(2){grid-column:2}.tab:nth-of-type(3){grid-column:3}.tab:nth-of-type(4){grid-column:4}
+.tab:active svg{transform:scale(.9)}
+.tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabbar::before{content:"";grid-area:1/1;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);transform:translateX(calc(var(--i,0) * 100%));transition:transform .38s cubic-bezier(.3,1.2,.4,1)}
+body:has(#f-gemerkt:checked) .tabbar{--i:1}
+body:has(#f-koelnheute:checked) .tabbar{--i:2}
+body:has(#f-quellen:checked) .tabbar{--i:3}
+body:has(#f-gemerkt:checked) main::before{content:"Gemerkt";display:block;margin:1.2rem 0 .4rem;font:700 1.2rem/1.2 var(--sans)}
+body:has(#f-quellen:checked) .by-src::before{content:"Quellen";margin:0 0 .5rem;font:700 1.2rem/1.2 var(--sans)}
+@media (prefers-reduced-motion:reduce){.tabbar::before{transition:none}}
 body:not(:has(#f-gemerkt:checked,#f-koelnheute:checked,#f-quellen:checked)) .tab-alle,
-body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+body:has(#f-gemerkt:checked) .tab-gemerkt,body:has(#f-koelnheute:checked) .tab-koelnheute,body:has(#f-quellen:checked) .tab-quellen{color:var(--ink)}
 .tab:focus-visible{outline:3px solid var(--accent)}
 body:has(#f-koelnheute:checked) main,body:has(#f-quellen:checked) main{display:none}
 body:has(#f-koelnheute:checked) .bahn,body:has(#f-quellen:checked) .bahn{display:none}

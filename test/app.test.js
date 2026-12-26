@@ -90,3 +90,15 @@ test('test page: app look with bold headlines without serifs, filled rubric chip
   for (const r of ['.app .pin{display:none}', '.app .filter label{', '.app .filter input:checked+label{']) assert.ok(wide.includes(r), r);
 });
 
+
+// Cedrik, 26.12.2026: „Icons reichen in der Leiste vermutlich oder?“
+test('bottom bar shows icons only, the names stay readable for VoiceOver', () => {
+  const html = page();
+  assert.match(html, /\.tl\{[^}]*clip-path:inset\(50%\)/);
+  assert.match(html, /\.tabbar::before\{[^}]*translateX\(calc\(var\(--i,0\) \* 100%\)\)/);
+  assert.ok(html.includes('body:has(#f-quellen:checked) .tabbar{--i:3}'));
+  for (let n = 1; n <= 4; n++) assert.ok(html.includes(`.tab:nth-of-type(${n}){grid-column:${n}}`)); // sonst weichen sie der Fläche aus
+  // Ohne Beschriftung in der Leiste sagt die Seite selbst, wo man ist.
+  assert.match(html, /#f-gemerkt:checked\) main::before\{content:"Gemerkt"/);
+  assert.match(html, /#f-quellen:checked\) \.by-src::before\{content:"Quellen"/);
+});
