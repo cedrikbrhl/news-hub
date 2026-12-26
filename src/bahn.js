@@ -75,7 +75,7 @@ export const bahnScript = (order) => `(function () {
     } else {
       x = main.querySelector('.notice'); if (x) teile.push(x.cloneNode(true));
       x = main.querySelector('.eil'); if (x && v === 'alle' && !x.hidden) dazu(abschnitt(x, v, false, 0));
-      x = main.querySelector('.top'); if (x && v === 'alle') dazu(abschnitt(x, v, false, n));
+      x = main.querySelector('.top'); if (x && v === 'alle' && !x.hidden) dazu(abschnitt(x, v, false, n));
       dazu(liste(main.querySelector('.feed-main'), v, true, n));
       if (!n) { x = document.createElement('p'); x.className = 'seite-leer'; x.textContent = 'Heute keine ' + label(v).textContent + '-Meldungen.'; teile.push(x); }
       x = main.querySelector('.more');

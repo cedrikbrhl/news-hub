@@ -20,13 +20,32 @@ export function seenOrder(states) {
   return out;
 }
 
-/** Vergisst Einträge, die älter als vier Tage sind, und behält höchstens die 3000 neuesten. */
-export function pruneSeen(map, now) {
-  var keep = Object.keys(map || {}).filter(function (k) { return now - map[k] < 4 * 864e5; });
+/** So lange bleibt Gelesenes gemerkt: länger, als ein Artikel auf der Seite stehen kann (Rezepte 14 Tage). Gesehenes ist viel mehr, dort reichen 4. */
+export const READ_DAYS = 16;
+
+/** Vergisst alte Einträge (ohne Angabe nach vier Tagen) und behält höchstens die 3000 neuesten. */
+export function pruneSeen(map, now, days) {
+  var keep = Object.keys(map || {}).filter(function (k) { return now - map[k] < (days || 4) * 864e5; });
   keep.sort(function (a, b) { return map[b] - map[a]; });
   var out = {};
   keep.slice(0, 3000).forEach(function (k) { out[k] = map[k]; });
   return out;
+}
+
+/** Überschrift als Schlüssel, Satzzeichen und Groß/klein egal. Kurze sind nicht eindeutig genug. */
+export function titleKey(title) {
+  var t = String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return t.length < 15 ? null : 't|' + t;
+}
+
+/**
+ * Wann gelesen? 0 = noch nicht. Derselbe Artikel wechselt öfter den Link (dpa-Meldung erst bei der Zeit, dann beim KStA),
+ * deshalb zählt auch die Überschrift. Nicht, wenn er erst Stunden nach dem Lesen erschien: Das ist eine neue Ausgabe.
+ */
+export function readAt(read, link, title, date) {
+  if (read[link]) return read[link];
+  var k = titleKey(title), t = k && read[k];
+  return t && !(Date.parse(date) > t + 6 * 36e5) ? t : 0;
 }
 
 /** Reiter, in denen die Trennlinie Sinn ergibt: dort gibt es Ungesehenes und Gesehenes. */
@@ -41,10 +60,12 @@ export const seenScript = (views) => `(function () {
   ${seenOrder.toString()}
   ${pruneSeen.toString()}
   ${sepViews.toString()}
+  ${titleKey.toString()}
+  ${readAt.toString()}
   ${bigPlan.toString()}
   ${largeImage.toString()}
   ${backSpot.toString()}
-  var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS}, SETTLE_MS = ${SETTLE_MS};
+  var VIEWS = ${JSON.stringify(views)}, SEEN_MS = ${SEEN_MS}, READ_DAYS = ${READ_DAYS}, SETTLE_MS = ${SETTLE_MS};
   var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var href = function (li) { var a = li.querySelector('.item'); return a ? a.getAttribute('href') : null; };
@@ -55,14 +76,16 @@ export const seenScript = (views) => `(function () {
   try { back = backSpot(sessionStorage.getItem('nh-spot'), Date.now()); } catch (e) {}
   var now = window.nhOpened = back ? back.o : Date.now();
   if (back && document.getElementById(back.v)) document.getElementById(back.v).checked = true;
-  var seen = pruneSeen(get('nh-seen'), Date.now()), read = pruneSeen(get('nh-read'), Date.now());
+  var seen = pruneSeen(get('nh-seen'), Date.now()), read = pruneSeen(get('nh-read'), Date.now(), READ_DAYS);
   // Was erst seit dem Öffnen hier auf dem Bildschirm war, zählt beim Sortieren noch nicht: Es soll nicht wegspringen.
-  var state = function (li) { var h = href(li); return read[h] < now ? 2 : seen[h] < now ? 1 : 0; };
+  var title = function (li) { var h = li && li.querySelector('h3'); return h ? h.textContent : ''; };
+  var wasRead = function (li) { var t = li.querySelector('time'); return readAt(read, href(li), title(li), t && t.getAttribute('datetime')); };
+  var state = function (li) { var r = wasRead(li); return r && r < now ? 2 : seen[href(li)] < now ? 1 : 0; };
   // Der Abgleich ändert den Speicher; vor jedem eigenen Eintrag den neuesten Stand holen, sonst ginge der fremde verloren.
-  var load = function () { seen = pruneSeen(get('nh-seen') || seen, Date.now()); read = pruneSeen(get('nh-read') || read, Date.now()); };
+  var load = function () { seen = pruneSeen(get('nh-seen') || seen, Date.now()); read = pruneSeen(get('nh-read') || read, Date.now(), READ_DAYS); };
   // Grau auch für Artikel, die auf dem anderen Gerät geöffnet wurden (der Browser kennt nur die eigenen)
   var paint = function () {
-    Array.prototype.forEach.call(document.querySelectorAll('.feed > li'), function (li) { li.classList.toggle('is-read', !!read[href(li)]); });
+    Array.prototype.forEach.call(document.querySelectorAll('.feed > li'), function (li) { li.classList.toggle('is-read', !!wasRead(li)); });
   };
 
   // Einmal beim Öffnen sortieren; während du liest, springt nichts.
@@ -98,9 +121,17 @@ export const seenScript = (views) => `(function () {
   };
   var main, more, top;
   var arrange = function () {
-    main = sort(document.querySelector('.feed-main'), true);
-    more = sort(document.querySelector('.feed-more'));
-    top = sort(document.querySelector('.feed-top'));
+    var inMain = document.querySelector('.feed-main'), inMore = document.querySelector('.feed-more'), inTop = document.querySelector('.feed-top');
+    // Gelesene Top-Geschichten rutschen auch nach unten: Dort steht jede schon, nur unter „Alle“ unsichtbar.
+    top = sort(inTop).filter(function (li) {
+      if (state(li) < 2) return true;
+      li.hidden = true;
+      kids(inMain).concat(kids(inMore)).forEach(function (x) { if (href(x) === href(li)) x.removeAttribute('data-top'); });
+      return false;
+    });
+    if (inTop) inTop.closest('.top').hidden = !top.length;
+    main = sort(inMain, true);
+    more = sort(inMore);
     // Die große Kachel bekommt wieder der erste Artikel mit Bild, also der erste ungesehene.
     var plan = bigPlan(main.map(function (li) {
       return { image: !!li.querySelector('.pic img'), tabOnly: li.hasAttribute('data-tab'), inTop: li.hasAttribute('data-top'), groups: groups(li) };
@@ -131,8 +162,11 @@ export const seenScript = (views) => `(function () {
     var a = e.target.closest && e.target.closest('.item');
     if (!a) return;
     load();
-    read[a.getAttribute('href')] = Date.now();
-    read = pruneSeen(read, Date.now());
+    // Beim ersten Mal bleibt es: Sonst gälte er nach der Rückkehr als gerade erst gelesen und stiege wieder auf.
+    var h = a.getAttribute('href'), k = titleKey(title(a.closest('li')));
+    if (!read[h]) read[h] = Date.now();
+    if (k && !read[k]) read[k] = read[h];
+    read = pruneSeen(read, Date.now(), READ_DAYS);
     put('nh-read', read);
     paint();
   }, true);

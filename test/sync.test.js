@@ -161,3 +161,10 @@ test('a wrong key says so', async () => {
   assert.equal(st['.sync-sum'].textContent, 'Abgleich gestört');
   assert.equal(st.box.attrs['data-state'], 'error');
 });
+
+test('the sync keeps read articles as long as the page does', () => {
+  const now = 1e12, old = now - 10 * 864e5;
+  const m = mergeSync({ read: { a: old }, seen: { a: old } }, null, now);
+  assert.deepEqual(m.read, { a: old });
+  assert.deepEqual(m.seen, {});
+});

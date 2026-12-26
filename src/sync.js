@@ -9,7 +9,7 @@
  * damit eine Entfernung auf dem einen Gerät eine ältere Speicherung auf dem anderen schlägt.
  */
 import { readFileSync } from 'node:fs';
-import { pruneSeen } from './seen.js';
+import { pruneSeen, READ_DAYS } from './seen.js';
 
 /** src/blatt.js als Text fürs Seitenskript, ohne Kommentare. Dieselbe Datei liegt in Duo und Bücherregal. */
 const BLATT = readFileSync(new URL('./blatt.js', import.meta.url), 'utf8')
@@ -44,7 +44,7 @@ export function mergeSync(a, b, now) {
   };
   // feste Reihenfolge der Schlüssel, damit gleiche Stände auch als Text gleich sind
   var sorted = function (o) { var r = {}; Object.keys(o).sort().forEach(function (key) { r[key] = o[key]; }); return r; };
-  return { v: 1, saved: saved, marks: sorted(marks), less: less.sort(), seen: sorted(pruneSeen(latest(a.seen, b.seen), now)), read: sorted(pruneSeen(latest(a.read, b.read), now)) };
+  return { v: 1, saved: saved, marks: sorted(marks), less: less.sort(), seen: sorted(pruneSeen(latest(a.seen, b.seen), now)), read: sorted(pruneSeen(latest(a.read, b.read), now, READ_DAYS)) };
 }
 
 /** JSON → Base64 (UTF-8), wie die GitHub-Schnittstelle es erwartet. */
@@ -61,6 +61,7 @@ export function decodeContent(b64) {
 }
 
 export const syncScript = () => `(function () {
+  var READ_DAYS = ${READ_DAYS};
   ${pruneSeen.toString()}
   ${mergeSync.toString()}
   ${encodeContent.toString()}

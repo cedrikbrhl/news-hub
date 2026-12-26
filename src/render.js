@@ -1,3 +1,4 @@
+import { pullScript } from './pull.js';
 import { mixByRank, mixFeed, mergeStories, rank, TOPICS, topStories } from './mix.js';
 import { renderSide, weatherChip } from './side.js';
 import { swipeScript } from './swipe.js';
@@ -207,6 +208,12 @@ body.searching .eil,body.searching .top,body.searching .more-head,body.searching
 .reload svg{transition:transform .45s ease}
 .reload:active svg{transform:rotate(160deg)}
 @media (prefers-reduced-motion:reduce){.reload svg{transition:none}}
+/* Herunterziehen zum Neuladen (src/pull.js) */
+.pull{position:fixed;z-index:6;top:calc(env(safe-area-inset-top) + .5rem);left:50%;display:grid;place-items:center;width:2.4rem;height:2.4rem;margin-left:-1.2rem;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--bg));color:var(--muted);opacity:0;pointer-events:none}
+.pull svg{width:1.2rem;height:1.2rem}
+.pull.ready,.pull.busy{color:var(--accent)}
+.pull.busy{opacity:1;animation:spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.pull.busy{animation:none}}
 @media (prefers-reduced-motion:no-preference){@keyframes sw-l{from{opacity:0;transform:translateX(12px)}}@keyframes sw-r{from{opacity:0;transform:translateX(-12px)}}main.swipe-l{animation:sw-l .28s cubic-bezier(.2,.7,.2,1)}main.swipe-r{animation:sw-r .28s cubic-bezier(.2,.7,.2,1)}}
 .weekday{font:600 clamp(2.6rem,12vw,3.6rem)/1 var(--serif);letter-spacing:-0.02em;margin:0}
 .day{font:400 1.35rem/1.3 var(--serif);margin:.35rem 0 0}
@@ -724,13 +731,19 @@ document.addEventListener('click', function (e) {
   if (!b) return;
   e.preventDefault();
   b.setAttribute('aria-busy', 'true');
+  window.nhFresh();
+});
+window.nhFresh = function () {
+  // Absichtlich neu: nicht zurück an die alte Stelle (src/back.js), sondern oben anfangen und neu sortieren
+  try { sessionStorage.removeItem('nh-spot'); } catch (e) {}
   var go = function () { location.replace(location.pathname + '?frisch=' + Date.now()); };
   var jobs = [];
   if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('news-hub') === 0; }).map(function (k) { return caches.delete(k); })); }));
   if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(function (r) { return r && r.unregister(); }));
   Promise.all(jobs).then(go, go);
   setTimeout(go, 3000);
-});</script>
+};
+${pullScript()}</script>
 <script id="sync">${syncScript()}</script>
 </body>
 </html>
